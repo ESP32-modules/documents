@@ -98,6 +98,28 @@ tr:last-child td{border-bottom:0}
 .theme-switch button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--line-strong)}
 @media(max-width:1200px){.topbar .src{display:none}}
 @media(max-width:900px){.topbar-in{flex-wrap:wrap}}
+
+/* Mobile focus pass (docs): compact header, readable article, no sideways scroll */
+@media(max-width:900px){
+  .topbar-in{gap:2px 10px;padding:8px 16px}
+  .topbar nav{margin:0 -16px;padding:2px 16px 6px}
+  .topbar nav a{min-height:38px;padding:0 13px;font-size:13px;background:var(--fill-subtle);border:1px solid var(--line)}
+  .topbar nav a.back-btn{background:var(--fill-strong)}
+  .theme-switch{margin-left:auto}
+  .theme-switch button{min-height:38px;padding:0 8px}
+  aside.toc{max-height:170px;padding:12px 14px}
+  article h1{font-size:26px;line-height:1.25}
+  article h2{font-size:21px;margin-top:26px}
+  article p,article li{font-size:15px}
+  pre{font-size:12px}
+  code{font-size:12px;overflow-wrap:anywhere}
+  .prevnext a{width:100%}
+}
+@media(max-width:480px){
+  .layout{padding:16px 12px 40px}
+  article{padding:18px 14px}
+  aside.toc{max-height:150px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 .topbar-in{flex-wrap:nowrap}
