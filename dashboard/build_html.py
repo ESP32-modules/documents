@@ -24,59 +24,79 @@ ASSETS_OUT = DASHBOARD / 'assets'
 _CTX = {'src_dir': ROOT, 'out_dir': SITE}
 
 CSS = """
-:root{--bg:#fff;--panel:#fff;--ink:#151515;--muted:#595959;--line:#ededed;
---blue:#1f78ff;--pink:#1f78ff;--radius:12px}
+:root{--bg:#fff;--panel:#fff;--ink:#151515;--text:#262626;--secondary:#595959;--muted:#595959;--line:#ededed;--line-strong:#d4d4d4;
+--blue:#1f78ff;--pink:#1f78ff;--fill-subtle:#fafafa;--fill-strong:#f5f5f5;--pre-bg:#f5f5f5;--header-bg:rgba(255,255,255,.96);--shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);--radius:12px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:10;background:var(--header-bg);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:80rem;margin:0 auto;padding:0 20px;min-height:56px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .topbar .brand{font-weight:600;letter-spacing:-.02em;color:var(--ink);font-size:15px}
 .topbar .brand:hover{text-decoration:none}
 .topbar nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.topbar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#595959;font-size:14px;font-weight:500;border-radius:8px}
-.topbar nav a:hover{color:var(--ink);background:#f5f5f5;text-decoration:none}
+.topbar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--secondary);font-size:14px;font-weight:500;border-radius:8px}
+.topbar nav a:hover{color:var(--ink);background:var(--fill-strong);text-decoration:none}
 .topbar nav a:active{transform:scale(.97)}
 .topbar .src{margin-left:auto;color:var(--muted);font-size:13px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;max-width:42ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .topbar .progress{height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;max-width:80rem;margin:0 auto;padding:32px 20px 56px}
 aside.toc{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 104px);overflow:auto;padding:4px 0}
 aside.toc h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
-aside.toc a{display:block;color:#595959;font-size:14px;line-height:1.45;padding:5px 10px;border-radius:8px;border-left:2px solid transparent;text-decoration:none}
-aside.toc a:hover{color:var(--ink);background:#fafafa;text-decoration:none}
+aside.toc a{display:block;color:var(--secondary);font-size:14px;line-height:1.45;padding:5px 10px;border-radius:8px;border-left:2px solid transparent;text-decoration:none}
+aside.toc a:hover{color:var(--ink);background:var(--fill-subtle);text-decoration:none}
 aside.toc a.active{color:var(--ink);font-weight:600;border-left-color:var(--blue)}
 aside.toc a.lv3{padding-left:22px;font-size:13px}
-article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:36px 44px;box-shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);min-width:0}
+article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:36px 44px;box-shadow:var(--shadow);min-width:0}
 article h1{font-size:clamp(28px,4vw,36px);font-weight:450;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:0 0 18px}
 article h2{font-size:26px;margin:36px 0 12px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:76px}
 article h3{font-size:20px;margin:28px 0 10px;scroll-margin-top:76px}
 article h4{font-size:17px;margin:22px 0 8px}
-article p{color:#262626;margin:10px 0;text-wrap:pretty}
-article ul,article ol{color:#262626;padding-left:24px}
+article p{color:var(--text);margin:10px 0;text-wrap:pretty}
+article ul,article ol{color:var(--text);padding-left:24px}
 article li{margin:4px 0}
 article li.task{list-style:none;margin-left:-24px}
 article img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
-pre{margin:16px 0;background:#f5f5f5;color:#151515;border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6}
+pre{margin:16px 0;background:var(--pre-bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6}
 pre code{display:block;background:transparent;border:0;padding:0;color:inherit;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre}
-pre.mermaid{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:center}
-code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fafafa;color:#151515;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:.92em}
-blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--blue);background:#fafafa;border-radius:0 8px 8px 0;color:#262626}
+pre.mermaid{background:#fff !important;color:var(--ink);border:1px solid var(--line);text-align:center}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--fill-subtle);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:.92em}
+blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--blue);background:var(--fill-subtle);border-radius:0 8px 8px 0;color:var(--text)}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0}
 table{border-collapse:collapse;width:100%}
-th,td{font-variant-numeric:tabular-nums;padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:#262626}
-th{background:#fafafa;font-size:12px;font-weight:500;color:#595959;text-transform:uppercase;letter-spacing:.04em}
-tbody tr:hover{background:#fafafa}
+th,td{font-variant-numeric:tabular-nums;padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:var(--text)}
+th{background:var(--fill-subtle);font-size:12px;font-weight:500;color:var(--secondary);text-transform:uppercase;letter-spacing:.04em}
+tbody tr:hover{background:var(--fill-subtle)}
 tr:last-child td{border-bottom:0}
 .prevnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 .prevnext a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:14px;font-weight:500}
-.prevnext a:hover{background:#fafafa;text-decoration:none}
+.prevnext a:hover{background:var(--fill-subtle);text-decoration:none}
 .prevnext a:active{transform:scale(.97)}
 .footer-note{color:var(--muted);font-size:13px;margin-top:22px}
+
+/* Themes: light (default) / dark / blue / midnight — set via html[data-theme] */
+:root,[data-theme="light"]{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark;--bg:#101010;--panel:#171717;--ink:#f5f5f5;--text:#e5e5e5;--secondary:#a3a3a3;--muted:#8a8a8a;--line:#2a2a2a;--line-strong:#404040;--blue:#5ea2ff;--fill-subtle:#1c1c1c;--fill-strong:#242424;--pre-bg:#1c1c1c;--header-bg:rgba(16,16,16,.96);--shadow:0 0 0 1px rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.4)}
+[data-theme="blue"]{color-scheme:light;--bg:#eaf1fe;--panel:#ffffff;--ink:#102a52;--text:#1e3a5f;--secondary:#4a648c;--muted:#5b7396;--line:#cfdef7;--line-strong:#a9c4ef;--blue:#2563eb;--fill-subtle:#f2f7ff;--fill-strong:#e3edfd;--pre-bg:#eef4ff;--header-bg:rgba(234,241,254,.96);--shadow:0 0 0 1px rgba(37,99,235,.12),0 2px 4px rgba(16,42,82,.08)}
+[data-theme="midnight"]{color-scheme:dark;--bg:#070b16;--panel:#0d1424;--ink:#e8efff;--text:#dbe7ff;--secondary:#9db1d6;--muted:#7d90b5;--line:#1e2a44;--line-strong:#31456b;--blue:#6ea8ff;--fill-subtle:#111a2e;--fill-strong:#16223c;--pre-bg:#0a1220;--header-bg:rgba(7,11,22,.96);--shadow:0 0 0 1px rgba(148,184,255,.14),0 2px 4px rgba(0,0,0,.5)}
+.theme-switch{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel);margin-left:12px}
+.theme-switch button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--secondary);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.theme-switch button:hover{color:var(--ink);background:var(--fill-strong)}
+.theme-switch button:active{transform:scale(.96)}
+.theme-switch button[aria-pressed="true"]{background:var(--fill-strong);color:var(--ink);font-weight:600}
+.theme-switch .dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--line-strong);flex:0 0 auto}
+@media(max-width:640px){.theme-switch button{padding:0 9px}.theme-switch button{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){body,header.topbar,article,aside.toc,pre,blockquote,.table-wrap,.prevnext a,.theme-switch{transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media(max-width:900px){.layout{grid-template-columns:1fr;gap:20px;padding:24px 16px 48px}aside.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fafafa}aside.toc a{border-left:0;padding:4px 6px;display:inline-block}aside.toc a.lv3{padding-left:6px}article{padding:26px 20px}.topbar .src{display:none}}
+
+.topbar-in{flex-wrap:nowrap}
+.topbar nav a.back-btn{border:1px solid var(--line);background:var(--fill-subtle);color:var(--ink);font-weight:600;padding:0 14px}
+@media(max-width:1150px){.theme-switch .lbl{display:none}}
+@media(max-width:900px){.topbar-in{flex-wrap:wrap}}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:20px;padding:24px 16px 48px}aside.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--fill-subtle)}aside.toc a{border-left:0;padding:4px 6px;display:inline-block}aside.toc a.lv3{padding-left:6px}article{padding:26px 20px}.topbar .src{display:none}}
 """
 
 MERMAID_JS = """
@@ -137,6 +157,11 @@ SCROLL_JS = """
 })();
 </script>
 """
+
+
+THEME_INIT = "<script>\ntry{var t=localStorage.getItem('bot-theme');if(!t||['light','dark','blue','midnight'].indexOf(t)<0){t='midnight';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}\n</script>"
+
+THEME_JS = "<script>\n(function(){\n  var root=document.documentElement;\n  var btns=[].slice.call(document.querySelectorAll('[data-set-theme]'));\n  function mark(){\n    var cur=root.dataset.theme||'light';\n    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme')===cur));});\n  }\n  btns.forEach(function(b){\n    b.addEventListener('click',function(){\n      var name=b.getAttribute('data-set-theme');\n      root.dataset.theme=name; mark();\n      try{localStorage.setItem('bot-theme',name);}catch(e){}\n    });\n  });\n  mark();\n})();\n</script>"
 
 def slugify(text: str) -> str:
     text = re.sub(r'<[^>]+>', '', text)
@@ -371,12 +396,15 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
 
     mermaid = MERMAID_JS if 'class="mermaid"' in body else ''
     scroll_js = SCROLL_JS
+    theme_init = THEME_INIT
+    theme_js = THEME_JS
     page = f"""<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title, quote=False)} · IoT Companion Bot</title>
+{theme_init}
 <style>{CSS}</style>
 </head>
 <body>
@@ -384,9 +412,15 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
   <div class="topbar-in">
     <a class="brand" href="{html.escape(dashboard_href, quote=True)}">IoT Companion Bot</a>
     <nav>
-      <a href="{html.escape(dashboard_href, quote=True)}">Dashboard</a>
+      <a class="back-btn" href="{html.escape(dashboard_href, quote=True)}">&#8592; Quay lại Dashboard</a>
       <a href="{html.escape(md_path.name, quote=True)}">File .md gốc</a>
     </nav>
+  <div class="theme-switch" role="group" aria-label="Chủ đề giao diện">
+        <button type="button" data-set-theme="light" aria-pressed="true" title="Light theme"><span class="dot" style="background:#ffffff" aria-hidden="true"></span><span class="lbl">Light</span></button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" title="Dark theme"><span class="dot" style="background:#171717" aria-hidden="true"></span><span class="lbl">Dark</span></button>
+        <button type="button" data-set-theme="blue" aria-pressed="false" title="Blue theme"><span class="dot" style="background:#2563eb" aria-hidden="true"></span><span class="lbl">Blue</span></button>
+        <button type="button" data-set-theme="midnight" aria-pressed="false" title="Midnight theme"><span class="dot" style="background:#0d1424" aria-hidden="true"></span><span class="lbl">Midnight</span></button>
+      </div>
     <span class="src" title="{html.escape(md_path.relative_to(ROOT).as_posix(), quote=False)}">{html.escape(md_path.relative_to(ROOT).as_posix(), quote=False)}</span>
   </div>
   <div class="progress" id="progress"></div>
@@ -402,6 +436,7 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
 {mermaid}
 
 {scroll_js}
+{theme_js}
 </body>
 </html>
 """
