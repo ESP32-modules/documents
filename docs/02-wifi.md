@@ -22,6 +22,13 @@ Power on
                  Save NVS → reboot → Station mode
 ```
 
+### Phone side: where does the bot show up? App needed?
+
+- When the bot screen shows setup/AP mode, the phone shows it **in Settings → Wi-Fi** as e.g. `IoT-Bot-A3F2`. User joins that AP; because it has no internet, iOS/Android auto-opens the captive portal.
+- **No app, no shortcut required.** Manual fallback: open `http://192.168.4.1` in Safari/Chrome (shortcut optional).
+- Fastest path: bot screen/label shows a **QR code** to `http://192.168.4.1` — scan with the camera, portal opens.
+- AP password decision (step 00): short WPA2 password printed on label/screen by default, so strangers cannot reconfigure someone else's bot; portal auto-closes after ~10 min.
+
 ### Why SoftAP first?
 
 - Works with any phone (no special app required)
@@ -33,12 +40,16 @@ Power on
 | Method | Pros | Cons |
 |--------|------|------|
 | SoftAP portal | Simple, universal | User must leave home Wi‑Fi briefly |
-| BLE provisioning | Stay on home Wi‑Fi; nicer UX | Needs app or nRF Connect |
+| BLE provisioning | Stay on home Wi‑Fi; nicer UX | ESP32-S3 has **BLE only (no classic Bluetooth)**; needs app — iOS Safari has no Web Bluetooth |
 | SmartConfig / EspTouch | App one-tap | Flaky on some routers |
 | Hardcoded in firmware | Fast for lab | Bad for real product |
 | WPS button | Easy | Less secure / not always available |
 
 **Plan:** SoftAP for MVP → optional BLE later (like OmniBot dashboard).
+
+BLE later flow: hold button → bot advertises BLE `IoT-Bot-XXXX` → phone app sends home SSID/password over BLE → bot saves to NVS → BLE off → joins home Wi-Fi → connects Hub. Bonus vs SoftAP: phone never leaves home Wi-Fi during setup.
+
+**No Wi-Fi is not "bot unusable":** offline the bot still runs locally stored alarms (RTC), synced memory facts, preloaded sounds, motion safety and battery status. Only cloud-brain tasks (DeepSeek chat, STT/TTS, face) wait for network.
 
 ## What to store in NVS
 
@@ -64,7 +75,8 @@ Power on
 ## Firmware checklist
 
 - [ ] Station + SoftAP modes
-- [ ] Captive portal HTML (SSID list scan + password)
+- [ ] Captive portal HTML (SSID list scan + password) + QR to `192.168.4.1` on setup screen
+- [ ] (Later) BLE provisioning via `wifi_provisioning` — app required, iOS needs native/PWA install
 - [ ] NVS read/write
 - [ ] Reconnect + setup-hold button
 - [ ] Status LED / screen: connecting / online / setup

@@ -393,12 +393,12 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 <div class="farrow"><span class="flabel">Boot thử</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
 <div class="fnode"><span class="fnum">BƯỚC 4</span><h4>Chạy thử</h4><p>Ổn thì dùng bản mới luôn. Lỗi thì <strong>tự quay về bản cũ</strong>.</p></div>
 </div><div class="flow-return-bar"><span class="fr-label">&#8617; Robot báo kết quả về Hub</span><span class="fr-line"></span><span class="fr-result ok">ota_success — chạy bản mới</span><span class="fr-result bad">ota_rollback — quay về bản cũ</span></div><p class="flow-note">Bản cũ vẫn còn nguyên trong <code>ota_0</code> / <code>ota_1</code> nên rollback chỉ mất vài giây — robot không bao giờ bị “brick” vì một bản cập nhật lỗi.</p></figure>
-    <figure class="flow-fig searchable" id="so-do-wifi"><h3>Đổi Wi-Fi ở nhà mới — không cần app, không cần Bluetooth</h3><p class="flow-sub">Giữ nút 5 giây là điện thoại tự nối vào robot và trang nhập Wi-Fi tự hiện ngay. Xong xuôi, lần sau không phải làm lại nữa.</p><div class="flow-chain">
+    <figure class="flow-fig searchable" id="so-do-wifi"><h3>Đổi Wi-Fi ở nhà mới — mở mục Wi-Fi, thấy sóng robot là nối được</h3><p class="flow-sub">Giữ nút 5 giây, màn hình robot hiện tên sóng + mã QR. Mở mục Wi-Fi trên điện thoại, chọn sóng của robot, trang nhập Wi-Fi tự hiện — không cần cài app, không cần shortcut.</p><div class="flow-chain">
 <div class="fnode"><span class="fnum">BƯỚC 1</span><h4>Người dùng</h4><p>Giữ nút trên robot <strong>đủ 5 giây</strong>.</p></div>
 <div class="farrow"><span class="flabel">Bật sóng</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
-<div class="fnode accent"><span class="fnum">BƯỚC 2</span><h4>Robot ESP32-S3</h4><p>Phát sóng <code>IoT-Bot-XXXX</code> chờ điện thoại nối vào.</p></div>
+<div class="fnode accent"><span class="fnum">BƯỚC 2</span><h4>Robot ESP32-S3</h4><p>Màn hình hiện setup + mã QR. Sóng <code>IoT-Bot-XXXX</code> hiện ngay trong mục Wi-Fi của điện thoại.</p></div>
 <div class="farrow"><span class="flabel">Tự kết nối</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
-<div class="fnode"><span class="fnum">BƯỚC 3</span><h4>Điện thoại</h4><p>Portal <code>192.168.4.1</code> tự mở — nhập Wi-Fi nhà mới vào.</p></div>
+<div class="fnode"><span class="fnum">BƯỚC 3</span><h4>Điện thoại</h4><p>Nối sóng robot (hoặc quét QR) — portal <code>192.168.4.1</code> tự mở, nhập Wi-Fi nhà mới vào.</p></div>
 <div class="farrow"><span class="flabel">Nhập mật khẩu</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
 <div class="fnode"><span class="fnum">BƯỚC 4</span><h4>Wi-Fi nhà mới</h4><p>Robot lưu mật khẩu, tự nối và <strong>tự lên Cloud Hub</strong>.</p></div>
 </div><p class="flow-note">Từ lần sau, cứ bật nguồn là robot tự vào Wi-Fi nhà mới — <strong>không cần portal nữa</strong>, chạy ngon cả trên iPhone Safari.</p></figure>
@@ -429,7 +429,7 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
     <details class="searchable"><summary>Server chết hoặc đổi server mới thì robot có tự tìm lại không?</summary>
       <div class="body">Có, nếu firmware không ghi cứng IP. Robot đọc manifest từ URL cấu hình (ví dụ GitHub raw <code>version.json</code>) nên đổi server chỉ cần đổi URL/manifest. Chi tiết: <a href="site/architectures/11-handover-fleet-ops.html">Bước 11 — Handover &amp; Fleet Ops</a>.</div></details>
     <details class="searchable"><summary>Điện thoại tìm robot ở đâu khi đổi Wi-Fi?</summary>
-      <div class="body">Giữ nút 5 giây: robot phát SoftAP với tên robot và mã UUID rút gọn. Điện thoại nối vào AP đó, captive portal tự mở <code>192.168.4.1</code>, rồi chọn Wi-Fi nhà mới. Không cần Bluetooth, không cần app — chạy trên cả iOS Safari. Chi tiết: <a href="site/architectures/03-wifi-softap-portal.html">Bước 03 — Wi-Fi SoftAP Portal</a>.</div></details>
+      <div class="body">Giữ nút 5 giây: màn hình robot hiện setup, tên sóng <code>IoT-Bot-XXXX</code> kèm mã QR tới <code>192.168.4.1</code>. Điện thoại thấy sóng này trong mục Wi-Fi — nối vào (hoặc quét QR), captive portal tự mở, chọn Wi-Fi nhà mới. Không cần app hay shortcut — chạy trên cả iOS Safari. Bluetooth trên ESP32-S3 chỉ có BLE và bắt buộc phải có app đi kèm nên chỉ là phương án dự phòng về sau; khi chưa có Wi-Fi, robot vẫn chạy báo thức/bộ nhớ đã lưu trong máy. Chi tiết: <a href="site/architectures/03-wifi-softap-portal.html">Bước 03 — Wi-Fi SoftAP Portal</a>.</div></details>
   </section>
   <footer>
     Dashboard tĩnh trong repo <code>project-plan</code> — không điều khiển robot, không chứa dữ liệu production.<br>
