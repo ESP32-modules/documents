@@ -330,6 +330,31 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 .flow-steps li{margin:3px 0}
 .flow-steps strong{color:var(--ink)}
 @media(max-width:640px){.flow-fig{padding:14px 12px 8px}.flow-fig h3{font-size:16px}}
+
+/* Flow chain (HTML): cards + animated arrows, text never overlaps the line */
+.flow-chain{display:flex;align-items:stretch;padding:10px 2px 4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fnode{flex:1 1 170px;min-width:168px;background:var(--fill-subtle);border:1px solid var(--line-strong);border-radius:14px;padding:14px 16px}
+.fnode.accent{background:var(--accent-fill);border-color:var(--accent)}
+.fnode .fnum{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.fnode h4{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--ink)}
+.fnode p{margin:0;font-size:13px;line-height:1.5;color:var(--secondary)}
+.fnode p strong{color:var(--ink)}
+.farrow{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 2px}
+.farrow .flabel{font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+.fline{position:relative;display:block;width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 13px);animation:flowdash 1.1s linear infinite}
+.fline::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:8px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.fdot{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--accent);animation:flowdot 2.2s linear infinite}
+.fdot.d2{width:6px;height:6px;margin-top:-3px;opacity:.55;animation-delay:-1.1s}
+@keyframes flowdot{from{left:0}to{left:calc(100% - 9px)}}
+.flow-return-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:12px;background:var(--fill-subtle)}
+.fr-label{font-size:13px;font-weight:700;color:var(--ink)}
+.fr-line{flex:1 1 60px;height:2px;min-width:40px;background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 10px);animation:flowdash 1.4s linear infinite}
+.fr-result{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--line-strong);color:var(--secondary)}
+.fr-result.ok{color:#3d9d68;border-color:#2c6e4a}
+.fr-result.bad{color:#d97762;border-color:#7a3b2e}
+.flow-note{margin:10px 2px 2px;font-size:13px;color:var(--secondary)}
+.flow-note strong{color:var(--ink)}
+@media(max-width:640px){.fnode{min-width:158px;padding:12px}.farrow{flex-basis:54px}}
 </style>
 </head>
 <body>
@@ -359,40 +384,25 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
     <p class="kicker">Xem luồng chạy</p>
     <h2 style="font-size:24px">Sơ đồ vận hành — nhìn là hiểu cách giao tiếp</h2>
     <p class="sub">Mỗi sơ đồ là một luồng thật của robot. Chấm sáng chạy theo mũi tên là gói dữ liệu đi theo chiều đó. Trên điện thoại hãy vuốt ngang trong khung sơ đồ để xem trọn.</p>
-    <figure class="flow-fig searchable" id="so-do-ota"><h3>1 · Cập nhật firmware đúng 1 con (OTA theo UUID)</h3><p class="flow-sub">Admin chọn một UUID → Hub xếp lệnh → robot tải, kiểm tra, ghi vào partition rảnh rồi boot thử.</p><div class="flow-scroll">
-<svg class="flow-svg" viewBox="0 0 780 330" role="img" aria-label="Sơ đồ OTA: Admin Web gán lệnh cho một UUID, Cloud Hub xếp hàng lệnh, robot tải firmware, kiểm tra và báo kết quả hoặc rollback.">
-<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
-<rect class="flow-node" x="10" y="100" width="150" height="92" rx="12"/><text class="flow-title" x="85" y="132" text-anchor="middle">Admin Web</text><text class="flow-text" x="85" y="152" text-anchor="middle">Chọn 1 UUID</text><text class="flow-text" x="85" y="169" text-anchor="middle">+ version mới</text>
-<rect class="flow-node-accent" x="215" y="100" width="175" height="92" rx="12"/><text class="flow-title" x="302" y="132" text-anchor="middle">Cloud Hub</text><text class="flow-text" x="302" y="152" text-anchor="middle">Command queue</text><text class="flow-text" x="302" y="169" text-anchor="middle">Host .bin + SHA256</text>
-<rect class="flow-node" x="445" y="100" width="175" height="92" rx="12"/><text class="flow-title" x="532" y="132" text-anchor="middle">Robot ESP32-S3</text><text class="flow-text" x="532" y="152" text-anchor="middle">Tải .bin → verify</text><text class="flow-text" x="532" y="169" text-anchor="middle">Ghi partition rảnh</text>
-<rect class="flow-node" x="660" y="100" width="110" height="92" rx="12"/><text class="flow-title" x="715" y="132" text-anchor="middle">Boot thử</text><text class="flow-text" x="715" y="152" text-anchor="middle">OK → chạy mới</text><text class="flow-text" x="715" y="169" text-anchor="middle">Lỗi → rollback</text>
-<line class="flow-line-solid" x1="162" y1="146" x2="205" y2="146" marker-end="url(#arr)"/><text class="flow-step" x="188" y="136" text-anchor="middle">1 Gán lệnh</text>
-<line class="flow-line-solid" x1="392" y1="146" x2="435" y2="146" marker-end="url(#arr)"/><text class="flow-step" x="418" y="136" text-anchor="middle">2 Đẩy lệnh</text>
-<line class="flow-line-solid" x1="622" y1="146" x2="650" y2="146" marker-end="url(#arr)"/><text class="flow-step" x="640" y="136" text-anchor="middle">3 Flash</text>
-<path class="flow-return" d="M530 194 V258 H300" marker-end="url(#arr)"/>
-<text class="flow-text" x="415" y="250" text-anchor="middle">4 · Heartbeat báo ota_success / ota_rollback về Hub</text>
-<rect class="flow-node" x="445" y="270" width="175" height="34" rx="9"/>
-<text class="flow-text" x="532" y="292" text-anchor="middle">ota_0 / ota_1 — bản cũ vẫn còn để quay lại</text>
-<circle class="flow-packet" r="6"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" path="M162 146 H213"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M162 146 H213"/></circle> <circle class="flow-packet" r="6"><animateMotion dur="3.2s" begin="-0.8s" repeatCount="indefinite" path="M392 146 H443"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M392 146 H443"/></circle> <circle class="flow-packet" r="6"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M622 146 H658"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M622 146 H658"/></circle>
-<circle class="flow-packet2" r="6"><animateMotion dur="4s" begin="-1s" repeatCount="indefinite" path="M530 194 V258 H305"/></circle><circle class="flow-packet2" r="4" opacity="0.55"><animateMotion dur="4s" begin="-2.0s" repeatCount="indefinite" path="M530 194 V258 H305"/></circle>
-</svg></div><ol class="flow-steps"><li><strong><strong>1</strong></strong> Mở Admin Web, chọn đúng 1 UUID và version đích.</li><li><strong><strong>2</strong></strong> Cloud Hub đưa lệnh vào command queue của riêng con đó (9 con còn lại không đổi).</li><li><strong><strong>3</strong></strong> Robot tải file .bin, đối chiếu SHA256 rồi ghi vào partition ota còn trống.</li><li><strong><strong>4</strong></strong> Boot thử: chạy ổn thì báo <code>ota_success</code>, lỗi/crash-loop thì tự rollback về bản cũ và báo <code>ota_rollback</code>.</li></ol></figure>
-    <figure class="flow-fig searchable" id="so-do-wifi"><h3>2 · Đổi Wi-Fi ở nhà mới (SoftAP, không cần app)</h3><p class="flow-sub">Giữ nút 5 giây → điện thoại nối thẳng vào robot → nhập Wi-Fi nhà mới trên trang cấu hình.</p><div class="flow-scroll">
-<svg class="flow-svg" viewBox="0 0 780 300" role="img" aria-label="Sơ đồ đổi Wi-Fi: người dùng giữ nút trên robot, robot phát SoftAP, điện thoại nối vào và nhập Wi-Fi nhà mới, robot lưu và tự kết nối lên Cloud Hub.">
-<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
-<rect class="flow-node" x="10" y="95" width="150" height="92" rx="12"/><text class="flow-title" x="85" y="127" text-anchor="middle">Người dùng</text><text class="flow-text" x="85" y="147" text-anchor="middle">Giữ nút trên robot 5 giây</text>
-<rect class="flow-node-accent" x="215" y="95" width="175" height="92" rx="12"/><text class="flow-title" x="302" y="127" text-anchor="middle">Robot ESP32-S3</text><text class="flow-text" x="302" y="147" text-anchor="middle">Phát SoftAP</text><text class="flow-text" x="302" y="164" text-anchor="middle">IoT-Bot-XXXX</text>
-<rect class="flow-node" x="445" y="95" width="175" height="92" rx="12"/><text class="flow-title" x="532" y="127" text-anchor="middle">Điện thoại</text><text class="flow-text" x="532" y="147" text-anchor="middle">Nối AP của robot</text><text class="flow-text" x="532" y="164" text-anchor="middle">Portal 192.168.4.1 mở ngay</text>
-<rect class="flow-node" x="660" y="95" width="110" height="92" rx="12"/><text class="flow-title" x="715" y="127" text-anchor="middle">Wi-Fi mới</text><text class="flow-text" x="715" y="147" text-anchor="middle">Robot tự join</text><text class="flow-text" x="715" y="164" text-anchor="middle">Lưu vào NVS</text>
-<line class="flow-line-solid" x1="162" y1="141" x2="205" y2="141" marker-end="url(#arr)"/><text class="flow-step" x="188" y="131" text-anchor="middle">1 Bật AP</text>
-<line class="flow-line-solid" x1="392" y1="141" x2="435" y2="141" marker-end="url(#arr)"/><text class="flow-step" x="418" y="131" text-anchor="middle">2 Kết nối</text>
-<line class="flow-line-solid" x1="622" y1="141" x2="650" y2="141" marker-end="url(#arr)"/><text class="flow-step" x="640" y="131" text-anchor="middle">3 Nhập mật khẩu</text>
-<path class="flow-return" d="M715 189 V260 H300" marker-end="url(#arr)"/>
-<text class="flow-text" x="500" y="238" text-anchor="middle">5 · Join xong → tự lên Cloud Hub (lần sau không cần portal nữa)</text>
-<text class="flow-text" x="390" y="282" text-anchor="middle">Không cần app, không cần Bluetooth — chạy trên cả iPhone Safari</text>
-<circle class="flow-packet" r="6"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" path="M162 141 H213"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M162 141 H213"/></circle> <circle class="flow-packet" r="6"><animateMotion dur="3.2s" begin="-0.8s" repeatCount="indefinite" path="M392 141 H443"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M392 141 H443"/></circle> <circle class="flow-packet" r="6"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M622 141 H658"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M622 141 H658"/></circle>
-<circle class="flow-packet2" r="6"><animateMotion dur="4.4s" begin="-1.2s" repeatCount="indefinite" path="M715 189 V260 H305"/></circle><circle class="flow-packet2" r="4" opacity="0.55"><animateMotion dur="4.4s" begin="-2.2s" repeatCount="indefinite" path="M715 189 V260 H305"/></circle>
-</svg></div><ol class="flow-steps"><li><strong><strong>1–2</strong></strong> Giữ nút trên robot 5 giây: robot phát SoftAP tên <code>IoT-Bot-XXXX</code>.</li><li><strong><strong>3</strong></strong> Điện thoại nối vào AP đó, captive portal tự mở ở <code>192.168.4.1</code> — không cần cài app, chạy cả trên iPhone Safari.</li><li><strong><strong>4–5</strong></strong> Chọn Wi-Fi nhà mới và nhập mật khẩu: robot lưu vào NVS, tự join và lên Cloud Hub. Lần sau tự nối, không cần portal nữa.</li></ol></figure>
-    <figure class="flow-fig searchable" id="so-do-server"><h3>3 · Server chết thì dựng server mới, robot tự tìm lại</h3><p class="flow-sub">Robot chỉ nhớ tên miền (DNS), không nhớ địa chỉ IP server.</p><div class="flow-scroll">
+    <figure class="flow-fig searchable" id="so-do-ota"><h3>Nâng cấp firmware cho đúng 1 robot — những con còn lại đứng yên</h3><p class="flow-sub">Bạn chỉ việc chọn 1 robot và bấm gán. Phần còn lại robot tự lo: tải bản mới, kiểm tra kỹ rồi mới chịu chạy thử.</p><div class="flow-chain">
+<div class="fnode"><span class="fnum">BƯỚC 1</span><h4>Admin Web</h4><p>Chọn <strong>đúng 1 robot</strong> và firmware mới.</p></div>
+<div class="farrow"><span class="flabel">Gán lệnh</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode accent"><span class="fnum">BƯỚC 2</span><h4>Cloud Hub</h4><p>Giữ lệnh riêng cho con đó, kèm file <code>.bin</code> và mã SHA256.</p></div>
+<div class="farrow"><span class="flabel">Robot ghé lấy</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">BƯỚC 3</span><h4>Robot ESP32-S3</h4><p>Tải <code>.bin</code>, <strong>đối chiếu SHA256</strong> rồi ghi vào partition đang rảnh.</p></div>
+<div class="farrow"><span class="flabel">Boot thử</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">BƯỚC 4</span><h4>Chạy thử</h4><p>Ổn thì dùng bản mới luôn. Lỗi thì <strong>tự quay về bản cũ</strong>.</p></div>
+</div><div class="flow-return-bar"><span class="fr-label">&#8617; Robot báo kết quả về Hub</span><span class="fr-line"></span><span class="fr-result ok">ota_success — chạy bản mới</span><span class="fr-result bad">ota_rollback — quay về bản cũ</span></div><p class="flow-note">Bản cũ vẫn còn nguyên trong <code>ota_0</code> / <code>ota_1</code> nên rollback chỉ mất vài giây — robot không bao giờ bị “brick” vì một bản cập nhật lỗi.</p></figure>
+    <figure class="flow-fig searchable" id="so-do-wifi"><h3>Đổi Wi-Fi ở nhà mới — không cần app, không cần Bluetooth</h3><p class="flow-sub">Giữ nút 5 giây là điện thoại tự nối vào robot và trang nhập Wi-Fi tự hiện ngay. Xong xuôi, lần sau không phải làm lại nữa.</p><div class="flow-chain">
+<div class="fnode"><span class="fnum">BƯỚC 1</span><h4>Người dùng</h4><p>Giữ nút trên robot <strong>đủ 5 giây</strong>.</p></div>
+<div class="farrow"><span class="flabel">Bật sóng</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode accent"><span class="fnum">BƯỚC 2</span><h4>Robot ESP32-S3</h4><p>Phát sóng <code>IoT-Bot-XXXX</code> chờ điện thoại nối vào.</p></div>
+<div class="farrow"><span class="flabel">Tự kết nối</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">BƯỚC 3</span><h4>Điện thoại</h4><p>Portal <code>192.168.4.1</code> tự mở — nhập Wi-Fi nhà mới vào.</p></div>
+<div class="farrow"><span class="flabel">Nhập mật khẩu</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">BƯỚC 4</span><h4>Wi-Fi nhà mới</h4><p>Robot lưu mật khẩu, tự nối và <strong>tự lên Cloud Hub</strong>.</p></div>
+</div><p class="flow-note">Từ lần sau, cứ bật nguồn là robot tự vào Wi-Fi nhà mới — <strong>không cần portal nữa</strong>, chạy ngon cả trên iPhone Safari.</p></figure>
+    <figure class="flow-fig searchable" id="so-do-server"><h3>3 · Server chết thì dựng server mới, robot tự tìm lại</h3><p class="flow-sub">Robot chỉ nhớ tên miền, không nhớ IP. Server cũ chết? Đổi DNS sang VPS mới là robot tự tìm lại — firmware không cần sửa một dòng nào.</p><div class="flow-scroll">
 <svg class="flow-svg" viewBox="0 0 780 320" role="img" aria-label="Sơ đồ đổi server: robot luôn gọi theo tên miền, DNS trỏ sang VPS mới khi VPS cũ chết, robot tự kết nối lại mà không cần cập nhật firmware.">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
 <rect class="flow-node" x="10" y="115" width="160" height="92" rx="12"/><text class="flow-title" x="90" y="147" text-anchor="middle">Robot ESP32-S3</text><text class="flow-text" x="90" y="167" text-anchor="middle">Chỉ nhớ tên miền</text><text class="flow-text" x="90" y="184" text-anchor="middle">hub.example.com</text>
@@ -410,7 +420,7 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 <text class="flow-text" x="380" y="300" text-anchor="middle">4 · Robot reconnect qua domain cũ — không cần OTA</text>
 <circle class="flow-packet" r="6"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" path="M407 135 H480 V75 H557"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M407 135 H480 V75 H557"/></circle> <circle class="flow-packet" r="6"><animateMotion dur="3.6s" begin="-1.4s" repeatCount="indefinite" path="M407 180 H485 V225 H557"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M407 180 H485 V225 H557"/></circle>
 <circle class="flow-packet2" r="6"><animateMotion dur="4.4s" begin="-1s" repeatCount="indefinite" path="M665 279 H90 V213"/></circle><circle class="flow-packet2" r="4" opacity="0.55"><animateMotion dur="4.4s" begin="-2.2s" repeatCount="indefinite" path="M665 279 H90 V213"/></circle>
-</svg></div><ol class="flow-steps"><li><strong><strong>1–2</strong></strong> Robot luôn gọi theo domain cố định nên firmware không cần sửa khi đổi server.</li><li><strong><strong>3</strong></strong> VPS cũ bị thu hồi → dựng VPS mới từ backup (DB + .env + file .bin), đổi DNS trỏ sang IP mới.</li><li><strong><strong>4</strong></strong> Robot tự reconnect qua domain cũ và heartbeat bình thường — không cần OTA chỉ để đổi server.</li></ol></figure>
+</svg></div></figure>
   </section>
   <section id="van-hanh">
     <p class="sub">Sau khi giao robot: cập nhật đúng một UUID, đổi server/Wi-Fi và xử lý sự cố từ xa.</p>
