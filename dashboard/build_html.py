@@ -40,29 +40,29 @@ aside.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 84px
 background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 aside.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
 aside.toc a{display:block;color:#344054;font-size:14px;padding:4px 6px;border-radius:8px;text-decoration:none}
-aside.toc a:hover{background:#eef2ff;text-decoration:none}
+aside.toc a:hover{background:#fafafa;text-decoration:none}
 aside.toc a.lv3{padding-left:20px;font-size:13px;color:var(--muted)}
-article{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 40px;box-shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);min-width:0}
+article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 40px;box-shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);min-width:0}
 article h1{font-size:clamp(28px,4vw,36px);font-weight:450;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:0 0 18px}
 article h2{font-size:26px;margin:36px 0 12px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:76px}
 article h3{font-size:20px;margin:28px 0 10px;scroll-margin-top:76px}
 article h4{font-size:17px;margin:22px 0 8px}
 article p{color:#262626;margin:10px 0;text-wrap:pretty}
-article ul,article ol{color:#344054;padding-left:24px}
+article ul,article ol{color:#262626;padding-left:24px}
 article li{margin:4px 0}
 article li.task{list-style:none;margin-left:-24px}
-article img{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
-pre{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:18px;overflow-x:auto;font-size:13.5px;line-height:1.6}
-pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+article img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+pre{margin:16px 0;background:#f5f5f5;color:#151515;border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6}
+pre code{display:block;background:transparent;border:0;padding:0;color:inherit;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre}
 pre.mermaid{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:center}
-code{background:#fafafa;color:#151515;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em;
-font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--blue);background:#eff6ff;border-radius:0 12px 12px 0;color:#344054}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fafafa;color:#151515;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:.92em}
+blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--blue);background:#fafafa;border-radius:0 8px 8px 0;color:#262626}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0}
 table{border-collapse:collapse;width:100%}
-th,td{font-variant-numeric:tabular-nums;padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:#344054}
-th{background:#f8fafc;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+th,td{font-variant-numeric:tabular-nums;padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:#262626}
+th{background:#fafafa;font-size:12px;font-weight:500;color:#595959;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:hover{background:#fafafa}
 tr:last-child td{border-bottom:0}
 .prevnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .prevnext a{font-weight:700}
