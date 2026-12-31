@@ -286,6 +286,8 @@ sequenceDiagram
     end
 ```
 
+> **Server mới này đặt ở đâu cho rẻ?** Xem [15-free-server-cloudhub.md](15-free-server-cloudhub.md): Render Free để demo ngay, Railway Free trong hạn credit, Oracle Always Free + Cloudflare Tunnel để chạy $0 bền vững — kèm giới hạn thật của từng gói (ngủ sau 15 phút, mất dữ liệu in-memory khi restart, “Out of host capacity”). Hub đã đọc được `PORT` và có CORS cho web remote nên deploy lên các nền tảng trên gần như không phải sửa code.
+
 ---
 
 ## Storyboard — từng cảnh để vẽ slide/demo
@@ -320,4 +322,5 @@ sequenceDiagram
 - Kiến trúc từng bước: [../architectures/README.md](../architectures/README.md)
 - Cấu trúc repo: [12-project-structure.md](12-project-structure.md)
 - Guide tổng: [11-complete-guide.md](11-complete-guide.md)
+- Server miễn phí cho Cloud Hub: [15-free-server-cloudhub.md](15-free-server-cloudhub.md)
 - Dashboard: [../dashboard/index.html](../dashboard/index.html)
