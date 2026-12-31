@@ -8,7 +8,7 @@ Trang tài liệu tĩnh cho thành viên. **Chỉ mục này (README) giải th�
 dashboard/
 ├─ index.html        # Trang chủ ngắn gọn (viết tay) — robot preview, BOM tóm tắt, bước 00–11
 ├─ build_html.py     # Sinh HTML từ .md, không cần thư viện ngoài
-├─ site/             # [TỰ SINH — không sửa tay] HTML + .md mirror từ docs/, architectures/, README, PLAN
+├─ site/             # [TỰ SINH — không sửa tay] chỉ .html từ docs/, architectures/, README, PLAN (.md gốc nằm ngoài site/)
 └─ assets/           # [TỰ SINH] bản sao của ../assets/ để Pages phục vụ được ảnh/BOM
 ```
 

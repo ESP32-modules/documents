@@ -413,7 +413,7 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
     <a class="brand" href="{html.escape(dashboard_href, quote=True)}">IoT Companion Bot</a>
     <nav>
       <a class="back-btn" href="{html.escape(dashboard_href, quote=True)}">&#8592; Quay lại Dashboard</a>
-      <a href="{html.escape(md_path.name, quote=True)}">File .md gốc</a>
+      <a href="https://github.com/ESP32-modules/project-plan/blob/main/{html.escape(md_path.relative_to(ROOT).as_posix(), quote=True)}" target="_blank" rel="noopener">File .md gốc</a>
     </nav>
   <div class="theme-switch" role="group" aria-label="Chủ đề giao diện">
         <button type="button" data-set-theme="light" aria-pressed="true" title="Light theme"><span class="dot" style="background:#ffffff" aria-hidden="true"></span><span class="lbl">Light</span></button>
@@ -467,12 +467,6 @@ def main() -> None:
             prev_path = group[idx - 1] if idx > 0 else None
             next_path = group[idx + 1] if idx + 1 < len(group) else None
             generated.append(build_page(md_path, prev_path, next_path))
-    for group in groups:
-        for md_path in group:
-            if md_path.exists():
-                dest = SITE / md_path.relative_to(ROOT)
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(md_path, dest)
     (DASHBOARD / '.nojekyll').write_text('', encoding='utf-8')
     for path in generated:
         print(f'generated {path.relative_to(ROOT)}')
