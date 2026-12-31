@@ -54,6 +54,8 @@ Mỗi phần triển khai có repo source riêng (đã tạo base + `PLAN.md` tr
 | [`cloud-hub`](https://github.com/ESP32-modules/cloud-hub) | FastAPI backend, DeepSeek, memory, face, STT/TTS, lệnh và release theo UUID | Chạy trên PC khi dev hoặc VPS/cloud khi bàn giao |
 | [`iot-bot-web`](https://github.com/ESP32-modules/iot-bot-web) | Admin Web của dev và PWA phụ huynh điều khiển robot bằng điện thoại | Local SoftAP portal vẫn nằm trong firmware |
 
+Preview `iot-bot-web`: https://esp32-modules.github.io/iot-bot-web/
+
 Repo này không lưu API key, `device_token`, file `.bin`, database production hay dữ liệu người dùng. Các repo source chỉ tham chiếu tài liệu tại đây; khi architecture thay đổi, phải sửa tài liệu trước rồi mới cập nhật code ở repo tương ứng.
 
 ## Trạng thái repo
