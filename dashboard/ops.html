@@ -460,13 +460,70 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 <div class="fnode"><span class="fnum">KHÔNG APP</span><h4>Đường chính: SoftAP</h4><p>Giữ nút 5 giây → sóng <code>IoT-Bot-XXXX</code> + QR → portal <code>192.168.4.1</code>. Chạy trên cả iPhone Safari.</p></div>
 </div><p class="flow-note">BLE tiện vì điện thoại không phải rời Wi-Fi nhà khi cài đặt, nhưng <strong>không thay SoftAP ở MVP</strong> — chưa có app thì BLE không dùng được trên iOS.</p></figure>
     <figure class="flow-fig searchable" id="so-do-storage"><h3>Thẻ nhớ 64GB — dùng cho việc gì, không phải để chứa hết mọi thứ</h3><p class="flow-sub">Flash 16MB chỉ giữ những thứ sống còn (danh tính, Wi-Fi, 2 slot firmware). Thẻ microSD 64GB là “kho local”: âm thanh, ảnh vòng đệm, hàng chờ đồng bộ và bộ nhớ đã đồng bộ — mất thẻ thì robot vẫn boot, chỉ mất phần offline phụ.</p>
-<div class="store-bar"><span><b>Âm thanh cache</b> — nhạc, câu chào, TTS lặp lại</span><span><i style="width:100%"></i></span><span class="amt">~16 GB</span></div>
-<div class="store-bar"><span><b>Ảnh camera vòng đệm</b> — JPEG tuần tự, tự xoá cũ</span><span><i style="width:100%"></i></span><span class="amt">~16 GB</span></div>
-<div class="store-bar"><span><b>Nhạc/media người dùng</b> — file hợp lệ nạp sẵn</span><span><i style="width:50%"></i></span><span class="amt">~8 GB</span></div>
-<div class="store-bar"><span><b>Memory + faces + sync-queue</b> — facts, vector mặt, hàng chờ</span><span><i style="width:13%"></i></span><span class="amt">~2 GB</span></div>
-<div class="store-bar"><span><b>Log + OTA staging</b> — nhật ký xoay vòng, file tải chờ verify</span><span><i style="width:7%"></i></span><span class="amt">~1 GB</span></div>
-<div class="store-bar free"><span><b>Trống dự phòng</b> — tăng trưởng, không chia cứng</span><span><i style="width:100%"></i></span><span class="amt">~21 GB</span></div>
-<p class="flow-note"><strong>Vì sao 64GB mà không phình:</strong> vector khuôn mặt rất nhỏ (model 512 số ≈ 2KB/người) nên thẻ chủ yếu chứa media + ảnh. Ảnh chạy vòng đệm tự xoá cũ, log xoay vòng, nhạc cache có hạn mức — thẻ đầy không bao giờ làm robot treo. Chi tiết chia thư mục và chính sách đầy thẻ: <a href="site/docs/14-local-storage-64gb.html">docs/14 — Local Storage 64GB</a>.</p></figure>
+<div class="store-bar"><span><b>Nhạc người dùng</b> — chỉ nạp file hợp lệ, không tự xoá</span><span><i style="width:100%"></i></span><span class="amt">24 GiB</span></div>
+<div class="store-bar"><span><b>Ảnh camera vòng đệm</b> — JPEG tuần tự, tự xoá cũ nhất</span><span><i style="width:67%"></i></span><span class="amt">16 GiB</span></div>
+<div class="store-bar"><span><b>Âm thanh cache</b> — câu chào, chuông, TTS theo hash chữ</span><span><i style="width:17%"></i></span><span class="amt">4 GiB</span></div>
+<div class="store-bar"><span><b>Memory + faces + sync-queue</b> — facts, vector mặt, hàng chờ</span><span><i style="width:4%"></i></span><span class="amt">~0,8 GiB</span></div>
+<div class="store-bar"><span><b>Log + OTA staging</b> — xoay vòng 14 ngày, 1 file tải chờ verify</span><span><i style="width:3%"></i></span><span class="amt">~0,5 GiB</span></div>
+<div class="store-bar free"><span><b>Trống + hao phí FAT32</b> — thẻ 64GB quảng cáo chỉ ~58 GiB dùng được</span><span><i style="width:54%"></i></span><span class="amt">~13 GiB</span></div>
+<p class="flow-note"><strong>Vì sao 64GB mà không phình:</strong> vector khuôn mặt rất nhỏ (512 số float32 = 2KB/vector) nên thẻ chủ yếu chứa media + ảnh. Ảnh chạy vòng đệm tự xoá cũ, log xoay vòng, mỗi thư mục có quota cứng — thẻ đầy không bao giờ làm robot treo. Xem <a href="#chi-tiet-local">bảng quota, bản đồ flash và manifest ngay bên dưới</a>, chi tiết: <a href="site/docs/14-local-storage-64gb.html">docs/14 — Local Storage 64GB</a>.</p></figure>
+  </section>
+
+  <section id="chi-tiet-local">
+    <p class="kicker">Số liệu thật, không hứa suông</p>
+    <h2 style="font-size:24px">Chi tiết local — quota, bản đồ flash, manifest OTA</h2>
+    <p class="sub">Mọi con số dưới đây khớp 1-1 với <a href="site/docs/14-local-storage-64gb.html">docs/14</a> và partition trong firmware. Thẻ “64GB” quảng cáo thực tế chỉ cho ~58 GiB dùng được.</p>
+
+    <details class="searchable" open><summary>Bản đồ flash 16 MiB — slot OTA 6 MiB, file .bin không được vượt</summary>
+      <div class="body"><div class="table-wrap"><table>
+        <thead><tr><th>Offset</th><th>Partition</th><th>Kích thước</th><th>Vai trò</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0x9000</td><td><code>nvs</code></td><td class="num">64 KiB</td><td>UUID/token, Wi-Fi, cấu hình boot, alarm mirror, bộ đếm chống trùng sync</td></tr>
+          <tr><td class="num">0x19000</td><td><code>phy_init</code></td><td class="num">4 KiB</td><td>Cal RF</td></tr>
+          <tr><td class="num">0x1A000</td><td><code>otadata</code></td><td class="num">8 KiB</td><td>Chọn slot đang boot</td></tr>
+          <tr><td class="num">0x20000</td><td><code>factory</code></td><td class="num">3 MiB</td><td>Ảnh gốc nạp USB/cứu hộ — không phải đích OTA thường</td></tr>
+          <tr><td class="num">0x320000</td><td><code>ota_0</code></td><td class="num">6 MiB</td><td>Slot A</td></tr>
+          <tr><td class="num">0x920000</td><td><code>ota_1</code></td><td class="num">6 MiB</td><td>Slot B</td></tr>
+          <tr><td class="num">0xF20000</td><td>Trống cuối flash</td><td class="num">~896 KiB</td><td>Dự trữ coredump / khoá bảo mật sau này</td></tr>
+        </tbody></table></div>
+        <p>Chốt layout này <strong>trước lô giao đầu tiên</strong> — đổi partition sau khi đã giao robot thì không OTA qua được. CI chặn mọi bản build có file <code>.bin</code> vượt 6 MiB.</p></div></details>
+
+    <details class="searchable" open><summary>Quota thẻ SD theo thư mục — tổng cap ~45 GiB, chừa ~13 GiB trống</summary>
+      <div class="body"><div class="table-wrap"><table>
+        <thead><tr><th>Thư mục</th><th>Quota</th><th>Tự xoá theo</th><th>Số thật</th></tr></thead>
+        <tbody>
+          <tr><td><code>audio/</code></td><td class="num">4 GiB</td><td>LRU theo lần phát; chuông đang gắn alarm không bị xoá</td><td>4 GiB chứa ~11.000 phút giọng nói MP3 48 kbps</td></tr>
+          <tr><td><code>camera-ring/</code></td><td class="num">16 GiB</td><td>FIFO số thứ tự, xoá cả dòng index</td><td>Frame ~50 KB → ~335.000 frame; canh chuyển động 10 giây/frame giữ ~38 ngày</td></tr>
+          <tr><td><code>music/</code></td><td class="num">24 GiB</td><td>Không tự xoá — báo rõ khi nạp vượt quota</td><td>MP3 128 kbps: ~8.700 bài 3 phút</td></tr>
+          <tr><td><code>faces/</code></td><td class="num">50 MiB</td><td>Theo lệnh <code>forget</code> từ Hub</td><td>2 KB/vector × 10 vector/người; 20 người mới ~400 KB</td></tr>
+          <tr><td><code>memory/</code></td><td class="num">256 MiB</td><td>Theo <code>forget</code>; Hub là nguồn sự thật</td><td>Hơn 1 triệu fact ngắn — quota chỉ là trần an toàn</td></tr>
+          <tr><td><code>sync-queue/</code></td><td class="num">512 MiB</td><td>Chỉ xoá sau ack; telemetry cũ gộp lại trước</td><td>Segment 4 MiB/record kèm CRC32; lỗi thì vào dead-letter sau 5 lần</td></tr>
+          <tr><td><code>logs/</code></td><td class="num">512 MiB</td><td>Giữ 14 ngày, xoá ngày cũ nhất</td><td>—</td></tr>
+          <tr><td><code>ota-staging/</code></td><td class="num">≤ 6 MiB</td><td>Xoá ngay sau flash hoặc verify fail</td><td>Đúng 1 file tải chờ verify</td></tr>
+        </tbody></table></div>
+        <p>Luôn giữ <strong>tối thiểu 4 GiB trống</strong> cho ghi phụ; thông tin chi tiết về cụm FAT32 và lý do gộp JSONL: <a href="site/docs/14-local-storage-64gb.html">docs/14 mục 3–5</a>.</p></div></details>
+
+    <details class="searchable"><summary>Offline chạy được tới đâu — bảng trung thực từng tính năng</summary>
+      <div class="body"><div class="table-wrap"><table>
+        <thead><tr><th>Tính năng</th><th>Offline</th><th>Chi tiết</th></tr></thead>
+        <tbody>
+          <tr><td>Báo thức/hẹn giờ</td><td><strong>Đầy đủ</strong></td><td>DS3231 + mirror trong NVS; mất thẻ SD vẫn reo bằng tone nhúng firmware</td></tr>
+          <tr><td>Né vật cản, khoá motor pin yếu/sạc</td><td><strong>Đầy đủ</strong></td><td>FSM trên ESP32-S3, không chờ Hub</td></tr>
+          <tr><td>Phát nhạc/câu chào/TTS đã tải</td><td><strong>Đầy đủ</strong></td><td>Chỉ phát lại thứ đã có trên SD từ đợt online trước</td></tr>
+          <tr><td>Hỏi đáp mới, search tin mới</td><td>Chờ mạng</td><td>Không có LLM/STT local ở MVP</td></tr>
+          <tr><td>Ra lệnh giọng nói mới</td><td>Chờ mạng</td><td>Chưa có STT offline — Phase 2 mới có wake-word/lệnh cố định</td></tr>
+          <tr><td>Chào đúng tên theo khuôn mặt</td><td>Chờ mạng</td><td>Face chạy trên Hub; offline chỉ chào chung, không khẳng định đúng tên</td></tr>
+          <tr><td>Enroll mặt mới / forget / nhận OTA</td><td>Hàng chờ</td><td>Ghi vào sync-queue, xử lý khi online; Hub giữ lệnh OTA theo UUID</td></tr>
+        </tbody></table></div></div></details>
+
+    <details class="searchable"><summary>Manifest GitHub + bảo mật OTA — SHA256 thôi chưa đủ chống giả mạo</summary>
+      <div class="body">
+        <p><code>version.json</code> trong GitHub Release gồm <code>version</code>, <code>protocol_min/max</code>, <code>url</code> HTTPS, <code>sha256</code>, <code>size_bytes</code>, <code>min_battery_percent</code> và <code>channel</code>. Robot poll tối đa mỗi 6 giờ — không gọi GitHub API mỗi lần boot.</p>
+        <p><strong>Lớp MVP bắt buộc:</strong> robot chỉ OTA khi nhận lệnh qua WSS đã xác thực bằng <code>device_token</code> của chính nó; Hub gửi kèm version/URL/SHA256/size. <strong>Lớp production:</strong> ký số firmware (Secure Boot V2 + app signing) để bootloader tự verify trước khi chạy — bật Secure Boot là cháy eFuse, chỉ bật sau khi test kỹ. Chi tiết: <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10</a>.</p>
+      </div></details>
+
+    <details class="searchable"><summary>Mất điện giữa lúc đồng bộ — dữ liệu có hỏng không?</summary>
+      <div class="body">Không hỏng dây chuyền: segment ghi dở phát hiện bằng CRC32 và bỏ qua dòng cuối; file ảnh ghi qua file tạm rồi rename nguyên tử; segment đã gửi nhưng chưa ack thì gửi lại và Hub khử trùng theo <code>event_id</code> (UNIQUE trên DB). Record sai schema bị cách ly vào dead-letter sau 5 lần thử thay vì chặn cả hàng chờ.</div></details>
   </section>
   <section id="van-hanh">
     <p class="sub">Sau khi giao robot: cập nhật đúng một UUID, đổi server/Wi-Fi và xử lý sự cố từ xa.</p>
@@ -477,9 +534,9 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
     <details class="searchable"><summary>Mất Wi-Fi/mất điện thì robot còn làm được gì?</summary>
       <div class="body">Chạy local-first trên ESP32-S3: báo thức/hẹn giờ bằng RTC DS3231 + bản sao NVS, né vật cản ToF/bumper (dừng → lùi → quay), phát nhạc/câu chào đã cache trên thẻ SD, chào người quen bằng facts đã đồng bộ, đo pin và khoá motor khi pin yếu/sạc. Chỉ chat DeepSeek, search tin mới, STT/TTS mới và face trên Hub phải chờ mạng. Mọi sự kiện lúc offline ghi vào <code>sync-queue</code> trên SD, có mạng lại thì đẩy lên Hub theo <code>event_id</code> chống trùng — xem <a href="#so-do-offline">sơ đồ offline</a> và <a href="#so-do-sync">sơ đồ đồng bộ</a>, chi tiết: <a href="site/docs/14-local-storage-64gb.html">docs/14 — Local Storage 64GB</a>.</div></details>
     <details class="searchable"><summary>Thẻ microSD 64GB dùng để làm gì? Mất thẻ có hỏng robot không?</summary>
-      <div class="body">Flash 16MB chỉ giữ thứ sống còn: <code>device_uuid</code>/<code>device_token</code>, Wi-Fi, 2 slot firmware OTA. Thẻ 64GB là kho local: audio cache (~16GB), ảnh camera vòng đệm (~16GB, tự xoá cũ), nhạc người dùng (~8GB), memory/faces/sync-queue (~2GB), log + OTA staging (~1GB), trống dự phòng ~21GB. Thẻ đầy thì xoá ảnh/TTS cũ trước, không xoá alarm/sync-queue. Mất/rút thẻ robot vẫn boot từ flash và chạy an toàn, chỉ mất phần offline phụ — xem <a href="#so-do-storage">sơ đồ thẻ 64GB</a> và <a href="site/docs/14-local-storage-64gb.html">docs/14</a>.</div></details>
+      <div class="body">Flash 16MB chỉ giữ thứ sống còn: <code>device_uuid</code>/<code>device_token</code>, Wi-Fi, 2 slot firmware OTA. Thẻ 64GB quảng cáo chỉ ~58 GiB dùng được: nhạc người dùng 24 GiB (không tự xoá), ảnh vòng đệm 16 GiB, audio cache 4 GiB, faces 50 MiB + memory 256 MiB + sync-queue 512 MiB, log 512 MiB/14 ngày, OTA staging ≤6 MiB, chừa ~13 GiB trống và hao phí FAT32. Thẻ đầy thì xoá ảnh/TTS cũ trước, không xoá alarm/sync-queue. Mất/rút thẻ robot vẫn boot từ flash và chạy an toàn, chỉ mất phần offline phụ — xem <a href="#so-do-storage">sơ đồ thẻ 64GB</a> và <a href="site/docs/14-local-storage-64gb.html">docs/14</a>.</div></details>
     <details class="searchable"><summary>Update firmware mới bằng GitHub như thế nào?</summary>
-      <div class="body">Tạo tag <code>v1.2.4</code> → GitHub Actions build <code>bot-v1.2.4.bin</code>, tính SHA256, sinh <code>version.json</code> và đăng lên GitHub Release. Admin Web chọn đúng 1 UUID, Cloud Hub tạo lệnh OTA kèm URL GitHub + SHA256. Robot tải từ GitHub (HTTPS), verify SHA256, ghi slot rảnh, reboot chạy thử; lỗi thì tự rollback. <code>version.json</code> latest chỉ là manifest mặc định — lệnh theo UUID mới quyết định con nào lên bản nào. Xem <a href="#so-do-ota">sơ đồ GitHub OTA</a> và <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10</a>.</div></details>
+      <div class="body">Tạo tag <code>v1.2.4</code> → GitHub Actions build <code>bot-v1.2.4.bin</code>, tính SHA256, sinh <code>version.json</code> và đăng lên GitHub Release. Admin Web chọn đúng 1 UUID, Cloud Hub tạo lệnh OTA kèm URL GitHub + SHA256. Robot tải từ GitHub (HTTPS), verify SHA256 + kích thước, ghi slot rảnh, reboot chạy thử; lỗi thì tự rollback. SHA256 trong manifest công khai chỉ chống hỏng file — MVP robot chỉ OTA theo lệnh WSS đã xác thực bằng device_token của chính nó, production ký số firmware để bootloader tự verify. Xem <a href="#chi-tiet-local">bảng manifest &amp; bảo mật</a>. <code>version.json</code> latest chỉ là manifest mặc định — lệnh theo UUID mới quyết định con nào lên bản nào. Xem <a href="#so-do-ota">sơ đồ GitHub OTA</a> và <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10</a>.</div></details>
     <details class="searchable"><summary>Có BLE để cài Wi-Fi không?</summary>
       <div class="body">ESP32-S3 chỉ có BLE (không có Bluetooth Classic) và iOS bắt buộc app thật, nên BLE chỉ là phương án sau MVP gắn với Parent App (điện thoại không phải rời Wi-Fi nhà khi cài đặt). Đường chính không cần app vẫn là SoftAP + QR: giữ nút 5 giây, mở mục Wi-Fi thấy sóng <code>IoT-Bot-XXXX</code> là nối được trên cả iPhone Safari — xem <a href="#so-do-ble">sơ đồ BLE dự phòng</a>.</div></details>
     <details class="searchable"><summary>Điện thoại tìm robot ở đâu khi đổi Wi-Fi?</summary>

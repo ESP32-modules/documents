@@ -26,7 +26,8 @@ firmware/
 ```
 
 - [ ] Dùng ESP-IDF chính thức cho OTA/NVS/Wi-Fi provisioning.
-- [ ] Partition table từ bản đầu tiên: `nvs`, `otadata`, `ota_0`, `ota_1`. Hai slot OTA đủ lớn cho app tương lai (flash 16MB: mỗi slot 6MB, factory 3MB dự phòng nạp USB).
+- [ ] Partition table chốt cứng từ bản đầu (flash 16 MiB, phân vùng app align 64 KiB): `nvs` 64 KiB @`0x9000`, `phy_init` 4 KiB, `otadata` 8 KiB, `factory` 3 MiB @`0x20000` (nạp USB/cứu hộ), `ota_0`/`ota_1` **6 MiB mỗi slot**, ~896 KiB trống cuối flash. File `.bin` phát hành phải **≤ 6 MiB** — CI chặn vượt cỡ. Đổi layout sau khi giao robot = không OTA qua được, xem mapping đầy đủ ở [docs/14 mục 2](../docs/14-local-storage-64gb.md).
+- [ ] Boot bản OTA mới chỉ gọi `esp_ota_mark_app_valid_cancel_rollback()` **sau** khi tự kiểm tra đạt (Hub heartbeat được, motor dừng được, pin đọc được) trong 60 giây; chưa mark mà crash-loop thì bootloader tự rollback.
 - [ ] **microSD 64GB** là kho local (không phải nơi chứa firmware/token): audio cache, ảnh vòng đệm, nhạc, memory/faces đã đồng bộ, `sync-queue`, log. Mất thẻ → robot vẫn boot từ flash. Chi tiết: [docs/14](../docs/14-local-storage-64gb.md).
 - [ ] Bật log theo module, watchdog, in `fw` + `protocol` lúc boot.
 

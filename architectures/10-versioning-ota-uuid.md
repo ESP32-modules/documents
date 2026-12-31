@@ -14,34 +14,38 @@ MAJOR  đổi protocol: nâng Hub trước, OTA từng con sau
 ```
 
 - [ ] `firmware_version` và `protocol_version` độc lập.
-- [ ] Mỗi release có: `.bin`, SHA256, notes, `min_battery_percent`, `protocol_min`.
+- [ ] Mỗi release có: `.bin`, SHA256, `size_bytes`, notes, `min_battery_percent`, `protocol_min`, `protocol_max`, `channel`. File `.bin` **≤ 6 MiB** (cỡ slot OTA) — CI chặn vượt cỡ trước khi tạo Release.
 - [ ] Kho lưu nhiều bản cũ để rollback đích danh theo UUID.
-- [ ] Partition từ bản đầu: `ota_0` đang chạy, `ota_1` dự phòng, `otadata`.
-- [ ] Nếu sau này bật Secure Boot/chữ ký số: ký trước khi upload, robot verify trước khi flash.
+- [ ] Partition từ bản đầu: `factory` 3 MiB @`0x20000`, `ota_0`/`ota_1` 6 MiB mỗi slot, `otadata`; layout đầy đủ ở [docs/14 mục 2](../docs/14-local-storage-64gb.md). Hai slot bằng cỡ nhau, không đổi sau khi giao robot.
+- [ ] **Bảo mật theo 2 lớp:** (1) MVP — robot chỉ flash khi nhận lệnh qua kênh đã xác thực bằng `device_token` của chính nó (WSS), Hub gửi kèm version/url/sha256/size; SHA256 trong `version.json` công khai chỉ chống hỏng file, **không** chống giả mạo. (2) Production — ký số firmware + Secure Boot V2 để bootloader verify chữ ký trước khi chạy bất kể nguồn tải. Bật Secure Boot V2 cháy eFuse không đảo ngược được: chỉ bật sau khi test kỹ, khoá ký nằm ngoài repo.
 
 ## Luồng update đúng 1 con trong 10 con
 
 ```text
 1) Build bot-v1.2.4.bin → tự test trên bàn → tính SHA256
 2) Phát hành trên GitHub Release: tag `v1.2.4` → GitHub Actions build
-   `bot-v1.2.4.bin` + tính SHA256 + sinh `version.json`
-   (version + browser_download_url HTTPS + sha256 + min_battery_percent)
-   → GitHub là kho chứa file; Hub không chứa `.bin`
+   `bot-v1.2.4.bin` (fail nếu > 6 MiB) + tính SHA256 + sinh `version.json`:
+   { version, protocol_min, protocol_max, url, sha256, size_bytes,
+     min_battery_percent, channel } — mẫu đầy đủ ở [docs/14 mục 9](../docs/14-local-storage-64gb.md)
+   → GitHub là kho chứa file; Hub không chứa `.bin`.
+   Robot poll manifest tối đa mỗi 6 giờ, không gọi GitHub API mỗi lần boot
 3) Tạo release record trên Hub: v1.2.4 + url GitHub + sha256 + notes
    → Chưa gán cho con nào, nên chưa con nào tự lên.
    `version.json` latest chỉ là manifest mặc định — lệnh theo UUID mới
    là quyền quyết định nâng cấp
 4) Admin Web: tìm robot đích theo nhãn/UUID (vd A1B2...) → “Cập nhật firmware” → v1.2.4
 5) Server tạo command { command_id, device_uuid=A1B2..., action:"ota",
-                        version:"1.2.4", url, sha256, force:false }
+                        version:"1.2.4", url, sha256, size_bytes, force:false }
+   (chỉ qua WSS đã xác thực device_token; manifest public không tự kích hoạt flash)
 6) Chỉ A1B2 nhận lệnh; 9 con còn lại không có lệnh này trong queue
-7) Bot kiểm tra pin ≥ ngưỡng, không chat/không chạy motor/không OTA dở
+7) Bot kiểm tra pin ≥ min_battery_percent, không chat/không chạy motor/
+   không đang OTA dở, file đích ≤ 6 MiB
    → Đủ: accepted → tải `.bin` từ URL GitHub Release (HTTPS, follow redirect)
-   → verify SHA256 → ghi slot trống → reboot
-   → Thiếu: deferred (vd battery_low), server thử lại sau
-8) Boot mới tự kiểm tra Hub + heartbeat trong 60s
-   ├─ OK   → mark valid → ota_success, Admin thấy A1B2=1.2.4
-   └─ Lỗi  → rollback bản cũ → ota_rollback + error_code
+   → verify size_bytes + SHA256 → ghi slot trống → reboot
+   → Thiếu/sai: deferred (battery_low) hoặc ota_rejected (sha/size), không flash
+8) Boot mới tự kiểm tra trong 60s (Wi-Fi↔Hub, motor dừng được, pin đọc được)
+   ├─ OK   → esp_ota_mark_app_valid_cancel_rollback() → ota_success
+   └─ Lỗi/chưa mark mà crash-loop → bootloader rollback bản cũ → ota_rollback
 ```
 
 ## Rollout mở rộng
@@ -69,7 +73,8 @@ Canary: 1 con → theo dõi heartbeat/log/crash 24h
 
 - [ ] Gán v-test cho 1 UUID, 9 UUID còn lại không đổi version.
 - [ ] Pin thấp → lệnh deferred, không flash.
-- [ ] Sai SHA256/url → bot từ chối, không flash.
+- [ ] Sai SHA256/size/url → bot từ chối (`ota_rejected`), không flash; tự tải `latest` cao hơn mà không có lệnh Hub đã xác thực → không flash.
+- [ ] File `.bin` > 6 MiB → CI chặn ở bước build, không tạo Release.
 - [ ] Bản cố tình crash → tự rollback và báo lỗi.
 - [ ] Mất điện lúc ghi slot trống → boot lại bản cũ.
 
