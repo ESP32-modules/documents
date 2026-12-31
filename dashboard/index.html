@@ -410,12 +410,12 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
       <thead><tr><th>Repo</th><th>Sở hữu</th><th>Đầu ra</th></tr></thead>
       <tbody>
         <tr><td><code>project-plan</code></td><td>Tài liệu, dashboard, task 00–11, checklist/gate, SOP</td><td>Trang tĩnh này (repo hiện tại)</td></tr>
-        <tr><td><a href="https://github.com/ESP32-modules/esp32-firmware"><code>esp32-firmware</code></a></td><td>Firmware ESP-IDF: SoftAP portal, camera/audio/display, motion, battery/RTC, OTA client, danh tính thiết bị</td><td>File <code>.bin</code> theo Git tag</td></tr>
-        <tr><td><a href="https://github.com/ESP32-modules/cloud-hub"><code>cloud-hub</code></a></td><td>FastAPI: DeepSeek, STT/TTS, face, memory, devices DB, command queue, release theo UUID</td><td>Server PC (dev) / VPS (bàn giao)</td></tr>
-        <tr><td><a href="https://github.com/ESP32-modules/iot-bot-web"><code>iot-bot-web</code></a></td><td>Admin Web + PWA phụ huynh: quản lý robot, enroll, gửi lệnh OTA/đổi Wi-Fi từ xa</td><td>Web tĩnh</td></tr>
+        <tr><td><a href="https://github.com/ESP32-modules/esp32-firmware"><code>esp32-firmware</code></a> · <a href="https://github.com/ESP32-modules/esp32-firmware/blob/main/STRUCTURE.md">STRUCTURE</a></td><td>Firmware ESP-IDF: SoftAP portal, camera/audio/display, motion, battery/RTC, OTA client, danh tính thiết bị</td><td>File <code>.bin</code> theo Git tag</td></tr>
+        <tr><td><a href="https://github.com/ESP32-modules/cloud-hub"><code>cloud-hub</code></a> · <a href="https://github.com/ESP32-modules/cloud-hub/blob/main/STRUCTURE.md">STRUCTURE</a></td><td>FastAPI: DeepSeek, STT/TTS, face, memory, devices DB, command queue, release theo UUID</td><td>Server PC (dev) / VPS (bàn giao)</td></tr>
+        <tr><td><a href="https://github.com/ESP32-modules/iot-bot-web"><code>iot-bot-web</code></a> · <a href="https://github.com/ESP32-modules/iot-bot-web/blob/main/STRUCTURE.md">STRUCTURE</a></td><td>Admin Web + PWA phụ huynh: quản lý robot, enroll, gửi lệnh OTA/đổi Wi-Fi từ xa</td><td>Web tĩnh</td></tr>
       </tbody>
     </table></div>
-    <p class="sub" style="margin-top:12px">Ranh giới cứng: DeepSeek API key chỉ ở <code>cloud-hub</code>; SoftAP portal ở trong firmware (không phải web repo); repo này không chứa API key, token, file <code>.bin</code> hay dữ liệu production.</p>
+    <p class="sub" style="margin-top:12px">Mỗi repo source có plan cấu trúc riêng (<code>STRUCTURE.md</code>) và rule code trong <code>.cursor/rules/</code> — sửa code phải theo cấu trúc đã chốt, không tự thêm tầng/file. Ranh giới cứng: DeepSeek API key chỉ ở <code>cloud-hub</code>; SoftAP portal ở trong firmware (không phải web repo); repo này không chứa API key, token, file <code>.bin</code> hay dữ liệu production.</p>
   </section>
 
   <section class="searchable">
