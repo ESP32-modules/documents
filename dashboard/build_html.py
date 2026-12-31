@@ -105,6 +105,30 @@ tr:last-child td{border-bottom:0}
 @media(max-width:1150px){.theme-switch .lbl{display:none}}
 @media(max-width:900px){.topbar-in{flex-wrap:wrap}}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:20px;padding:24px 16px 48px}aside.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--fill-subtle)}aside.toc a{border-left:0;padding:4px 6px;display:inline-block}aside.toc a.lv3{padding-left:6px}article{padding:26px 20px}.topbar .src{display:none}}
+/* Responsive pass (docs): 2-row header, scrollable nav, compact article */
+img{max-width:100%}
+.topbar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{flex:0 0 auto;white-space:nowrap}
+@media(max-width:900px){
+  .topbar-in{display:flex;flex-wrap:wrap;gap:4px 12px;padding-top:8px;padding-bottom:8px;min-height:0}
+  .topbar .brand{order:1}
+  .theme-switch{order:2;margin-left:auto}
+  .topbar nav{order:3;flex-basis:100%}
+  .layout{padding:20px 16px 48px;gap:16px}
+  aside.toc{max-height:200px;overflow:auto}
+  article{padding:24px 18px}
+  article h1{font-size:28px}
+  .prevnext{flex-direction:column}
+  .prevnext a{justify-content:center}
+}
+@media(max-width:560px){
+  .topbar .brand{font-size:15px}
+  .topbar nav a{min-height:38px;padding:0 12px;font-size:13px}
+  .theme-switch button{min-height:36px;padding:0 9px}
+  article{padding:20px 14px;border-radius:10px}
+  pre{padding:12px}
+}
 """
 
 MERMAID_JS = """

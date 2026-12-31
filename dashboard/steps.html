@@ -194,6 +194,31 @@ a.card{transition:transform 150ms ease-out,border-color 150ms ease-out,backgroun
 a.card:hover{transform:translateY(-2px)}
 a.card::after{content:"\2192";display:block;margin-top:10px;color:var(--muted)}
 @media(max-width:900px){.topbar{flex-wrap:wrap}.hero{padding-top:36px}}
+
+/* Responsive pass: tidy 2-row header on narrow screens, no cropped hero image */
+img{max-width:100%}
+.hero>*,.grid>*,.step>*,.topbar>*{min-width:0}
+figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
+@media(max-width:900px){
+  .topbar{display:flex;flex-wrap:wrap;gap:4px 12px;padding-top:8px;padding-bottom:8px;min-height:0}
+  .brand{order:1}
+  .header-actions{order:2;margin-left:auto}
+  nav.links{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:0;padding-bottom:2px}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{flex:0 0 auto;min-height:40px;padding:0 14px}
+  .searchbox input{width:140px}
+  .hero{grid-template-columns:1fr;gap:28px;padding:36px 0 32px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px 48px}
+  .topbar{padding-left:16px;padding-right:16px}
+  .brand{font-size:16px}
+  .searchbox{display:none}
+  .theme-switch button{min-height:36px;padding:0 9px}
+  .hero h1{font-size:clamp(30px,9vw,38px);line-height:1.12}
+  .cta .btn{flex:1 1 150px}
+  figure.preview figcaption{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -252,12 +277,14 @@ document.getElementById("steps-grid").innerHTML = STEPS.map(function(s, i){
 }).join("");
 
 var searchInput = document.getElementById("search");
+if(searchInput){
 searchInput.addEventListener("input", function(){
   var q = searchInput.value.trim().toLowerCase();
   document.querySelectorAll(".searchable").forEach(function(el){
     el.style.display = (!q || el.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
   });
 });
+}
 </script>
 <script>
 (function(){
