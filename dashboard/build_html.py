@@ -31,18 +31,24 @@ body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI"
 background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-padding:10px 18px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
-.topbar a{font-weight:700;font-size:14px}
-.topbar .spacer{flex:1}.topbar .src{color:var(--muted);font-weight:600}
-.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;max-width:1320px;margin:0 auto;padding:24px 18px 48px}
-aside.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 84px);overflow:auto;
-background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-aside.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
-aside.toc a{display:block;color:#344054;font-size:14px;padding:4px 6px;border-radius:8px;text-decoration:none}
-aside.toc a:hover{background:#fafafa;text-decoration:none}
-aside.toc a.lv3{padding-left:20px;font-size:13px;color:var(--muted)}
-article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 40px;box-shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);min-width:0}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:80rem;margin:0 auto;padding:0 20px;min-height:56px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.topbar .brand{font-weight:600;letter-spacing:-.02em;color:var(--ink);font-size:15px}
+.topbar .brand:hover{text-decoration:none}
+.topbar nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.topbar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#595959;font-size:14px;font-weight:500;border-radius:8px}
+.topbar nav a:hover{color:var(--ink);background:#f5f5f5;text-decoration:none}
+.topbar nav a:active{transform:scale(.97)}
+.topbar .src{margin-left:auto;color:var(--muted);font-size:13px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;max-width:42ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .progress{height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;max-width:80rem;margin:0 auto;padding:32px 20px 56px}
+aside.toc{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 104px);overflow:auto;padding:4px 0}
+aside.toc h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+aside.toc a{display:block;color:#595959;font-size:14px;line-height:1.45;padding:5px 10px;border-radius:8px;border-left:2px solid transparent;text-decoration:none}
+aside.toc a:hover{color:var(--ink);background:#fafafa;text-decoration:none}
+aside.toc a.active{color:var(--ink);font-weight:600;border-left-color:var(--blue)}
+aside.toc a.lv3{padding-left:22px;font-size:13px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:36px 44px;box-shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);min-width:0}
 article h1{font-size:clamp(28px,4vw,36px);font-weight:450;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:0 0 18px}
 article h2{font-size:26px;margin:36px 0 12px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:76px}
 article h3{font-size:20px;margin:28px 0 10px;scroll-margin-top:76px}
@@ -64,11 +70,13 @@ th,td{font-variant-numeric:tabular-nums;padding:11px 13px;text-align:left;vertic
 th{background:#fafafa;font-size:12px;font-weight:500;color:#595959;text-transform:uppercase;letter-spacing:.04em}
 tbody tr:hover{background:#fafafa}
 tr:last-child td{border-bottom:0}
-.prevnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
-.prevnext a{font-weight:700}
+.prevnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.prevnext a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:14px;font-weight:500}
+.prevnext a:hover{background:#fafafa;text-decoration:none}
+.prevnext a:active{transform:scale(.97)}
 .footer-note{color:var(--muted);font-size:13px;margin-top:22px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media(max-width:900px){.layout{grid-template-columns:1fr}aside.toc{position:static;max-height:none}article{padding:24px 18px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:20px;padding:24px 16px 48px}aside.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fafafa}aside.toc a{border-left:0;padding:4px 6px;display:inline-block}aside.toc a.lv3{padding-left:6px}article{padding:26px 20px}.topbar .src{display:none}}
 """
 
 MERMAID_JS = """
@@ -76,6 +84,59 @@ MERMAID_JS = """
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'default'});}</script>
 """
 
+
+
+SCROLL_JS = """
+<script>
+(function(){
+  try{history.scrollRestoration='manual';}catch(e){}
+  var key='scroll:'+location.pathname+location.search;
+  var saved=null;
+  try{saved=sessionStorage.getItem(key);}catch(e){}
+  var de=document.documentElement;
+  var prevBehavior=de.style.scrollBehavior;
+  de.style.scrollBehavior='auto';
+  function restore(){
+    if(location.hash) return;
+    if(saved!==null){var y=parseInt(saved,10); if(!isNaN(y)&&y>0) window.scrollTo(0,y);}
+  }
+  requestAnimationFrame(function(){restore(); setTimeout(restore,60); setTimeout(restore,300);});
+  var ticking=false;
+  function save(){
+    if(!ticking){ticking=true; requestAnimationFrame(function(){
+      try{sessionStorage.setItem(key,String(window.scrollY));}catch(e){}
+      ticking=false;
+    });}
+  }
+  window.addEventListener('scroll',save,{passive:true});
+  window.addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(window.scrollY));}catch(e){}});
+  window.addEventListener('pageshow',function(){restore(); setTimeout(function(){de.style.scrollBehavior=prevBehavior;},350);});
+  var bar=document.getElementById('progress');
+  function prog(){
+    if(!bar) return;
+    var h=de.scrollHeight-window.innerHeight;
+    var p=h>0 ? Math.min(1,Math.max(0,window.scrollY/h)) : 0;
+    bar.style.transform='scaleX('+p+')';
+  }
+  window.addEventListener('scroll',prog,{passive:true});
+  requestAnimationFrame(prog);
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length && 'IntersectionObserver' in window){
+    var map={};
+    links.forEach(function(a){ if(a.hash) map[a.hash.slice(1)]=a; });
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.classList.remove('active');});
+          var a=map[en.target.id]; if(a) a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-80px 0px -70% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id); if(el) obs.observe(el);});
+  }
+})();
+</script>
+"""
 
 def slugify(text: str) -> str:
     text = re.sub(r'<[^>]+>', '', text)
@@ -309,6 +370,7 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
         return f'<a href="{html.escape(href, quote=True)}">{label}: {html.escape(plain(path.stem), quote=False)}</a>'
 
     mermaid = MERMAID_JS if 'class="mermaid"' in body else ''
+    scroll_js = SCROLL_JS
     page = f"""<!doctype html>
 <html lang="vi">
 <head>
@@ -319,10 +381,15 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
 </head>
 <body>
 <header class="topbar">
-  <a href="{html.escape(dashboard_href, quote=True)}">← Dashboard</a>
-  <span class="spacer"></span>
-  <span class="src">Nguồn: {html.escape(md_path.relative_to(ROOT).as_posix(), quote=False)}</span>
-  <a href="{html.escape(md_path.name, quote=True)}">Xem .md gốc</a>
+  <div class="topbar-in">
+    <a class="brand" href="{html.escape(dashboard_href, quote=True)}">IoT Companion Bot</a>
+    <nav>
+      <a href="{html.escape(dashboard_href, quote=True)}">Dashboard</a>
+      <a href="{html.escape(md_path.name, quote=True)}">File .md gốc</a>
+    </nav>
+    <span class="src" title="{html.escape(md_path.relative_to(ROOT).as_posix(), quote=False)}">{html.escape(md_path.relative_to(ROOT).as_posix(), quote=False)}</span>
+  </div>
+  <div class="progress" id="progress"></div>
 </header>
 <div class="layout">
   <aside class="toc"><h2>Mục lục</h2>{toc_html}</aside>
@@ -333,6 +400,8 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
   </article>
 </div>
 {mermaid}
+
+{scroll_js}
 </body>
 </html>
 """

@@ -95,3 +95,7 @@ sentence why it matters, one concrete code-level fix.
 
 Source: https://github.com/ibelick/ui-skills — `DESIGN.md`, Playbook at ui-skills.com/playbook,
 skills `ibelick/skills: baseline-ui, ui-skills-root` (MIT).
+
+## Navigation
+
+- Back/Forward must restore scroll instantly: set `history.scrollRestoration`, disable smooth scrolling during restore, save `window.scrollY` keyed by pathname in `sessionStorage` on scroll/pagehide, and restore again on `pageshow` (bfcache). Smooth-scroll-to-top on Back is a defect.
