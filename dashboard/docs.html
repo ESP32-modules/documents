@@ -274,6 +274,28 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 .theme-switch button{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:50%}
 .theme-switch .dot{width:12px;height:12px}
 @media(max-width:640px){.theme-switch button{width:38px;height:38px;min-height:38px;padding:0}}
+
+/* Small-screen pass: nav fits one row, true round dots, no lone card arrow */
+.theme-switch .lbl{display:none}
+.theme-switch{flex:0 0 auto}
+.theme-switch button{flex:0 0 40px;width:40px;height:40px}
+.header-actions{min-width:0}
+@media(max-width:640px){
+  .brand{flex:0 0 auto}
+  .theme-switch button{flex:0 0 36px;width:36px;height:36px;min-height:36px}
+  .theme-switch .dot{width:10px;height:10px}
+  nav.links{overflow-x:visible;gap:6px}
+  nav.links a{flex:1 1 0;padding:0 6px;font-size:12.5px;justify-content:center}
+  .searchbox{display:none}
+  a.card::after{display:none}
+  .page-head h1{font-size:28px;line-height:1.2}
+  section{padding-top:22px}
+}
+@media(max-width:380px){
+  .brand{font-size:14px}
+  .theme-switch button{flex-basis:33px;width:33px;height:33px;min-height:33px}
+  nav.links a{font-size:12px;padding:0 4px}
+}
 </style>
 </head>
 <body>
@@ -299,7 +321,6 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 <div class="wrap">
   <div class="page-head"><h1>Tài liệu</h1></div>
   <section id="docs">
-    <p class="kicker">Tài liệu</p>
     <h2>Đọc theo nhu cầu</h2>
     <div class="grid g3 searchable">
       <a class="card" href="site/docs/11-complete-guide.html"><span class="tag">Mới vào dự án</span><h3>Complete Guide</h3><p>Toàn bộ quy trình end-to-end: phần cứng → phần mềm → bàn giao → update từ xa.</p></a>

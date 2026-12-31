@@ -165,6 +165,18 @@ img{max-width:100%}
   .theme-switch{margin-left:auto}
   .theme-switch button{width:38px;height:38px;min-height:38px}
 }
+/* Small-screen pass (docs): true round dots */
+.theme-switch .lbl{display:none}
+.theme-switch{flex:0 0 auto}
+.theme-switch button{flex:0 0 38px;width:38px;height:38px}
+@media(max-width:640px){
+  .theme-switch button{flex-basis:34px;width:34px;height:34px;min-height:34px}
+  .theme-switch .dot{width:10px;height:10px}
+  .topbar .brand{flex:0 0 auto}
+}
+@media(max-width:380px){
+  .theme-switch button{flex-basis:31px;width:31px;height:31px;min-height:31px}
+}
 """
 
 MERMAID_JS = """
