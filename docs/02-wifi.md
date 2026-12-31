@@ -38,9 +38,7 @@ Power on
 | Hardcoded in firmware | Fast for lab | Bad for real product |
 | WPS button | Easy | Less secure / not always available |
 
-**Plan hiện tại:** SoftAP (hoặc `secrets.h` lab) — đủ để làm bot + OTA.
-
-**Tương lai (đã ghi nhận, chưa làm):** app Android/iOS dùng **SmartConfig** (+ SoftAP fallback). Xem [10-future-mobile-app.md](10-future-mobile-app.md). Firmware nên tách module provision để sau gắn SmartConfig không đập Wi‑Fi cũ.
+**Plan:** SoftAP for MVP → optional BLE later (like OmniBot dashboard).
 
 ## What to store in NVS
 

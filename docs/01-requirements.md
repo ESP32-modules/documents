@@ -37,14 +37,3 @@ Sạc USB-C → pin → ESP32-S3
 6. (Song song) nhận diện người A / mẹ A / khách  
 
 Nhận diện khuôn mặt vẫn giữ từ plan trước; không thay 7 mục trên.
-
-## Phạm vi hiện tại vs tương lai
-
-| Bây giờ (focus) | Để sau |
-|-----------------|--------|
-| Bot (firmware) | App Android / iOS |
-| Wi‑Fi SoftAP / lab | **SmartConfig trên app** |
-| OTA + UUID quản trị từ xa | UI app cho phụ huynh |
-| DeepSeek qua cloud/hub | Tính năng app nâng cao |
-
-Chi tiết app sau: [10-future-mobile-app.md](10-future-mobile-app.md) · Bảo trì/UUID: [09-device-admin.md](09-device-admin.md)

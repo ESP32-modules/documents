@@ -1,0 +1,8 @@
+# Generated HTML output — rebuilt by dashboard/build_html.py
+# (locally and in CI). Keep only the hand-written dashboard/index.html.
+dashboard/site/
+dashboard/assets/
+dashboard/.nojekyll
+__pycache__/
+*.pyc
+patch_build.py

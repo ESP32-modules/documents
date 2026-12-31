@@ -2,6 +2,8 @@
 
 Robot companion (màn hình mặt, camera, mic, bánh xích): sạc pin, tránh va chạm, trò chuyện qua **DeepSeek**, Wi‑Fi, OTA.
 
+> **Thành viên mới bắt đầu tại [Project Dashboard](dashboard/index.html)** — tổng quan workflow, từng bước 00–11, phân công repo, bảo trì, OTA/rollback và runbook xử lý sự cố.
+
 ![Concept](assets/iot-bot-concept.png)
 
 ## Yêu cầu đã chốt
@@ -31,16 +33,29 @@ Tổng hợp VN: **[docs/01-requirements.md](docs/01-requirements.md)** · Kiế
 | [docs/04-face-identity.md](docs/04-face-identity.md) | Biết A / mẹ A / khách → học tên |
 | [docs/05-ai-research.md](docs/05-ai-research.md) | So sánh AI (DeepSeek là mặc định chat) |
 | [docs/06-roadmap.md](docs/06-roadmap.md) | Phase triển khai |
+| [docs/11-complete-guide.md](docs/11-complete-guide.md) | **Guide tổng: phần cứng, phần mềm, nạp máy đầu tiên, bàn giao, OTA/app/update theo từng UUID** |
+| [docs/12-project-structure.md](docs/12-project-structure.md) | **Cấu trúc 4 repo, cây thư mục từng source, ranh giới sở hữu, contract và secret** |
+| [docs/13-workflow-sequence-storyboard.md](docs/13-workflow-sequence-storyboard.md) | **Sequence diagram theo từng actor + storyboard 14 cảnh để vẽ slide/demo/test** |
 
-## Focus vs sau này
+## Phạm vi repo này
 
-| **Bây giờ** | **Để sau** |
-|-------------|------------|
-| Bot + OTA + UUID bảo trì từ xa | App Android / iOS + **SmartConfig** |
-| SoftAP / lab Wi‑Fi | UX connect trên app |
+Repo `ESP32-modules/project-plan` **chỉ chứa tài liệu**, không chứa source code sản phẩm:
 
-→ [docs/10-future-mobile-app.md](docs/10-future-mobile-app.md) · [docs/09-device-admin.md](docs/09-device-admin.md)
+- Requirements, kiến trúc và quyết định kỹ thuật.
+- Giải thích luồng hoạt động: phần cứng, Wi-Fi, Cloud Hub, AI, face, OTA.
+- Task breakdown theo từng bước trong [`architectures/`](architectures/README.md).
+- Checklist, gate nghiệm thu và quy trình bàn giao/vận hành.
+
+Mỗi phần triển khai sẽ có repo source riêng, được liên kết từ repo này sau khi tạo:
+
+| Source repo dự kiến | Phần sở hữu | Ghi chú |
+|---|---|---|
+| `esp32-firmware` | ESP-IDF firmware, SoftAP captive portal cục bộ, OTA client | Portal chạy trực tiếp từ ESP32, không phải repo web riêng |
+| `cloud-hub` | FastAPI backend, DeepSeek, memory, face, STT/TTS, lệnh và release theo UUID | Chạy trên PC khi dev hoặc VPS/cloud khi bàn giao |
+| `iot-bot-web` | Admin Web của dev và PWA phụ huynh điều khiển robot bằng điện thoại | Local SoftAP portal vẫn nằm trong firmware |
+
+Repo này không lưu API key, `device_token`, file `.bin`, database production hay dữ liệu người dùng. Các repo source chỉ tham chiếu tài liệu tại đây; khi architecture thay đổi, phải sửa tài liệu trước rồi mới cập nhật code ở repo tương ứng.
 
 ## Trạng thái repo
 
-Chỉ plan. Code firmware / backend làm theo roadmap — **chưa làm app**.
+Chỉ plan/docs/tasks. Code firmware, backend và web làm ở từng repo riêng theo roadmap/architecture.

@@ -1,22 +1,16 @@
 # Roadmap (theo 7 yêu cầu đã chốt)
 
-## Focus hiện tại
-
-**Bot + bảo trì + lên version** (OTA, UUID admin).  
-App AOS/iOS + SmartConfig = **Phase 7+** — xem [10-future-mobile-app.md](10-future-mobile-app.md).
-
 ## Must-have map
 
 | Yêu cầu | Phase chính |
 |---------|-------------|
-| 5 Wi‑Fi (SoftAP/lab) | 1 |
+| 5 Wi‑Fi | 1 |
 | 7 DeepSeek API | 2 |
 | 4 Trò chuyện | 2 (text) → 4 (voice) |
 | Nhận diện A / mẹ / khách | 3 |
 | 3 Cảm biến tự lùi + 2 tự hãm | 5 |
 | 1 Sạc pin | 6 |
-| 6 OTA + UUID quản trị | 6 (prototype OTA sớm nếu được) |
-| App + SmartConfig | **7+ (sau)** |
+| 6 OTA | 6 (có thể prototype sớm ở Phase 2 nếu partition sẵn) |
 
 ## Phase detail
 
@@ -79,12 +73,6 @@ web/        enroll + chat debug
 docs/       plans
 ```
 
-### Phase 7+ — Mobile app (sau khi bot ổn)
+## Definition of done (v1)
 
-- App Android / iOS: gắn uuid, xem online/pin
-- SmartConfig + SoftAP fallback
-- (Tuỳ) enroll / chat phụ huynh trên app
-
-## Definition of done (v1 — chưa cần app)
-
-Sạc được · gần tường thì lùi/hãm · chat DeepSeek · Wi‑Fi SoftAP · OTA + quản trị theo uuid · API key chỉ trên cloud/hub · (nên có) chào đúng người.
+Sạc được · gần tường thì lùi/hãm · chat DeepSeek · Wi‑Fi · OTA được · API key chỉ trên hub · (nên có) chào đúng người.

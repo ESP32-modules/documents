@@ -29,7 +29,7 @@ Thêm (plan trước): nhận diện A / mẹ A / khách → học tên X; mặt
 
 **Quy tắc:** Bot = thân (cảm biến, motor, Wi‑Fi). Hub = não (DeepSeek, memory, face, host OTA). API key **không** nhét vào firmware.
 
-Chi tiết yêu cầu VN: [docs/01-requirements.md](docs/01-requirements.md)
+Chi tiết yêu cầu VN: [docs/01-requirements.md](docs/01-requirements.md) · **Guide triển khai tổng hợp (phần cứng, phần mềm, nạp máy, bàn giao, cập nhật theo UUID): [docs/11-complete-guide.md](docs/11-complete-guide.md)**
 
 ---
 
@@ -93,12 +93,18 @@ Hub gọi `https://api.deepseek.com` (chat completions); bot chỉ nói chuyện
 
 ## 4. Software architecture
 
+Project được chia thành 4 repository độc lập. Cây thư mục và ranh giới sở hữu chuẩn nằm ở [docs/12-project-structure.md](docs/12-project-structure.md).
+
 ```text
-firmware/     WiFi, OTA client, sensors, motors, audio, display
-backend/      FastAPI hub — DeepSeek client, memory, face, OTA files
-web/          Enroll face, chat debug, trigger OTA
-docs/         Plans
+project-plan/     Docs, dashboard, task 00–11, checklist/gate (repo này)
+esp32-firmware/   ESP-IDF: Wi-Fi/SoftAP portal, camera/audio/display,
+                  motion, battery/RTC, OTA client, device identity
+cloud-hub/        FastAPI: DeepSeek, STT/TTS, face, memory, assistant tools,
+                  devices DB, command queue, release theo UUID
+iot-bot-web/      Admin Web + PWA phụ huynh; không chứa SoftAP portal của ESP32
 ```
+
+`project-plan` không còn dùng các thư mục `firmware/`, `backend/`, `web/` làm nơi chứa code; đó là cấu trúc nội bộ của từng repo riêng.
 
 ### Chat path
 
