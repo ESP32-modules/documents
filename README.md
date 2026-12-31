@@ -36,6 +36,7 @@ Tổng hợp VN: **[docs/01-requirements.md](docs/01-requirements.md)** · Kiế
 | [docs/11-complete-guide.md](docs/11-complete-guide.md) | **Guide tổng: phần cứng, phần mềm, nạp máy đầu tiên, bàn giao, OTA/app/update theo từng UUID** |
 | [docs/12-project-structure.md](docs/12-project-structure.md) | **Cấu trúc 4 repo, cây thư mục từng source, ranh giới sở hữu, contract và secret** |
 | [docs/13-workflow-sequence-storyboard.md](docs/13-workflow-sequence-storyboard.md) | **Sequence diagram theo từng actor + storyboard 14 cảnh để vẽ slide/demo/test** |
+| [docs/14-local-storage-64gb.md](docs/14-local-storage-64gb.md) | **Local storage 64GB + offline/local-first: flash vs microSD, sync-queue, chính sách đầy thẻ, GitHub OTA** |
 
 ## Phạm vi repo này
 

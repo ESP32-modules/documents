@@ -23,15 +23,21 @@ MAJOR  đổi protocol: nâng Hub trước, OTA từng con sau
 
 ```text
 1) Build bot-v1.2.4.bin → tự test trên bàn → tính SHA256
-2) Upload .bin lên kho HTTPS (GitHub Release / R2 / VPS)
-3) Tạo release record trên Hub: v1.2.4 + url + sha256 + notes
-   → Chưa gán cho con nào, nên chưa con nào tự lên
+2) Phát hành trên GitHub Release: tag `v1.2.4` → GitHub Actions build
+   `bot-v1.2.4.bin` + tính SHA256 + sinh `version.json`
+   (version + browser_download_url HTTPS + sha256 + min_battery_percent)
+   → GitHub là kho chứa file; Hub không chứa `.bin`
+3) Tạo release record trên Hub: v1.2.4 + url GitHub + sha256 + notes
+   → Chưa gán cho con nào, nên chưa con nào tự lên.
+   `version.json` latest chỉ là manifest mặc định — lệnh theo UUID mới
+   là quyền quyết định nâng cấp
 4) Admin Web: tìm robot đích theo nhãn/UUID (vd A1B2...) → “Cập nhật firmware” → v1.2.4
 5) Server tạo command { command_id, device_uuid=A1B2..., action:"ota",
                         version:"1.2.4", url, sha256, force:false }
 6) Chỉ A1B2 nhận lệnh; 9 con còn lại không có lệnh này trong queue
 7) Bot kiểm tra pin ≥ ngưỡng, không chat/không chạy motor/không OTA dở
-   → Đủ: accepted → tải HTTPS → verify SHA256 → ghi slot trống → reboot
+   → Đủ: accepted → tải `.bin` từ URL GitHub Release (HTTPS, follow redirect)
+   → verify SHA256 → ghi slot trống → reboot
    → Thiếu: deferred (vd battery_low), server thử lại sau
 8) Boot mới tự kiểm tra Hub + heartbeat trong 60s
    ├─ OK   → mark valid → ota_success, Admin thấy A1B2=1.2.4

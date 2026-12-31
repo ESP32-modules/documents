@@ -26,7 +26,8 @@ firmware/
 ```
 
 - [ ] Dùng ESP-IDF chính thức cho OTA/NVS/Wi-Fi provisioning.
-- [ ] Partition table từ bản đầu tiên: `nvs`, `otadata`, `ota_0`, `ota_1`. Hai slot OTA đủ lớn cho app tương lai.
+- [ ] Partition table từ bản đầu tiên: `nvs`, `otadata`, `ota_0`, `ota_1`. Hai slot OTA đủ lớn cho app tương lai (flash 16MB: mỗi slot 6MB, factory 3MB dự phòng nạp USB).
+- [ ] **microSD 64GB** là kho local (không phải nơi chứa firmware/token): audio cache, ảnh vòng đệm, nhạc, memory/faces đã đồng bộ, `sync-queue`, log. Mất thẻ → robot vẫn boot từ flash. Chi tiết: [docs/14](../docs/14-local-storage-64gb.md).
 - [ ] Bật log theo module, watchdog, in `fw` + `protocol` lúc boot.
 
 ## Bước 2 — Thiết kế NVS

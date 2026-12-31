@@ -46,6 +46,8 @@ Cây thư mục chuẩn, contract dùng chung, vị trí secret/artifact và cha
 
 Sequence diagram (provisioning, face/chat, motion, offline, OTA theo UUID, thay server) và storyboard 14 cảnh nằm ở [docs/13-workflow-sequence-storyboard.md](../docs/13-workflow-sequence-storyboard.md).
 
+Kiến trúc lưu trữ local 64GB (flash 16MB vs microSD), offline/local-first và sync-queue nằm ở [docs/14-local-storage-64gb.md](../docs/14-local-storage-64gb.md).
+
 ## Bản đồ tài liệu gốc
 
 - Tổng guide: [docs/11-complete-guide.md](../docs/11-complete-guide.md)

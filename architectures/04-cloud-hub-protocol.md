@@ -16,7 +16,10 @@ Dựng trục liên lạc duy nhất giữa robot và Cloud: robot `phone home`,
 ```text
 Bot → Hub   register { device_uuid, token, fw, protocol }
 Bot → Hub   heartbeat { device_uuid, fw, protocol, battery, charging,
-                        wifi_rssi, uptime, reset_reason, heap_free, crash_count }
+                        wifi_rssi, uptime, reset_reason, heap_free, crash_count,
+                        storage_total_bytes, storage_used_bytes, storage_item_count,
+                        sync_queue_pending }
+Bot → Hub   sync_batch { event_id[], type, payload }  // sự kiện offline chờ gửi, chống trùng bằng event_id
 Hub → Bot   speak { type:"speak", text, emotion }
 Hub → Bot   command { command_id, action, ...payload }
 Bot → Hub   result { command_id, status, error_code, error_detail }
@@ -53,6 +56,7 @@ queued → sent → accepted → running → success
 - [ ] Heartbeat 30–60 giây.
 - [ ] Offline lâu bất thường thì Admin đánh dấu offline, không xóa device.
 - [ ] Bot reconnect backoff; lệnh trong hàng đợi chỉ gửi khi bot online trở lại.
+- [ ] **Offline → online:** nối Wi-Fi đã lưu → đồng bộ NTP → heartbeat (kèm dung lượng thẻ + số sự kiện chờ) → đẩy `sync-queue` trên SD theo thứ tự cũ → mới → Hub khử trùng theo `event_id`, gửi lại lệnh còn hiệu lực + alarm/config mới nhất → xoá sự kiện đã ack. Chi tiết: [docs/14](../docs/14-local-storage-64gb.md) và sơ đồ [ops.html#so-do-sync](../dashboard/ops.html#so-do-sync).
 
 ## Đầu ra
 

@@ -355,6 +355,17 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 .flow-note{margin:10px 2px 2px;font-size:13px;color:var(--secondary)}
 .flow-note strong{color:var(--ink)}
 @media(max-width:640px){.fnode{min-width:158px;padding:12px}.farrow{flex-basis:54px}}
+
+/* Local storage breakdown (64GB SD) */
+.store-bar{display:grid;grid-template-columns:190px 1fr 92px;align-items:center;gap:10px 14px;font-size:13px;color:var(--secondary);padding:9px 2px;border-bottom:1px solid var(--line)}
+.store-bar:last-child{border-bottom:0}
+.store-bar i{display:block;height:10px;border-radius:999px;background:var(--accent)}
+.store-bar.free i{background:repeating-linear-gradient(45deg,var(--line-strong) 0 6px,transparent 6px 11px)}
+.store-bar b{font-weight:600;color:var(--ink)}
+.store-bar .amt{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.store-note{margin:0 0 10px;font-size:13px;color:var(--secondary)}
+.store-note strong{color:var(--ink)}
+@media(max-width:640px){.store-bar{grid-template-columns:128px 1fr 74px;font-size:12px;gap:8px}}
 </style>
 </head>
 <body>
@@ -384,15 +395,17 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
     <p class="kicker">Xem luồng chạy</p>
     <h2 style="font-size:24px">Sơ đồ vận hành — nhìn là hiểu cách giao tiếp</h2>
     <p class="sub">Mỗi sơ đồ là một luồng thật của robot. Chấm sáng chạy theo mũi tên là gói dữ liệu đi theo chiều đó. Trên điện thoại hãy vuốt ngang trong khung sơ đồ để xem trọn.</p>
-    <figure class="flow-fig searchable" id="so-do-ota"><h3>Nâng cấp firmware cho đúng 1 robot — những con còn lại đứng yên</h3><p class="flow-sub">Bạn chỉ việc chọn 1 robot và bấm gán. Phần còn lại robot tự lo: tải bản mới, kiểm tra kỹ rồi mới chịu chạy thử.</p><div class="flow-chain">
-<div class="fnode"><span class="fnum">BƯỚC 1</span><h4>Admin Web</h4><p>Chọn <strong>đúng 1 robot</strong> và firmware mới.</p></div>
-<div class="farrow"><span class="flabel">Gán lệnh</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
-<div class="fnode accent"><span class="fnum">BƯỚC 2</span><h4>Cloud Hub</h4><p>Giữ lệnh riêng cho con đó, kèm file <code>.bin</code> và mã SHA256.</p></div>
-<div class="farrow"><span class="flabel">Robot ghé lấy</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
-<div class="fnode"><span class="fnum">BƯỚC 3</span><h4>Robot ESP32-S3</h4><p>Tải <code>.bin</code>, <strong>đối chiếu SHA256</strong> rồi ghi vào partition đang rảnh.</p></div>
-<div class="farrow"><span class="flabel">Boot thử</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
-<div class="fnode"><span class="fnum">BƯỚC 4</span><h4>Chạy thử</h4><p>Ổn thì dùng bản mới luôn. Lỗi thì <strong>tự quay về bản cũ</strong>.</p></div>
-</div><div class="flow-return-bar"><span class="fr-label">&#8617; Robot báo kết quả về Hub</span><span class="fr-line"></span><span class="fr-result ok">ota_success — chạy bản mới</span><span class="fr-result bad">ota_rollback — quay về bản cũ</span></div><p class="flow-note">Bản cũ vẫn còn nguyên trong <code>ota_0</code> / <code>ota_1</code> nên rollback chỉ mất vài giây — robot không bao giờ bị “brick” vì một bản cập nhật lỗi.</p></figure>
+    <figure class="flow-fig searchable" id="so-do-ota"><h3>Ra bản mới trên GitHub → nâng cấp đúng 1 robot</h3><p class="flow-sub">GitHub Release là kho chứa firmware. Cloud Hub không chứa file <code>.bin</code> — Hub chỉ quyết định <strong>robot nào</strong> được tải bản nào, các con còn lại đứng yên.</p><div class="flow-chain">
+<div class="fnode"><span class="fnum">BƯỚC 1</span><h4>Developer + tag</h4><p>Đẩy code và tạo tag <code>v1.2.4</code> cho bản muốn phát hành.</p></div>
+<div class="farrow"><span class="flabel">Build tự động</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode accent"><span class="fnum">BƯỚC 2</span><h4>GitHub Release</h4><p>GitHub Actions build <code>bot-v1.2.4.bin</code>, tính SHA256 và sinh <code>version.json</code> kèm URL tải HTTPS ổn định.</p></div>
+<div class="farrow"><span class="flabel">Chọn 1 UUID</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">BƯỚC 3</span><h4>Admin Web</h4><p>Chọn <strong>đúng 1 robot</strong> và bản candidate. Chưa chọn thì chưa có robot nào tự lên.</p></div>
+<div class="farrow"><span class="flabel">Gán lệnh riêng</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode accent"><span class="fnum">BƯỚC 4</span><h4>Cloud Hub</h4><p>Tạo lệnh OTA cho đúng UUID: URL GitHub + SHA256 + pin tối thiểu + <code>protocol_min</code>.</p></div>
+<div class="farrow"><span class="flabel">Robot tải từ GitHub</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">BƯỚC 5</span><h4>Robot chạy thử</h4><p>Đối chiếu SHA256, ghi slot rảnh, reboot tự kiểm tra. Lỗi thì <strong>tự quay về bản cũ</strong>.</p></div>
+</div><div class="flow-return-bar"><span class="fr-label">&#8617; Robot báo kết quả về Hub</span><span class="fr-line"></span><span class="fr-result ok">ota_success — chạy bản mới</span><span class="fr-result bad">ota_rollback — quay về bản cũ</span></div><p class="flow-note"><code>version.json</code> latest chỉ là manifest mặc định; <strong>lệnh theo UUID mới là quyền quyết định nâng cấp</strong>. Bản cũ vẫn còn trong <code>ota_0</code>/<code>ota_1</code> nên rollback chỉ mất vài giây — robot không bị “brick” vì một bản lỗi.</p></figure>
     <figure class="flow-fig searchable" id="so-do-wifi"><h3>Đổi Wi-Fi ở nhà mới — mở mục Wi-Fi, thấy sóng robot là nối được</h3><p class="flow-sub">Giữ nút 5 giây, màn hình robot hiện tên sóng + mã QR. Mở mục Wi-Fi trên điện thoại, chọn sóng của robot, trang nhập Wi-Fi tự hiện — không cần cài app, không cần shortcut.</p><div class="flow-chain">
 <div class="fnode"><span class="fnum">BƯỚC 1</span><h4>Người dùng</h4><p>Giữ nút trên robot <strong>đủ 5 giây</strong>.</p></div>
 <div class="farrow"><span class="flabel">Bật sóng</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
@@ -402,7 +415,7 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 <div class="farrow"><span class="flabel">Nhập mật khẩu</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
 <div class="fnode"><span class="fnum">BƯỚC 4</span><h4>Wi-Fi nhà mới</h4><p>Robot lưu mật khẩu, tự nối và <strong>tự lên Cloud Hub</strong>.</p></div>
 </div><p class="flow-note">Từ lần sau, cứ bật nguồn là robot tự vào Wi-Fi nhà mới — <strong>không cần portal nữa</strong>, chạy ngon cả trên iPhone Safari.</p></figure>
-    <figure class="flow-fig searchable" id="so-do-server"><h3>3 · Server chết thì dựng server mới, robot tự tìm lại</h3><p class="flow-sub">Robot chỉ nhớ tên miền, không nhớ IP. Server cũ chết? Đổi DNS sang VPS mới là robot tự tìm lại — firmware không cần sửa một dòng nào.</p><div class="flow-scroll">
+    <figure class="flow-fig searchable" id="so-do-server"><h3>Server chết thì dựng server mới, robot tự tìm lại</h3><p class="flow-sub">Robot chỉ nhớ tên miền, không nhớ IP. Server cũ chết? Đổi DNS sang VPS mới là robot tự tìm lại — firmware không cần sửa một dòng nào.</p><div class="flow-scroll">
 <svg class="flow-svg" viewBox="0 0 780 320" role="img" aria-label="Sơ đồ đổi server: robot luôn gọi theo tên miền, DNS trỏ sang VPS mới khi VPS cũ chết, robot tự kết nối lại mà không cần cập nhật firmware.">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
 <rect class="flow-node" x="10" y="115" width="160" height="92" rx="12"/><text class="flow-title" x="90" y="147" text-anchor="middle">Robot ESP32-S3</text><text class="flow-text" x="90" y="167" text-anchor="middle">Chỉ nhớ tên miền</text><text class="flow-text" x="90" y="184" text-anchor="middle">hub.example.com</text>
@@ -415,19 +428,60 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
 <path class="flow-line-solid" d="M407 135 H480 V75 H557" marker-end="url(#arr)"/>
 <text class="flow-step" x="445" y="118" text-anchor="middle">IP cũ</text>
 <path class="flow-line-solid" d="M407 180 H485 V225 H557" marker-end="url(#arr)"/>
-<text class="flow-step" x="445" y="208" text-anchor="middle">3 · IP mới</text>
+<text class="flow-step" x="445" y="208" text-anchor="middle">IP mới</text>
 <path class="flow-return" d="M665 279 H90 V211" marker-end="url(#arr)"/>
-<text class="flow-text" x="380" y="300" text-anchor="middle">4 · Robot reconnect qua domain cũ — không cần OTA</text>
+<text class="flow-text" x="380" y="300" text-anchor="middle">Robot reconnect qua domain cũ — không cần OTA</text>
 <circle class="flow-packet" r="6"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" path="M407 135 H480 V75 H557"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M407 135 H480 V75 H557"/></circle> <circle class="flow-packet" r="6"><animateMotion dur="3.6s" begin="-1.4s" repeatCount="indefinite" path="M407 180 H485 V225 H557"/></circle><circle class="flow-packet" r="4" opacity="0.55"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M407 180 H485 V225 H557"/></circle>
 <circle class="flow-packet2" r="6"><animateMotion dur="4.4s" begin="-1s" repeatCount="indefinite" path="M665 279 H90 V213"/></circle><circle class="flow-packet2" r="4" opacity="0.55"><animateMotion dur="4.4s" begin="-2.2s" repeatCount="indefinite" path="M665 279 H90 V213"/></circle>
 </svg></div></figure>
+    <figure class="flow-fig searchable" id="so-do-offline"><h3>Mất Wi-Fi / mất điện — robot vẫn “sống” bằng local</h3><p class="flow-sub">Offline không phải chết. Báo thức, hẹn giờ, né vật cản, pin và âm thanh đã tải sẵn chạy ngay trên robot — chỉ chat cloud, tìm kiếm mới và nhận diện khuôn mặt trên Hub mới phải chờ mạng.</p><div class="flow-chain">
+<div class="fnode"><span class="fnum">MẤT MẠNG</span><h4>Wi-Fi / router tắt</h4><p>Robot phát hiện mất STA, màn hình chuyển mặt <strong>offline</strong>, tự thử nối lại có backoff.</p></div>
+<div class="farrow"><span class="flabel">Chạy local</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode accent"><span class="fnum">RTC + NVS</span><h4>Báo thức &amp; hẹn giờ</h4><p>DS3231 giữ giờ, bản sao alarm trong NVS tự reo đúng hẹn — <strong>không cần Hub</strong>.</p></div>
+<div class="farrow"><span class="flabel">Chạm cản là xử lý</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">FSM MOTOR</span><h4>An toàn chuyển động</h4><p>ToF/bumper: dừng → lùi → quay, lỗi cảm biến thì dừng hẳn. Chạy 100% trên ESP32-S3.</p></div>
+<div class="farrow"><span class="flabel">Phát từ thẻ SD</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">SD 64GB</span><h4>Âm thanh &amp; bộ nhớ đã đồng bộ</h4><p>Nhạc/câu chào/Tiếng báo đã cache, facts đã đồng bộ để chào lại đúng người quen.</p></div>
+</div><div class="flow-return-bar"><span class="fr-label">&#8617; Trong lúc offline, mọi việc đều ghi vào hàng chờ đồng bộ trên thẻ SD</span><span class="fr-line"></span><span class="fr-result">alarm_triggered</span><span class="fr-result">pin / sự kiện</span><span class="fr-result">fact mới</span></div><p class="flow-note"><strong>Giới hạn trung thực:</strong> hỏi đáp DeepSeek, search tin mới, STT/TTS mới và face trên Hub vẫn cần mạng. Robot không bịa là đang online — màn hình luôn hiện trạng thái offline và tự nối lại khi có Wi-Fi.</p></figure>
+    <figure class="flow-fig searchable" id="so-do-sync"><h3>Có mạng trở lại — đồng bộ hàng chờ, không mất việc đã xảy ra lúc offline</h3><p class="flow-sub">Các sự kiện lúc mất mạng nằm trong <code>sync-queue</code> trên thẻ SD kèm <code>event_id</code> chống trùng. Có mạng thì robot gửi theo thứ tự, Hub khử trùng, rồi mới kéo cấu hình/alarm mới về.</p><div class="flow-chain">
+<div class="fnode"><span class="fnum">BƯỚC 1</span><h4>Nối lại Wi-Fi</h4><p>Tự nối Wi-Fi đã lưu trong NVS, <strong>đồng bộ NTP</strong> để giờ RTC khớp thời gian thật.</p></div>
+<div class="farrow"><span class="flabel">Heartbeat</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode accent"><span class="fnum">BƯỚC 2</span><h4>Robot ESP32-S3</h4><p>Gửi heartbeat kèm dung lượng thẻ + số sự kiện đang chờ, rồi mở phiên WSS tới Cloud Hub.</p></div>
+<div class="farrow"><span class="flabel">Đẩy hàng chờ</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">BƯỚC 3</span><h4>Cloud Hub</h4><p>Nhận theo <code>event_id</code> — trùng thì bỏ qua, không tạo alarm/fact đôi. Gửi lại lệnh còn hiệu lực.</p></div>
+<div class="farrow"><span class="flabel">Kéo config mới</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">BƯỚC 4</span><h4>Đồng bộ hai chiều</h4><p>Robot nhận alarm/config/volume mới nhất, Hub nhận log offline. Xong thì xoá hàng chờ đã ack.</p></div>
+</div><p class="flow-note">OTA chỉ chạy sau bước này và <strong>chỉ khi Admin đã gán cho đúng UUID</strong> — robot không tự tải “latest” chỉ vì vừa online lại.</p></figure>
+    <figure class="flow-fig searchable" id="so-do-ble"><h3>BLE dự phòng — khi nào mới cần, SoftAP vẫn là đường chính</h3><p class="flow-sub">ESP32-S3 chỉ có BLE (không có Bluetooth Classic) và iOS bắt buộc phải có app thật. Vì vậy SoftAP + QR là cách cài Wi-Fi chính; BLE chỉ là phương án sau MVP gắn với Parent App.</p><div class="flow-chain">
+<div class="fnode"><span class="fnum">SAU MVP</span><h4>Parent App</h4><p>Người dùng mở app 1-user-1-bot, quét thấy robot <code>IoT-Bot-XXXX</code> qua BLE.</p></div>
+<div class="farrow"><span class="flabel">Gửi Wi-Fi qua BLE</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode accent"><span class="fnum">BLE</span><h4>Robot ESP32-S3</h4><p>Nhận SSID/mật khẩu tạm trong RAM, lưu NVS, tự nối Wi-Fi nhà và báo trạng thái ngược qua BLE.</p></div>
+<div class="farrow"><span class="flabel">Tự lên Hub</span><span class="fline"><span class="fdot"></span><span class="fdot d2"></span></span></div>
+<div class="fnode"><span class="fnum">KHÔNG APP</span><h4>Đường chính: SoftAP</h4><p>Giữ nút 5 giây → sóng <code>IoT-Bot-XXXX</code> + QR → portal <code>192.168.4.1</code>. Chạy trên cả iPhone Safari.</p></div>
+</div><p class="flow-note">BLE tiện vì điện thoại không phải rời Wi-Fi nhà khi cài đặt, nhưng <strong>không thay SoftAP ở MVP</strong> — chưa có app thì BLE không dùng được trên iOS.</p></figure>
+    <figure class="flow-fig searchable" id="so-do-storage"><h3>Thẻ nhớ 64GB — dùng cho việc gì, không phải để chứa hết mọi thứ</h3><p class="flow-sub">Flash 16MB chỉ giữ những thứ sống còn (danh tính, Wi-Fi, 2 slot firmware). Thẻ microSD 64GB là “kho local”: âm thanh, ảnh vòng đệm, hàng chờ đồng bộ và bộ nhớ đã đồng bộ — mất thẻ thì robot vẫn boot, chỉ mất phần offline phụ.</p>
+<div class="store-bar"><span><b>Âm thanh cache</b> — nhạc, câu chào, TTS lặp lại</span><span><i style="width:100%"></i></span><span class="amt">~16 GB</span></div>
+<div class="store-bar"><span><b>Ảnh camera vòng đệm</b> — JPEG tuần tự, tự xoá cũ</span><span><i style="width:100%"></i></span><span class="amt">~16 GB</span></div>
+<div class="store-bar"><span><b>Nhạc/media người dùng</b> — file hợp lệ nạp sẵn</span><span><i style="width:50%"></i></span><span class="amt">~8 GB</span></div>
+<div class="store-bar"><span><b>Memory + faces + sync-queue</b> — facts, vector mặt, hàng chờ</span><span><i style="width:13%"></i></span><span class="amt">~2 GB</span></div>
+<div class="store-bar"><span><b>Log + OTA staging</b> — nhật ký xoay vòng, file tải chờ verify</span><span><i style="width:7%"></i></span><span class="amt">~1 GB</span></div>
+<div class="store-bar free"><span><b>Trống dự phòng</b> — tăng trưởng, không chia cứng</span><span><i style="width:100%"></i></span><span class="amt">~21 GB</span></div>
+<p class="flow-note"><strong>Vì sao 64GB mà không phình:</strong> vector khuôn mặt rất nhỏ (model 512 số ≈ 2KB/người) nên thẻ chủ yếu chứa media + ảnh. Ảnh chạy vòng đệm tự xoá cũ, log xoay vòng, nhạc cache có hạn mức — thẻ đầy không bao giờ làm robot treo. Chi tiết chia thư mục và chính sách đầy thẻ: <a href="site/docs/14-local-storage-64gb.html">docs/14 — Local Storage 64GB</a>.</p></figure>
   </section>
   <section id="van-hanh">
     <p class="sub">Sau khi giao robot: cập nhật đúng một UUID, đổi server/Wi-Fi và xử lý sự cố từ xa.</p>
     <details class="searchable"><summary>Cập nhật firmware cho đúng một con trong mười con</summary>
-      <div class="body">Robot có <code>device_uuid</code> và <code>device_token</code> cố định trong NVS. Mở Admin Web, chọn UUID, chọn bản firmware — Hub đưa lệnh vào command queue của đúng con đó. Robot tự tải, ghi vào partition rảnh (dual-OTA <code>ota_0</code>/<code>ota_1</code>), khởi động thử; nếu crash-loop thì tự rollback về bản cũ. Chi tiết: <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10 — Versioning &amp; OTA theo UUID</a>.</div></details>
+      <div class="body">Robot có <code>device_uuid</code> và <code>device_token</code> cố định trong NVS. Mở Admin Web, chọn UUID, chọn bản firmware — Hub đưa lệnh vào command queue của đúng con đó. Robot tự tải, ghi vào partition rảnh (dual-OTA <code>ota_0</code>/<code>ota_1</code>), khởi động thử; nếu crash-loop thì tự rollback về bản cũ. Chi tiết: <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10 — Versioning &amp; OTA theo UUID</a>. File <code>.bin</code> nằm trên GitHub Release (tag <code>vX.Y.Z</code> + <code>version.json</code> + SHA256), Hub chỉ giữ lệnh theo UUID — xem sơ đồ <a href="#so-do-ota">Ra bản mới trên GitHub</a> ở trên.</div></details>
     <details class="searchable"><summary>Server chết hoặc đổi server mới thì robot có tự tìm lại không?</summary>
       <div class="body">Có, nếu firmware không ghi cứng IP. Robot đọc manifest từ URL cấu hình (ví dụ GitHub raw <code>version.json</code>) nên đổi server chỉ cần đổi URL/manifest. Chi tiết: <a href="site/architectures/11-handover-fleet-ops.html">Bước 11 — Handover &amp; Fleet Ops</a>.</div></details>
+    <details class="searchable"><summary>Mất Wi-Fi/mất điện thì robot còn làm được gì?</summary>
+      <div class="body">Chạy local-first trên ESP32-S3: báo thức/hẹn giờ bằng RTC DS3231 + bản sao NVS, né vật cản ToF/bumper (dừng → lùi → quay), phát nhạc/câu chào đã cache trên thẻ SD, chào người quen bằng facts đã đồng bộ, đo pin và khoá motor khi pin yếu/sạc. Chỉ chat DeepSeek, search tin mới, STT/TTS mới và face trên Hub phải chờ mạng. Mọi sự kiện lúc offline ghi vào <code>sync-queue</code> trên SD, có mạng lại thì đẩy lên Hub theo <code>event_id</code> chống trùng — xem <a href="#so-do-offline">sơ đồ offline</a> và <a href="#so-do-sync">sơ đồ đồng bộ</a>, chi tiết: <a href="site/docs/14-local-storage-64gb.html">docs/14 — Local Storage 64GB</a>.</div></details>
+    <details class="searchable"><summary>Thẻ microSD 64GB dùng để làm gì? Mất thẻ có hỏng robot không?</summary>
+      <div class="body">Flash 16MB chỉ giữ thứ sống còn: <code>device_uuid</code>/<code>device_token</code>, Wi-Fi, 2 slot firmware OTA. Thẻ 64GB là kho local: audio cache (~16GB), ảnh camera vòng đệm (~16GB, tự xoá cũ), nhạc người dùng (~8GB), memory/faces/sync-queue (~2GB), log + OTA staging (~1GB), trống dự phòng ~21GB. Thẻ đầy thì xoá ảnh/TTS cũ trước, không xoá alarm/sync-queue. Mất/rút thẻ robot vẫn boot từ flash và chạy an toàn, chỉ mất phần offline phụ — xem <a href="#so-do-storage">sơ đồ thẻ 64GB</a> và <a href="site/docs/14-local-storage-64gb.html">docs/14</a>.</div></details>
+    <details class="searchable"><summary>Update firmware mới bằng GitHub như thế nào?</summary>
+      <div class="body">Tạo tag <code>v1.2.4</code> → GitHub Actions build <code>bot-v1.2.4.bin</code>, tính SHA256, sinh <code>version.json</code> và đăng lên GitHub Release. Admin Web chọn đúng 1 UUID, Cloud Hub tạo lệnh OTA kèm URL GitHub + SHA256. Robot tải từ GitHub (HTTPS), verify SHA256, ghi slot rảnh, reboot chạy thử; lỗi thì tự rollback. <code>version.json</code> latest chỉ là manifest mặc định — lệnh theo UUID mới quyết định con nào lên bản nào. Xem <a href="#so-do-ota">sơ đồ GitHub OTA</a> và <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10</a>.</div></details>
+    <details class="searchable"><summary>Có BLE để cài Wi-Fi không?</summary>
+      <div class="body">ESP32-S3 chỉ có BLE (không có Bluetooth Classic) và iOS bắt buộc app thật, nên BLE chỉ là phương án sau MVP gắn với Parent App (điện thoại không phải rời Wi-Fi nhà khi cài đặt). Đường chính không cần app vẫn là SoftAP + QR: giữ nút 5 giây, mở mục Wi-Fi thấy sóng <code>IoT-Bot-XXXX</code> là nối được trên cả iPhone Safari — xem <a href="#so-do-ble">sơ đồ BLE dự phòng</a>.</div></details>
     <details class="searchable"><summary>Điện thoại tìm robot ở đâu khi đổi Wi-Fi?</summary>
       <div class="body">Giữ nút 5 giây: màn hình robot hiện setup, tên sóng <code>IoT-Bot-XXXX</code> kèm mã QR tới <code>192.168.4.1</code>. Điện thoại thấy sóng này trong mục Wi-Fi — nối vào (hoặc quét QR), captive portal tự mở, chọn Wi-Fi nhà mới. Không cần app hay shortcut — chạy trên cả iOS Safari. Bluetooth trên ESP32-S3 chỉ có BLE và bắt buộc phải có app đi kèm nên chỉ là phương án dự phòng về sau; khi chưa có Wi-Fi, robot vẫn chạy báo thức/bộ nhớ đã lưu trong máy. Chi tiết: <a href="site/architectures/03-wifi-softap-portal.html">Bước 03 — Wi-Fi SoftAP Portal</a>.</div></details>
   </section>
