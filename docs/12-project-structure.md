@@ -15,9 +15,9 @@
 | Repository | Runtime / đầu ra | Sở hữu | Release độc lập |
 |---|---|---|---|
 | `project-plan` | Tài liệu tĩnh + dashboard HTML | Requirements, ADR/quyết định, workflow, task 00–11, checklist, SOP | Không deploy sản phẩm |
-| `esp32-firmware` | ESP-IDF firmware cho ESP32-S3 | Wi-Fi/SoftAP portal, camera/audio/display, motion, battery/RTC, OTA client, danh tính thiết bị | File `.bin` theo Git tag |
-| `cloud-hub` | FastAPI backend chạy dev PC hoặc VPS/cloud | DeepSeek, STT/TTS, face, memory, alarm/music/search, devices DB, command queue, release registry | Docker image / server release |
-| `iot-bot-web` | Admin Web + PWA phụ huynh | Quản lý robot, enroll/debug, gửi cấu hình và OTA theo UUID | Static web release |
+| [`esp32-firmware`](https://github.com/ESP32-modules/esp32-firmware) | ESP-IDF firmware cho ESP32-S3 | Wi-Fi/SoftAP portal, camera/audio/display, motion, battery/RTC, OTA client, danh tính thiết bị | File `.bin` theo Git tag |
+| [`cloud-hub`](https://github.com/ESP32-modules/cloud-hub) | FastAPI backend chạy dev PC hoặc VPS/cloud | DeepSeek, STT/TTS, face, memory, alarm/music/search, devices DB, command queue, release registry | Docker image / server release |
+| [`iot-bot-web`](https://github.com/ESP32-modules/iot-bot-web) | Admin Web + PWA phụ huynh | Quản lý robot, enroll/debug, gửi cấu hình và OTA theo UUID | Static web release |
 
 ```text
 project-plan (docs/tasks/dashboard)
@@ -282,12 +282,12 @@ queued → sent → accepted → running → success
 
 ```text
 1. project-plan       Đã có: ESP32-modules/project-plan
-2. esp32-firmware     Tạo trước khi code bước 02; GitHub Actions tạo Release .bin
-3. cloud-hub          Tạo trước khi code bước 04; là nguồn contract nếu làm song song
-4. iot-bot-web        Tạo khi bước 04 có API đủ cho Admin/PWA
+2. esp32-firmware     Đã có: ESP32-modules/esp32-firmware (base + PLAN.md); GitHub Actions tạo Release .bin
+3. cloud-hub          Đã có: ESP32-modules/cloud-hub (base + PLAN.md); là nguồn contract
+4. iot-bot-web        Đã có: ESP32-modules/iot-bot-web (base + PLAN.md)
 ```
 
-Tên trên là quy ước cuối cùng của dự án. Sau khi tạo repo thật, bổ sung URL chính thức vào `README.md`, `architectures/README.md` và dashboard. Không đổi tên repo sở hữu mà không sửa tài liệu này.
+Tên trên là quy ước cuối cùng của dự án. URL chính thức đã được ghi vào `README.md`, `docs/12-project-structure.md` và dashboard. Không đổi tên repo sở hữu mà không sửa tài liệu này.
 
 ## 8. Gate đồng bộ cấu trúc
 
@@ -296,7 +296,7 @@ Tên trên là quy ước cuối cùng của dự án. Sau khi tạo repo thật
 [ ] Không có secret, .bin hay DB production trong project-plan
 [ ] Firmware không chứa DeepSeek key; web không chứa device_token gốc
 [ ] Contract protocol/API được định nghĩa ở cloud-hub và có version
-[ ] URL repo thật đã được ghi vào README/architecture/dashboard
+[x] URL repo thật đã được ghi vào README/architecture/dashboard
 [ ] Quy trình release/rollback của từng repo được ghi trong README của repo đó
 ```
 

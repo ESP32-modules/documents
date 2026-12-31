@@ -46,13 +46,13 @@ Repo `ESP32-modules/project-plan` **chỉ chứa tài liệu**, không chứa so
 - Task breakdown theo từng bước trong [`architectures/`](architectures/README.md).
 - Checklist, gate nghiệm thu và quy trình bàn giao/vận hành.
 
-Mỗi phần triển khai sẽ có repo source riêng, được liên kết từ repo này sau khi tạo:
+Mỗi phần triển khai có repo source riêng (đã tạo base + `PLAN.md` trong từng repo):
 
-| Source repo dự kiến | Phần sở hữu | Ghi chú |
+| Source repo | Phần sở hữu | Ghi chú |
 |---|---|---|
-| `esp32-firmware` | ESP-IDF firmware, SoftAP captive portal cục bộ, OTA client | Portal chạy trực tiếp từ ESP32, không phải repo web riêng |
-| `cloud-hub` | FastAPI backend, DeepSeek, memory, face, STT/TTS, lệnh và release theo UUID | Chạy trên PC khi dev hoặc VPS/cloud khi bàn giao |
-| `iot-bot-web` | Admin Web của dev và PWA phụ huynh điều khiển robot bằng điện thoại | Local SoftAP portal vẫn nằm trong firmware |
+| [`esp32-firmware`](https://github.com/ESP32-modules/esp32-firmware) | ESP-IDF firmware, SoftAP captive portal cục bộ, OTA client | Portal chạy trực tiếp từ ESP32, không phải repo web riêng |
+| [`cloud-hub`](https://github.com/ESP32-modules/cloud-hub) | FastAPI backend, DeepSeek, memory, face, STT/TTS, lệnh và release theo UUID | Chạy trên PC khi dev hoặc VPS/cloud khi bàn giao |
+| [`iot-bot-web`](https://github.com/ESP32-modules/iot-bot-web) | Admin Web của dev và PWA phụ huynh điều khiển robot bằng điện thoại | Local SoftAP portal vẫn nằm trong firmware |
 
 Repo này không lưu API key, `device_token`, file `.bin`, database production hay dữ liệu người dùng. Các repo source chỉ tham chiếu tài liệu tại đây; khi architecture thay đổi, phải sửa tài liệu trước rồi mới cập nhật code ở repo tương ứng.
 
