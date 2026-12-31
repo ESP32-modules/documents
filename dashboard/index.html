@@ -6,81 +6,97 @@
 <title>IoT Companion Bot — Project Dashboard</title>
 <meta name="description" content="Tổng quan dự án robot ESP32: kiến trúc, workflow, linh kiện, tiến độ 00–11 và vận hành OTA.">
 <style>
+/* Tokens from ibelick/ui-skills DESIGN.md — see .cursor/skills/baseline-ui-dashboard/SKILL.md */
 :root{
-  --bg:#f7f8fa; --card:#fff; --ink:#131a29; --muted:#667085; --line:#e3e7ee;
-  --blue:#2563eb; --pink:#db2777; --green:#059669; --amber:#d97706; --radius:18px;
+  --page:#fff; --surface:#fff; --subtle:#f5f5f5; --fill-subtle:#fafafa; --fill-strong:#f5f5f5;
+  --inverse:#151515; --ink:#151515; --secondary:#595959; --muted:#757575;
+  --line:#ededed; --accent:#1f78ff; --accent-fill:#e5f0ff;
+  --radius:12px; --radius-sm:8px;
+  --shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);
+  --sans:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef2ff;color:#3730a3;border-radius:6px;padding:1px 6px;font-size:.9em}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px 56px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--page);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--mono);font-size:12px;background:var(--fill-subtle);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.wrap{max-width:80rem;margin:0 auto;padding:0 20px 64px}
 
-/* header */
-header{position:sticky;top:0;z-index:10;background:rgba(247,248,250,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:-.02em}
-nav.topbar .links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600}
-.searchbox{margin-left:auto}
-.searchbox input{width:210px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:14px}
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--page);border-bottom:1px solid var(--line)}
+.topbar{max-width:80rem;margin:0 auto;padding:0 20px;min-height:56px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.brand:hover{text-decoration:none}
+nav.links{display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--secondary);font-size:14px;border-radius:var(--radius-sm)}
+nav.links a:hover{color:var(--ink);background:var(--fill-strong);text-decoration:none}
+.searchbox{margin-left:auto;display:flex;align-items:center;gap:8px}
+.searchbox label{font-size:14px;color:var(--secondary)}
+.searchbox input{min-height:44px;width:200px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:inherit;font-size:14px;color:var(--ink)}
+.searchbox input::placeholder{color:var(--muted)}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:44px 0 28px}
-.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);background:#fdf2f8;border:1px solid #fbcfe8;border-radius:999px;padding:4px 12px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.03em;margin:16px 0 12px}
-h1 .grad{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--muted);font-size:17px;margin:0}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:48px 0 32px;border-bottom:1px solid var(--line)}
+h1{font-size:36px;font-weight:450;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:0 0 12px}
+.lead{color:var(--secondary);text-wrap:pretty;max-width:65ch;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 20px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{text-decoration:none;background:var(--fill-subtle)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--inverse);border-color:var(--inverse);color:#fff}
+.btn.primary:hover{background:#2a2a2a}
 figure.preview{margin:0}
-figure.preview img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 16px 36px rgba(19,26,41,.12);aspect-ratio:4/3;object-fit:cover}
-figure.preview figcaption{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
+figure.preview img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
+figure.preview figcaption{color:var(--muted);font-size:13px;margin-top:8px}
 
-/* sections & cards */
-section{padding:30px 0 6px;scroll-margin-top:72px}
-.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;margin:6px 0 8px}
-.sub{color:var(--muted);margin:0 0 18px;max-width:760px}
-.grid{display:grid;gap:14px}
+/* Sections */
+section{padding:36px 0 4px;scroll-margin-top:72px}
+.kicker{font-size:12px;font-weight:500;color:var(--accent);margin:0 0 4px}
+h2{font-size:28px;font-weight:450;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:0 0 8px}
+.sub{color:var(--secondary);text-wrap:pretty;max-width:75ch;margin:0 0 20px}
+.grid{display:grid;gap:16px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.card h3{margin:8px 0 6px;font-size:16px}
-.card p{margin:0;color:var(--muted);font-size:14px}
-.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
-.badge.pink{background:#fdf2f8;color:#be185d;border-color:#fbcfe8}
-.badge.green{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
-.badge.amber{background:#fffbeb;color:#b45309;border-color:#fde68a}
-.stat strong{display:block;font-size:26px;letter-spacing:-.02em}
-.stat span{color:var(--muted);font-size:13px}
-ul.tight{margin:6px 0 0;padding-left:18px;color:#344054;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:6px 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0;color:var(--secondary);font-size:14px;text-wrap:pretty}
+a.card{display:block;color:var(--ink)}
+a.card:hover{text-decoration:none;border-color:#d4d4d4}
+a.card:active{transform:scale(.99)}
+.tag{font-size:12px;font-weight:500;color:var(--secondary)}
+.stat strong{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--secondary);font-size:13px}
+ul.tight{margin:6px 0 0;padding-left:18px;color:var(--secondary);font-size:14px}
 ul.tight li{margin:4px 0}
+.num{font-variant-numeric:tabular-nums}
 
-/* steps */
+/* Steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.step{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink)}
-.step:hover{text-decoration:none;border-color:var(--blue);box-shadow:0 8px 20px rgba(37,99,235,.12)}
-.step .no{font-size:12px;font-weight:800;color:var(--pink)}
-.step strong{display:block;margin:4px 0 4px}
-.step span{color:var(--muted);font-size:13px}
+.step{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:var(--ink);box-shadow:var(--shadow)}
+.step:hover{text-decoration:none;border-color:#d4d4d4}
+.step:active{transform:scale(.98)}
+.step .no{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.step strong{display:block;margin:4px 0;font-weight:600}
+.step span.desc{color:var(--secondary);font-size:13px}
 
-/* table */
-.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+/* Table */
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--fill-subtle);font-size:12px;font-weight:500;color:var(--secondary)}
 tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--fill-subtle)}
 
-/* details (nội dung dài thu gọn) */
-details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:12px}
-details summary{cursor:pointer;font-weight:700}
-details .body{color:#344054;font-size:14px;margin-top:10px}
-details ul{padding-left:18px;margin:6px 0}
+/* Details */
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0 16px;margin-top:12px}
+details summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
+details .body{color:var(--secondary);font-size:14px;padding:0 0 16px;text-wrap:pretty}
 
-footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-footer a{font-weight:600}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 
 @media(max-width:900px){
   .hero{grid-template-columns:1fr}
@@ -88,17 +104,23 @@ footer a{font-weight:600}
   .g3,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .g2{grid-template-columns:1fr}
   .searchbox{margin-left:0}
+  .searchbox input{width:160px}
 }
 @media(max-width:560px){
   .g4,.g3,.steps{grid-template-columns:1fr}
-  .searchbox input{width:100%}
+  h1{font-size:28px}
+  h2{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
 <header>
   <div class="topbar">
-    <span class="brand">🤖 IoT Companion Bot</span>
+    <a class="brand" href="#top">IoT Companion Bot</a>
     <nav class="links" aria-label="Mục lục">
       <a href="#tong-quan">Tổng quan</a>
       <a href="#bom">Linh kiện</a>
@@ -106,119 +128,116 @@ footer a{font-weight:600}
       <a href="#docs">Tài liệu</a>
       <a href="#van-hanh">Vận hành</a>
     </nav>
-    <span class="searchbox"><input id="search" type="search" placeholder="Tìm: Wi-Fi, OTA, face…" aria-label="Tìm trong trang"></span>
+    <span class="searchbox">
+      <label for="search">Tìm</label>
+      <input id="search" type="search" placeholder="Wi-Fi, OTA, face…" autocomplete="off">
+    </span>
   </div>
 </header>
 
-<div class="wrap">
-  <!-- HERO -->
-  <div class="hero" id="tong-quan">
+<div class="wrap" id="top">
+  <div class="hero searchable" id="tong-quan">
     <div>
-      <span class="eyebrow">Project Plan · Tài liệu cho thành viên</span>
-      <h1>Robot là thân,<br><span class="grad">Cloud Hub là não</span></h1>
-      <p class="lead">ESP32 trong robot xử lý việc phản hồi ngay (né vật cản, báo thức, nhạc offline, đổi Wi-Fi). Việc nặng — AI chat, nhận diện mặt, tìm kiếm web — nằm trên Cloud Hub. Robot chỉ giữ <code>device_uuid</code> + <code>device_token</code>, không chứa API key.</p>
+      <p class="kicker">Project plan · Tài liệu cho thành viên</p>
+      <h1>Robot là thân, Cloud Hub là não</h1>
+      <p class="lead">ESP32 trong robot xử lý việc phản hồi ngay: né vật cản, báo thức, nhạc offline và đổi Wi-Fi. Việc nặng — chat AI, nhận diện mặt, tìm kiếm web — nằm trên Cloud Hub. Robot chỉ giữ <code>device_uuid</code> và <code>device_token</code>, không chứa API key.</p>
       <div class="cta">
-        <a class="btn primary" href="#steps">Xem tiến độ 00–11 ↓</a>
+        <a class="btn primary" href="#steps">Xem tiến độ 00–11</a>
         <a class="btn" href="site/docs/11-complete-guide.html">Complete Guide</a>
         <a class="btn" href="#bom">Đánh giá linh kiện</a>
       </div>
     </div>
-    <figure class="preview searchable">
-      <img src="assets/de47269f-4bad-4e31-897c-daa27da8b646.jpg" alt="Robot bánh xích hồng trắng, đầu vuông, màn hình mặt đen lớn">
-      <figcaption>Form mục tiêu: đầu hộp bo góc hồng/trắng, màn hình mặt đen, bánh xích hai bên. Camera, ToF, mic, khe loa, USB-C và nút đổi Wi-Fi phải chừa sẵn trên vỏ.</figcaption>
+    <figure class="preview">
+      <img src="assets/de47269f-4bad-4e31-897c-daa27da8b646.jpg" alt="Robot bánh xích hồng trắng, đầu vuông, màn hình mặt đen lớn" width="800" height="600">
+      <figcaption>Form mục tiêu: đầu hộp bo góc hồng/trắng, màn hình mặt đen, bánh xích hai bên. Vỏ phải chừa cửa sổ camera, ToF, mic, khe loa, USB-C và nút đổi Wi-Fi.</figcaption>
     </figure>
   </div>
 
-  <div class="grid g4 searchable">
+  <div class="grid g4 searchable" style="margin-top:24px">
     <div class="card stat"><strong>ESP32-S3</strong><span>Camera · mic · loa · màn hình · motor</span></div>
     <div class="card stat"><strong>Cloud Hub</strong><span>DeepSeek · STT/TTS · face · memory</span></div>
     <div class="card stat"><strong>SoftAP</strong><span>Đổi Wi-Fi bằng điện thoại, không cần app</span></div>
     <div class="card stat"><strong>OTA theo UUID</strong><span>Chỉ cập nhật đúng con được chỉ định</span></div>
   </div>
 
-  <!-- BOM -->
   <section id="bom" class="searchable">
-    <div class="kicker">Linh kiện · Từ file Excel</div>
+    <p class="kicker">Linh kiện · Từ file Excel</p>
     <h2>BOM 35 mục: đã chốt 14, còn thiếu gì?</h2>
     <p class="sub">Nguồn: <a href="assets/danh_sach_linh_kien_xiaozhi_robot.xlsx">assets/danh_sach_linh_kien_xiaozhi_robot.xlsx</a>. Số tiền là phần đã điền giá trong Excel — chưa phải tổng chi phí hoàn thiện.</p>
-    <div class="grid g4" style="margin-bottom:14px">
-      <div class="card stat"><strong>35 mục</strong><span>Tổng linh kiện &amp; vật tư</span></div>
-      <div class="card stat"><strong>14</strong><span>Đã chốt</span></div>
-      <div class="card stat"><strong>1.361.991đ</strong><span>Đã điền giá</span></div>
-      <div class="card stat"><strong>1.241.991đ</strong><span>Phần đã chốt</span></div>
+    <div class="grid g4" style="margin-bottom:16px">
+      <div class="card stat"><strong class="num">35 mục</strong><span>Tổng linh kiện &amp; vật tư</span></div>
+      <div class="card stat"><strong class="num">14</strong><span>Mục đã chốt</span></div>
+      <div class="card stat"><strong class="num">1.361.991đ</strong><span>Đã điền giá trong Excel</span></div>
+      <div class="card stat"><strong class="num">1.241.991đ</strong><span>Phần đã chốt</span></div>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Nhóm</th><th>Đã chốt</th><th>Tiền đã điền</th><th>Nhận xét ngắn</th></tr></thead>
         <tbody>
-          <tr><td><strong>Điều khiển &amp; AI</strong></td><td>2/2</td><td>326.153đ</td><td>S3-CAM N16R8 mạnh (PSRAM + 16MB Flash, dual-OTA) nhưng thêm ESP32-C3 phụ làm OTA/debug khó khi robot ở nhà người nhận.</td></tr>
-          <tr><td><strong>Hiển thị + Âm thanh</strong></td><td>4/4</td><td>299.000đ</td><td>ST7789 240×240 khớp mặt vuông; combo INMP441 + MAX98357A + loa 169k hợp lý.</td></tr>
-          <tr><td><strong>Chuyển động</strong></td><td>2/3</td><td>415.420đ</td><td>N20-1218 + TB6612FNG ổn. Cần hỏi shop bánh xích 120k là 1 cặp hay 1 bên.</td></tr>
-          <tr><td><strong>Cảm biến &amp; dock</strong></td><td>2/3</td><td>119.800đ</td><td>VL53L0X có XSHUT để tránh trùng I2C 0x29 — điểm cộng. VS1838B chưa mua.</td></tr>
-          <tr><td><strong>Nguồn &amp; sạc</strong></td><td>4/5</td><td>201.618đ</td><td>Pin 104050 mới (date 202610), sạc tối đa 1,25A. Boost 5V/2A cần test tải đồng thời.</td></tr>
-          <tr><td><strong>Lưu trữ/giờ + phụ + vỏ</strong></td><td>0/17</td><td>0đ</td><td>microSD, RTC DS3231, tụ/trở, in PETG chưa tính tiền — tổng thật ước khoảng 1,9–2,2 triệu.</td></tr>
+          <tr><td><strong>Điều khiển &amp; AI</strong></td><td class="num">2/2</td><td class="num">326.153đ</td><td>ESP32-S3-CAM N16R8 mạnh (PSRAM + 16MB Flash, dual-OTA) nhưng thêm ESP32-C3 phụ làm OTA và debug khó khi robot ở nhà người nhận.</td></tr>
+          <tr><td><strong>Hiển thị + Âm thanh</strong></td><td class="num">4/4</td><td class="num">299.000đ</td><td>ST7789 240×240 khớp mặt vuông. Combo INMP441 + MAX98357A + loa 169.000đ hợp lý.</td></tr>
+          <tr><td><strong>Chuyển động</strong></td><td class="num">2/3</td><td class="num">415.420đ</td><td>N20-1218 + TB6612FNG ổn. Cần hỏi shop bánh xích 120.000đ là một cặp hay một bên.</td></tr>
+          <tr><td><strong>Cảm biến &amp; dock</strong></td><td class="num">2/3</td><td class="num">119.800đ</td><td>VL53L0X có XSHUT để tránh trùng I2C 0x29. Mắt nhận IR VS1838B chưa mua.</td></tr>
+          <tr><td><strong>Nguồn &amp; sạc</strong></td><td class="num">4/5</td><td class="num">201.618đ</td><td>Pin 104050 mới (date 202610), sạc tối đa 1,25A. Boost 5V/2A cần test tải đồng thời.</td></tr>
+          <tr><td><strong>Lưu trữ/giờ + phụ + vỏ</strong></td><td class="num">0/17</td><td class="num">0đ</td><td>microSD, RTC DS3231, linh kiện phụ và in PETG chưa tính tiền. Tổng thật ước khoảng 1,9–2,2 triệu.</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="grid g3" style="margin-top:14px">
-      <article class="card"><span class="badge green">Điểm mạnh</span><h3>Nền tảng đúng hướng</h3>
-        <ul class="tight"><li>PSRAM + Flash đủ dual-OTA, camera/màn/microSD cùng board.</li><li>TB6612FNG + tụ 470µF + tụ gốm ở motor: chống sụt áp/nhiễu tốt.</li><li>Pin có PCM bảo vệ, ghi rõ dòng sạc tối đa.</li></ul></article>
-      <article class="card"><span class="badge amber">Rủi ro phải chốt</span><h3>Chưa nên in vỏ vội</h3>
-        <ul class="tight"><li>Hai MCU khiến OTA/rollback phức tạp — chuẩn bàn giao nên 1 MCU.</li><li>Chưa có nút giữ 5 giây mở SoftAP, công tắc nguồn, LED báo trạng thái.</li><li>Chưa có bumper switch và cầu chì nhánh motor.</li></ul></article>
-      <article class="card"><span class="badge pink">Khuyến nghị</span><h3>Trước khi đóng vỏ</h3>
-        <ul class="tight"><li>Đo lại kích thước thật màn hình/pin/motor/camera.</li><li>Test tải: camera + Wi-Fi + loa lớn + 2 motor đề-pa.</li><li>MVP sạc USB-C; dock pogo-pin để Phase 2.</li></ul></article>
+    <div class="grid g3" style="margin-top:16px">
+      <article class="card"><span class="tag">Điểm mạnh</span><h3>Nền tảng đúng hướng</h3>
+        <ul class="tight"><li>PSRAM + Flash đủ dual-OTA, camera/màn/microSD cùng board.</li><li>TB6612FNG + tụ 470µF + tụ gốm ở motor: chống sụt áp và nhiễu tốt.</li><li>Pin có PCM bảo vệ, ghi rõ dòng sạc tối đa.</li></ul></article>
+      <article class="card"><span class="tag">Rủi ro phải chốt</span><h3>Chưa nên in vỏ vội</h3>
+        <ul class="tight"><li>Hai MCU khiến OTA/rollback phức tạp — chuẩn bàn giao nên là một MCU.</li><li>Chưa có nút giữ 5 giây mở SoftAP, công tắc nguồn, LED báo trạng thái.</li><li>Chưa có bumper switch và cầu chì nhánh motor.</li></ul></article>
+      <article class="card"><span class="tag">Khuyến nghị</span><h3>Trước khi đóng vỏ</h3>
+        <ul class="tight"><li>Đo lại kích thước thật của màn hình, pin, motor và camera.</li><li>Test tải đồng thời: camera + Wi-Fi + loa lớn + hai motor đề-pa.</li><li>MVP sạc USB-C; dock pogo-pin để Phase 2.</li></ul></article>
     </div>
   </section>
 
-  <!-- STEPS -->
   <section id="steps">
-    <div class="kicker">Lộ trình làm từng bước</div>
+    <p class="kicker">Lộ trình làm từng bước</p>
     <h2>Bước 00–11</h2>
-    <p class="sub searchable">Mỗi bước là một file trong <code>architectures/</code>, làm xong bước trước mới sang bước sau. Bấm để mở bản HTML đẹp.</p>
+    <p class="sub searchable">Mỗi bước là một file trong <code>architectures/</code>. Làm xong bước trước mới sang bước sau. Bấm vào từng bước để mở bản HTML.</p>
     <div class="steps" id="steps-grid"></div>
     <noscript><p>Xem mục lục đầy đủ ở <a href="site/architectures/README.html">site/architectures/README.html</a>.</p></noscript>
   </section>
 
-  <!-- DOCS -->
   <section id="docs">
-    <div class="kicker">Tài liệu</div>
+    <p class="kicker">Tài liệu</p>
     <h2>Đọc theo nhu cầu</h2>
     <div class="grid g3 searchable">
-      <a class="card" href="site/docs/11-complete-guide.html"><span class="badge">Mới vào dự án</span><h3>Complete Guide</h3><p>Toàn bộ quy trình end-to-end: phần cứng → phần mềm → bàn giao → update từ xa.</p></a>
-      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="badge">Demo &amp; test</span><h3>Workflow &amp; Storyboard</h3><p>7 sequence diagram + 14 cảnh demo để quay clip, test và làm slide.</p></a>
-      <a class="card" href="site/docs/12-project-structure.html"><span class="badge">Chia repo</span><h3>Cấu trúc 4 repo</h3><p>project-plan (docs) · esp32-firmware · cloud-hub · iot-bot-web.</p></a>
-      <a class="card" href="site/docs/02-wifi.html"><span class="badge">Kết nối</span><h3>Wi-Fi &amp; SoftAP</h3><p>Điện thoại iOS/Android đổi Wi-Fi tại nhà mới mà không cần app.</p></a>
-      <a class="card" href="site/docs/04-face-identity.html"><span class="badge">Nhận diện</span><h3>Face Identity</h3><p>Robot nhận ra ai là ai, lưu mặt ở đâu, offline xử lý thế nào.</p></a>
-      <a class="card" href="site/docs/07-power-safety-ota.html"><span class="badge">An toàn</span><h3>Pin · An toàn · OTA</h3><p>Sạc an toàn, dual-OTA, rollback khi bản mới lỗi.</p></a>
+      <a class="card" href="site/docs/11-complete-guide.html"><span class="tag">Mới vào dự án</span><h3>Complete Guide</h3><p>Toàn bộ quy trình end-to-end: phần cứng → phần mềm → bàn giao → update từ xa.</p></a>
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">Demo &amp; test</span><h3>Workflow &amp; Storyboard</h3><p>7 sequence diagram và 14 cảnh demo để quay clip, test và làm slide.</p></a>
+      <a class="card" href="site/docs/12-project-structure.html"><span class="tag">Chia repo</span><h3>Cấu trúc 4 repo</h3><p>project-plan (docs) · esp32-firmware · cloud-hub · iot-bot-web.</p></a>
+      <a class="card" href="site/docs/02-wifi.html"><span class="tag">Kết nối</span><h3>Wi-Fi &amp; SoftAP</h3><p>Điện thoại iOS/Android đổi Wi-Fi tại nhà mới mà không cần app.</p></a>
+      <a class="card" href="site/docs/04-face-identity.html"><span class="tag">Nhận diện</span><h3>Face Identity</h3><p>Robot nhận ra ai là ai, lưu mặt ở đâu và offline xử lý thế nào.</p></a>
+      <a class="card" href="site/docs/07-power-safety-ota.html"><span class="tag">An toàn</span><h3>Pin · An toàn · OTA</h3><p>Sạc an toàn, dual-OTA và rollback khi bản mới lỗi.</p></a>
     </div>
-    <div class="grid g2" style="margin-top:14px">
-      <article class="card searchable"><span class="badge green">Repo này chứa gì?</span><h3>Chỉ tài liệu</h3>
-        <p><code>project-plan</code> chỉ chứa docs/dashboard. Code thật nằm ở 3 repo riêng sẽ tạo sau: <code>esp32-firmware</code>, <code>cloud-hub</code>, <code>iot-bot-web</code>. File .md gốc vẫn là nguồn sự thật — HTML được sinh tự động.</p></article>
-      <article class="card searchable"><span class="badge pink">Offline khi mất Wi-Fi</span><h3>Vẫn dùng được phần lõi</h3>
-        <p>Né vật cản bằng ToF/bumper, báo thức bằng DS3231, phát nhạc đã lưu trên microSD, mở SoftAP để cấu hình lại. Trò chuyện AI và nhận diện mặt trên cloud cần Internet.</p></article>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card searchable"><span class="tag">Repo này chứa gì?</span><h3>Chỉ tài liệu</h3>
+        <p>Repo này chỉ chứa docs và dashboard. Code thật nằm ở ba repo riêng sẽ tạo sau: <code>esp32-firmware</code>, <code>cloud-hub</code>, <code>iot-bot-web</code>. File .md gốc vẫn là nguồn sự thật, HTML được sinh tự động.</p></article>
+      <article class="card searchable"><span class="tag">Offline khi mất Wi-Fi</span><h3>Vẫn dùng được phần lõi</h3>
+        <p>Né vật cản bằng ToF/bumper, báo thức bằng DS3231, phát nhạc đã lưu trên microSD và mở SoftAP để cấu hình lại. Trò chuyện AI và nhận diện mặt trên cloud cần Internet.</p></article>
     </div>
   </section>
 
-  <!-- VẬN HÀNH -->
   <section id="van-hanh">
-    <div class="kicker">Sau khi giao robot</div>
+    <p class="kicker">Sau khi giao robot</p>
     <h2>Vận hành &amp; OTA</h2>
-    <details class="searchable"><summary>Cập nhật firmware cho đúng 1 con trong 10 con</summary>
-      <div class="body">Robot có <code>device_uuid</code> + <code>device_token</code> cố định trong NVS. Mở Admin Web → chọn UUID → chọn bản firmware → Hub đưa lệnh vào command queue của đúng con đó. Robot tự tải, ghi vào partition rảnh (dual-OTA <code>ota_0/ota_1</code>), khởi động thử; nếu crash-loop thì tự rollback về bản cũ. Chi tiết: <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10 — Versioning &amp; OTA theo UUID</a>.</div></details>
-    <details class="searchable"><summary>Server chết / đổi server mới thì robot có tự tìm lại không?</summary>
+    <details class="searchable"><summary>Cập nhật firmware cho đúng một con trong mười con</summary>
+      <div class="body">Robot có <code>device_uuid</code> và <code>device_token</code> cố định trong NVS. Mở Admin Web, chọn UUID, chọn bản firmware — Hub đưa lệnh vào command queue của đúng con đó. Robot tự tải, ghi vào partition rảnh (dual-OTA <code>ota_0</code>/<code>ota_1</code>), khởi động thử; nếu crash-loop thì tự rollback về bản cũ. Chi tiết: <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10 — Versioning &amp; OTA theo UUID</a>.</div></details>
+    <details class="searchable"><summary>Server chết hoặc đổi server mới thì robot có tự tìm lại không?</summary>
       <div class="body">Có, nếu firmware không ghi cứng IP. Robot đọc manifest từ URL cấu hình (ví dụ GitHub raw <code>version.json</code>) nên đổi server chỉ cần đổi URL/manifest. Chi tiết: <a href="site/architectures/11-handover-fleet-ops.html">Bước 11 — Handover &amp; Fleet Ops</a>.</div></details>
-    <details class="searchable"><summary>Điện thoại “mò” robot ở đâu khi đổi Wi-Fi?</summary>
-      <div class="body">Giữ nút 5 giây → robot phát SoftAP (tên robot + mã UUID rút gọn) → điện thoại nối vào AP đó → captive portal tự mở <code>192.168.4.1</code> → chọn Wi-Fi nhà mới. Không cần Bluetooth, không cần app — chạy trên cả iOS Safari. Chi tiết: <a href="site/architectures/03-wifi-softap-portal.html">Bước 03 — Wi-Fi SoftAP Portal</a>.</div></details>
+    <details class="searchable"><summary>Điện thoại tìm robot ở đâu khi đổi Wi-Fi?</summary>
+      <div class="body">Giữ nút 5 giây: robot phát SoftAP với tên robot và mã UUID rút gọn. Điện thoại nối vào AP đó, captive portal tự mở <code>192.168.4.1</code>, rồi chọn Wi-Fi nhà mới. Không cần Bluetooth, không cần app — chạy trên cả iOS Safari. Chi tiết: <a href="site/architectures/03-wifi-softap-portal.html">Bước 03 — Wi-Fi SoftAP Portal</a>.</div></details>
   </section>
 
   <footer>
     Dashboard tĩnh trong repo <code>project-plan</code> — không điều khiển robot, không chứa dữ liệu production.<br>
-    Nguồn sự thật là các file <code>.md</code>; HTML trong <code>dashboard/site/</code> được sinh bằng <code>python dashboard/build_html.py</code>. Deploy: xem <code>dashboard/README.md</code>.
+    Nguồn sự thật là các file <code>.md</code>; HTML trong <code>dashboard/site/</code> được sinh bằng <code>python dashboard/build_html.py</code>. Xem <code>dashboard/README.md</code> để biết cách deploy.
   </footer>
 </div>
 
 <script>
-// Danh sách bước 00–11 (khớp architectures/)
 var STEPS = [
   ["00","Quyết định nền tảng","Chọn chip, màn hình, motor, server trước khi mua."],
   ["01","Phần cứng · Nguồn · Vỏ","Bố trí linh kiện, pin, khe tản nhiệt, cửa sổ camera/ToF."],
@@ -230,18 +249,18 @@ var STEPS = [
   ["07","Nhận diện khuôn mặt","Lưu embedding ở Hub, mặt offline cơ bản ở robot."],
   ["08","Di chuyển an toàn","ToF + bumper, dừng ngay khi không an toàn."],
   ["09","Pin · RTC · Sạc dock","Giữ giờ offline, sạc an toàn cho pin Li-Po."],
-  ["10","Versioning & OTA theo UUID","Update đúng 1 con, rollback tự động."],
+  ["10","Versioning & OTA theo UUID","Cập nhật đúng một con, rollback tự động."],
   ["11","Bàn giao & vận hành đội robot","Checklist giao máy, runbook xử lý sự cố."]
 ];
 var FILES = ["00-decisions","01-hardware-power-shell","02-firmware-skeleton-identity","03-wifi-softap-portal","04-cloud-hub-protocol","05-deepseek-chat-memory","06-voice-music-alarm","07-face-recognition","08-motion-safety","09-battery-rtc-charging","10-versioning-ota-uuid","11-handover-fleet-ops"];
 document.getElementById("steps-grid").innerHTML = STEPS.map(function(s, i){
   return '<a class="step searchable" href="site/architectures/' + FILES[i] + '.html">' +
-    '<span class="no">Bước ' + s[0] + '</span><strong>' + s[1] + '</strong><span>' + s[2] + '</span></a>';
+    '<span class="no">Bước ' + s[0] + '</span><strong>' + s[1] + '</strong><span class="desc">' + s[2] + '</span></a>';
 }).join("");
 
-// Tìm kiếm nhanh: ẩn các khối không chứa từ khóa
-document.getElementById("search").addEventListener("input", function(e){
-  var q = e.target.value.trim().toLowerCase();
+var searchInput = document.getElementById("search");
+searchInput.addEventListener("input", function(){
+  var q = searchInput.value.trim().toLowerCase();
   document.querySelectorAll(".searchable").forEach(function(el){
     el.style.display = (!q || el.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
   });

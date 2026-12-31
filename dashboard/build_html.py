@@ -24,14 +24,15 @@ ASSETS_OUT = DASHBOARD / 'assets'
 _CTX = {'src_dir': ROOT, 'out_dir': SITE}
 
 CSS = """
-:root{--bg:#f6f7fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#d9dee8;
---blue:#2563eb;--pink:#db2777;--radius:16px}
+:root{--bg:#fff;--panel:#fff;--ink:#151515;--muted:#595959;--line:#ededed;
+--blue:#1f78ff;--pink:#1f78ff;--radius:12px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-background:radial-gradient(circle at top left,rgba(37,99,235,.12),transparent 34rem),var(--bg);color:var(--ink);line-height:1.65}
+background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 .topbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-padding:10px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+padding:10px 18px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .topbar a{font-weight:700;font-size:14px}
 .topbar .spacer{flex:1}.topbar .src{color:var(--muted);font-weight:600}
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;max-width:1320px;margin:0 auto;padding:24px 18px 48px}
@@ -41,12 +42,12 @@ aside.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:
 aside.toc a{display:block;color:#344054;font-size:14px;padding:4px 6px;border-radius:8px;text-decoration:none}
 aside.toc a:hover{background:#eef2ff;text-decoration:none}
 aside.toc a.lv3{padding-left:20px;font-size:13px;color:var(--muted)}
-article{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 40px;box-shadow:0 10px 30px rgba(23,32,51,.07);min-width:0}
-article h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.03em;margin:0 0 18px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 40px;box-shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);min-width:0}
+article h1{font-size:clamp(28px,4vw,36px);font-weight:450;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:0 0 18px}
 article h2{font-size:26px;margin:36px 0 12px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:76px}
 article h3{font-size:20px;margin:28px 0 10px;scroll-margin-top:76px}
 article h4{font-size:17px;margin:22px 0 8px}
-article p{color:#344054;margin:10px 0}
+article p{color:#262626;margin:10px 0;text-wrap:pretty}
 article ul,article ol{color:#344054;padding-left:24px}
 article li{margin:4px 0}
 article li.task{list-style:none;margin-left:-24px}
@@ -54,18 +55,19 @@ article img{max-width:100%;height:auto;border-radius:14px;border:1px solid var(-
 pre{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:18px;overflow-x:auto;font-size:13.5px;line-height:1.6}
 pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 pre.mermaid{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:center}
-code{background:#eef2ff;color:#3730a3;border-radius:6px;padding:1px 6px;font-size:.92em;
+code{background:#fafafa;color:#151515;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em;
 font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--blue);background:#eff6ff;border-radius:0 12px 12px 0;color:#344054}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0}
 table{border-collapse:collapse;width:100%}
-th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:#344054}
+th,td{font-variant-numeric:tabular-nums;padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:#344054}
 th{background:#f8fafc;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 tr:last-child td{border-bottom:0}
 .prevnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .prevnext a{font-weight:700}
 .footer-note{color:var(--muted);font-size:13px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside.toc{position:static;max-height:none}article{padding:24px 18px}}
 """
 
