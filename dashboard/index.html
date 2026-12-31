@@ -293,6 +293,14 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
   .theme-switch button{flex-basis:33px;width:33px;height:33px;min-height:33px}
   nav.links a{font-size:12px;padding:0 4px}
 }
+
+/* Theme lock: pill never stretches, every button stays a true circle at any width */
+.theme-switch{flex:0 0 auto!important;width:max-content;max-width:100%;align-self:center}
+.theme-switch button{flex:0 0 40px!important;width:40px;height:40px;aspect-ratio:1/1}
+.header-actions{flex:0 0 auto}
+.searchbox{flex:0 0 auto}
+.searchbox input{flex:0 0 auto}
+@media(max-width:1150px){.searchbox{display:none}}
 </style>
 </head>
 <body>

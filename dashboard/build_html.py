@@ -177,6 +177,9 @@ img{max-width:100%}
 @media(max-width:380px){
   .theme-switch button{flex-basis:31px;width:31px;height:31px;min-height:31px}
 }
+/* Theme lock (docs): pill never stretches */
+.theme-switch{flex:0 0 auto!important;width:max-content;max-width:100%;align-self:center}
+.theme-switch button{flex:0 0 38px!important;width:38px;height:38px;aspect-ratio:1/1}
 """
 
 MERMAID_JS = """
