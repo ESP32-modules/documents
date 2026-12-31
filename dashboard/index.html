@@ -315,16 +315,96 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
   </div>
 
   <div class="grid g4 searchable" style="margin-top:24px">
-    <div class="card stat"><strong>ESP32-S3</strong><span>Camera · mic · loa · màn hình · motor</span></div>
-    <div class="card stat"><strong>Cloud Hub</strong><span>DeepSeek · STT/TTS · face · memory</span></div>
-    <div class="card stat"><strong>SoftAP</strong><span>Đổi Wi-Fi bằng điện thoại, không cần app</span></div>
-    <div class="card stat"><strong>OTA theo UUID</strong><span>Chỉ cập nhật đúng con được chỉ định</span></div>
+    <div class="card stat"><strong>ESP32-S3</strong><span>Camera · mic · loa · màn hình · motor · ToF/bumper · pin</span><span style="display:block;margin-top:8px">Thân của robot: cảm biến, né vật, sạc pin, hiển thị mặt cảm xúc. <a href="site/architectures/01-hardware-power-shell.html">Phần cứng 01 →</a></span></div>
+    <div class="card stat"><strong>Cloud Hub</strong><span>DeepSeek · STT/TTS · face · memory · search · alarm/music</span><span style="display:block;margin-top:8px">Não của robot: giữ API key, nhớ theo từng người, ra lệnh OTA. <a href="site/architectures/04-cloud-hub-protocol.html">Giao thức 04 →</a></span></div>
+    <div class="card stat"><strong>SoftAP</strong><span>Đổi Wi-Fi bằng điện thoại, không cần app</span><span style="display:block;margin-top:8px">Đến nhà mới: robot phát <code>IoT-Bot-XXXX</code>, mở portal trên iPhone/Android, lưu Wi-Fi vào NVS. <a href="site/architectures/03-wifi-softap-portal.html">Wi-Fi 03 →</a></span></div>
+    <div class="card stat"><strong>OTA theo UUID</strong><span>Chỉ cập nhật đúng con được chỉ định</span><span style="display:block;margin-top:8px">Verify SHA256, chặn khi pin yếu/đang chat, boot lỗi thì rollback. <a href="site/architectures/10-versioning-ota-uuid.html">OTA 10 →</a></span></div>
   </div>
 
   
   
   
   
+
+  <section class="searchable">
+    <p class="kicker">Yêu cầu đã chốt</p>
+    <h2>7 yêu cầu — làm bằng cách nào</h2>
+    <p class="sub">Checklist cứng của sản phẩm từ <a href="site/docs/01-requirements.html">docs/01-requirements</a>. Mỗi yêu cầu có doc chi tiết và bước kiến trúc tương ứng.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>Yêu cầu</th><th>Cách làm</th><th>Đọc chi tiết</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>Có thể sạc pin</strong></td><td>Pin Li-ion/LiPo + mạch sạc USB-C (TP4056/BMS), đo % pin; pin yếu thì cắt motor</td><td><a href="site/architectures/09-battery-rtc-charging.html">09 Pin/RTC →</a></td></tr>
+        <tr><td class="num">2</td><td><strong>Tự hãm — đâm vào không vỡ</strong></td><td>Giảm tốc khi gần vật, bumper mềm, dừng khẩn khi quá gần/đụng switch, không full-speed đâm tường</td><td><a href="site/architectures/08-motion-safety.html">08 Motion →</a></td></tr>
+        <tr><td class="num">3</td><td><strong>Cảm biến tự lùi</strong></td><td>ToF VL53L0X/HC-SR04 phía trước: gần → <strong>dừng → lùi → quay</strong> → đi tiếp, hoàn toàn trên robot</td><td><a href="site/architectures/08-motion-safety.html">08 Motion →</a></td></tr>
+        <tr><td class="num">4</td><td><strong>Trò chuyện</strong></td><td>Mic → STT → Hub ghép memory → DeepSeek → TTS → loa; nhớ fact theo từng người</td><td><a href="site/architectures/05-deepseek-chat-memory.html">05 Chat →</a></td></tr>
+        <tr><td class="num">5</td><td><strong>Kết nối Wi-Fi</strong></td><td>SoftAP lần đầu → lưu NVS → lần sau tự join → nối Hub; mất mạng tự reconnect</td><td><a href="site/architectures/03-wifi-softap-portal.html">03 Wi-Fi →</a></td></tr>
+        <tr><td class="num">6</td><td><strong>Tự nạp firmware mới (OTA)</strong></td><td>Dual partition, tải <code>.bin</code> qua Hub, verify SHA256, flash, rollback nếu boot lỗi; phát hành theo từng UUID</td><td><a href="site/architectures/10-versioning-ota-uuid.html">10 OTA →</a></td></tr>
+        <tr><td class="num">7</td><td><strong>Connect API — DeepSeek</strong></td><td>Hub gọi API DeepSeek (OpenAI-compatible), bot <strong>không chứa API key</strong> — chỉ giữ danh tính riêng</td><td><a href="site/docs/08-deepseek-api.html">docs/08 →</a></td></tr>
+        <tr><td class="num">+</td><td><strong>Nhận diện người</strong></td><td>Chào đúng A / mẹ của A; người lạ thì hỏi tên → lần sau biết. Face chạy trên Hub, robot chỉ gửi ảnh</td><td><a href="site/architectures/07-face-recognition.html">07 Face →</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="searchable">
+    <p class="kicker">Luồng hoạt động</p>
+    <h2>7 tình huống của robot</h2>
+    <p class="sub">Theo <a href="site/docs/13-workflow-sequence-storyboard.html">docs/13 — Workflow &amp; Storyboard</a>: mỗi luồng có actor, mũi tên dữ liệu và điểm kiểm tra để test/demo.</p>
+    <div class="grid g3">
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">S1 · Đến nhà mới</span><h3>SoftAP → đổi Wi-Fi → lên Cloud</h3><p>Điện thoại tìm SSID robot, nhập Wi-Fi nhà mới trên captive portal — không cần cài app, chạy cả trên iPhone.</p></a>
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">S2 · Nhận diện</span><h3>Người quen / người lạ và chào</h3><p>Camera quét mặt, Hub vote nhiều frame: chào đúng A, mẹ của A; gặp khách lạ X thì hỏi tên rồi nhớ.</p></a>
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">S3 · Trò chuyện</span><h3>Thoại + câu khó phải search</h3><p>STT → DeepSeek → TTS. Câu cần tin mới thì gọi search và nói rõ nguồn, không bịa.</p></a>
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">S4 · Di chuyển</span><h3>An toàn và tự lùi</h3><p>Tiến gần tường/chân ghế: giảm tốc → dừng → lùi → quay. Che cảm biến thì robot dừng, không chạy mù.</p></a>
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">S5 · Mất điện / mất Wi-Fi</span><h3>Offline vẫn sống, có điện tự nối lại</h3><p>Mất mạng: màn hình offline, vẫn né vật, vẫn sạc/alarm bằng RTC. Router có điện lại → tự reconnect, không cần cấu hình.</p></a>
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">S6 · Cập nhật</span><h3>OTA đúng 1 UUID trong 10 robot</h3><p>Chọn 1 con trên Admin Web → tải, verify, flash. Lỗi boot thì rollback về bản cũ; 9 con còn lại giữ nguyên version.</p></a>
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">S7 · Server chết</span><h3>VPS bị thu hồi → dựng server mới</h3><p>Đổi DNS về server mới, robot tự tìm lại qua domain cũ — không cần OTA nếu giữ domain và backup.</p></a>
+      <a class="card" href="site/architectures/06-voice-music-alarm.html"><span class="tag">Hàng ngày</span><h3>Giọng nói · nhạc · báo thức</h3><p>Đặt alarm, hẹn giờ, mở nhạc, tìm kiếm web. Báo thức reo offline bằng RTC+NVS, không phụ thuộc Cloud lúc reo.</p></a>
+      <a class="card" href="site/architectures/11-handover-fleet-ops.html"><span class="tag">Bàn giao</span><h3>Tặng robot rồi vẫn quản được</h3><p>Mỗi con có UUID + token riêng: đổi Wi-Fi tại nhà mới, xem trạng thái, sửa lỗi và update từ xa theo từng con.</p></a>
+    </div>
+  </section>
+
+  <section class="searchable">
+    <p class="kicker">Khi không có mạng</p>
+    <h2>Mất Wi-Fi, cúp điện thì robot làm được gì?</h2>
+    <p class="sub">Việc an toàn nằm trên robot, việc “não” nằm trên Hub — nên mất mạng robot không treo và không chạy mù.</p>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Vẫn làm được offline</span><h3>Trên chính ESP32-S3</h3><ul class="tight"><li>Né vật / tự lùi / tự hãm bằng ToF + bumper</li><li>Đọc % pin, sạc USB-C, pin yếu cắt motor</li><li>Báo thức reo bằng RTC, lưu cấu hình trong NVS</li><li>Màn hình hiện trạng thái offline / sạc / lỗi</li></ul></div>
+      <div class="card"><span class="tag">Cần có mạng</span><h3>Trên Cloud Hub</h3><ul class="tight"><li>Trò chuyện DeepSeek (STT/TTS), tìm kiếm web</li><li>Nhận diện khuôn mặt và memory theo người</li><li>Nhận lệnh OTA, nhạc mới và cập nhật từ xa</li><li>Có Wi-Fi trở lại: tự reconnect về Hub</li></ul></div>
+    </div>
+  </section>
+
+  <section class="searchable">
+    <p class="kicker">Cấu trúc dự án</p>
+    <h2>4 repo, mỗi repo một việc</h2>
+    <p class="sub">Repo này (<code>project-plan</code>) chỉ chứa tài liệu — code thật nằm ở 3 repo riêng theo <a href="site/docs/12-project-structure.html">docs/12 — Project Structure</a>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Repo</th><th>Sở hữu</th><th>Đầu ra</th></tr></thead>
+      <tbody>
+        <tr><td><code>project-plan</code></td><td>Tài liệu, dashboard, task 00–11, checklist/gate, SOP</td><td>Trang tĩnh này (repo hiện tại)</td></tr>
+        <tr><td><code>esp32-firmware</code></td><td>Firmware ESP-IDF: SoftAP portal, camera/audio/display, motion, battery/RTC, OTA client, danh tính thiết bị</td><td>File <code>.bin</code> theo Git tag</td></tr>
+        <tr><td><code>cloud-hub</code></td><td>FastAPI: DeepSeek, STT/TTS, face, memory, devices DB, command queue, release theo UUID</td><td>Server PC (dev) / VPS (bàn giao)</td></tr>
+        <tr><td><code>iot-bot-web</code></td><td>Admin Web + PWA phụ huynh: quản lý robot, enroll, gửi lệnh OTA/đổi Wi-Fi từ xa</td><td>Web tĩnh</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub" style="margin-top:12px">Ranh giới cứng: DeepSeek API key chỉ ở <code>cloud-hub</code>; SoftAP portal ở trong firmware (không phải web repo); repo này không chứa API key, token, file <code>.bin</code> hay dữ liệu production.</p>
+  </section>
+
+  <section class="searchable">
+    <p class="kicker">Lộ trình</p>
+    <h2>Làm theo phase 0–6</h2>
+    <p class="sub">Chi tiết ở <a href="site/docs/06-roadmap.html">docs/06-roadmap</a> và checklist từng bước ở trang <a href="steps.html">Bước 00–11</a>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Phase</th><th>Kết quả xong khi</th><th>Bước kiến trúc</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0</td><td>Plan chốt xong (repo này)</td><td><a href="site/architectures/00-decisions.html">00 Quyết định →</a></td></tr>
+        <tr><td class="num">1</td><td>Wi-Fi + Hub heartbeat</td><td><a href="site/architectures/03-wifi-softap-portal.html">03 Wi-Fi →</a> · <a href="site/architectures/04-cloud-hub-protocol.html">04 Hub →</a></td></tr>
+        <tr><td class="num">2</td><td>Chat text qua Hub → DeepSeek + memory</td><td><a href="site/architectures/05-deepseek-chat-memory.html">05 Chat →</a></td></tr>
+        <tr><td class="num">3</td><td>Camera + chào A / mẹ A / học tên X</td><td><a href="site/architectures/07-face-recognition.html">07 Face →</a></td></tr>
+        <tr><td class="num">4</td><td>Voice STT/TTS, nhạc, báo thức, search</td><td><a href="site/architectures/06-voice-music-alarm.html">06 Voice →</a></td></tr>
+        <tr><td class="num">5</td><td>Cảm biến tự lùi + tự hãm + motor</td><td><a href="site/architectures/08-motion-safety.html">08 Motion →</a></td></tr>
+        <tr><td class="num">6</td><td>Pin sạc + OTA theo UUID + vỏ</td><td><a href="site/architectures/09-battery-rtc-charging.html">09 Pin →</a> · <a href="site/architectures/10-versioning-ota-uuid.html">10 OTA →</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <section class="searchable">
     <p class="kicker">Khám phá</p>
