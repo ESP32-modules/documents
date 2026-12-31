@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài liệu · IoT Companion Bot</title>
+<meta name="description" content="Tài liệu — IoT Companion Bot dashboard.">
+<script>
+try{var t=localStorage.getItem('bot-theme');if(!t||['light','dark','blue','midnight'].indexOf(t)<0){t='midnight';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}
+</script>
+<style>
+/* Tokens from ibelick/ui-skills DESIGN.md — see .cursor/skills/baseline-ui-dashboard/SKILL.md */
+:root{
+  --page:#fff; --surface:#fff; --subtle:#f5f5f5; --fill-subtle:#fafafa; --fill-strong:#f5f5f5;
+  --inverse:#151515; --ink:#151515; --secondary:#595959; --muted:#757575;
+  --line:#ededed; --accent:#1f78ff; --accent-fill:#e5f0ff;
+  --radius:12px; --radius-sm:8px;
+  --shadow:0 0 0 1px rgba(21,21,21,.06),0 2px 4px rgba(21,21,21,.04);
+  --sans:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--page);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--mono);font-size:12px;background:var(--fill-subtle);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.wrap{max-width:80rem;margin:0 auto;padding:0 20px 64px}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--page);border-bottom:1px solid var(--line)}
+.topbar{max-width:80rem;margin:0 auto;padding:0 20px;min-height:56px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.brand:hover{text-decoration:none}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;margin-right:auto}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--secondary);font-size:14px;border-radius:var(--radius-sm)}
+nav.links a:hover{color:var(--ink);background:var(--fill-strong);text-decoration:none}
+.searchbox{margin-left:0;display:flex;align-items:center;gap:8px}
+.searchbox label{font-size:14px;color:var(--secondary)}
+.searchbox input{min-height:44px;width:200px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:inherit;font-size:14px;color:var(--ink)}
+.searchbox input::placeholder{color:var(--muted)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:48px 0 32px;border-bottom:1px solid var(--line)}
+h1{font-size:36px;font-weight:450;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:0 0 12px}
+.lead{color:var(--secondary);text-wrap:pretty;max-width:65ch;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 20px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{text-decoration:none;background:var(--fill-subtle)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--inverse);border-color:var(--inverse);color:var(--inverse-text)}
+.btn.primary:hover{background:var(--inverse-hover)}
+figure.preview{margin:0}
+figure.preview img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
+figure.preview figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+
+/* Sections */
+section{padding:36px 0 4px;scroll-margin-top:72px}
+.kicker{font-size:12px;font-weight:500;color:var(--accent);margin:0 0 4px}
+h2{font-size:28px;font-weight:450;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:0 0 8px}
+.sub{color:var(--secondary);text-wrap:pretty;max-width:75ch;margin:0 0 20px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:6px 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0;color:var(--secondary);font-size:14px;text-wrap:pretty}
+a.card{display:block;color:var(--ink)}
+a.card:hover{text-decoration:none;border-color:var(--line-strong)}
+a.card:active{transform:scale(.99)}
+.tag{font-size:12px;font-weight:500;color:var(--secondary)}
+.stat strong{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--secondary);font-size:13px}
+ul.tight{margin:6px 0 0;padding-left:18px;color:var(--secondary);font-size:14px}
+ul.tight li{margin:4px 0}
+.num{font-variant-numeric:tabular-nums}
+
+/* Steps — clean list rows, no underlined card text */
+a,a *{text-decoration:none}
+a:hover{text-decoration:underline}
+.step,.step *,.card,.card *{text-decoration:none!important}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:88px minmax(190px,1fr) 1.5fr 28px;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;color:var(--ink)}
+.step:hover{border-color:var(--line-strong);background:var(--fill-subtle);text-decoration:none}
+.step:active{transform:scale(.99)}
+.step .no{font-size:13px;font-weight:600;color:var(--secondary);font-variant-numeric:tabular-nums}
+.step strong{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.step span.desc{color:var(--secondary);font-size:14px}
+.step::after{content:"\2192";color:var(--muted);font-size:18px;text-align:right}
+
+/* Table */
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--fill-subtle);font-size:12px;font-weight:500;color:var(--secondary)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--fill-subtle)}
+
+/* Details */
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0 16px;margin-top:12px}
+details summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
+details .body{color:var(--secondary);font-size:14px;padding:0 0 16px;text-wrap:pretty}
+
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2{grid-template-columns:1fr}
+  .searchbox{margin-left:0}
+  .searchbox input{width:160px}
+}
+@media(max-width:560px){
+  .g4,.g3{grid-template-columns:1fr}
+  .step{grid-template-columns:64px 1fr;gap:8px 12px}
+  .step span.desc{grid-column:2}
+  .step::after{display:none}
+  h1{font-size:28px}
+  h2{font-size:24px}
+}
+
+/* Themes: light (default) / dark / blue / midnight — set via html[data-theme] */
+:root{--line-strong:#d4d4d4;--inverse-hover:#2a2a2a;--inverse-text:#fff}
+[data-theme="light"]{color-scheme:light}
+[data-theme="dark"]{color-scheme:dark;--page:#101010;--surface:#171717;--subtle:#1c1c1c;--fill-subtle:#1c1c1c;--fill-strong:#242424;--inverse:#f5f5f5;--inverse-hover:#d4d4d4;--inverse-text:#111111;--ink:#f5f5f5;--secondary:#a3a3a3;--muted:#8a8a8a;--line:#2a2a2a;--line-strong:#404040;--accent:#5ea2ff;--accent-fill:#16283f;--shadow:0 0 0 1px rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.4)}
+[data-theme="blue"]{color-scheme:light;--page:#eaf1fe;--surface:#ffffff;--subtle:#e3edfd;--fill-subtle:#f2f7ff;--fill-strong:#e3edfd;--inverse:#1d4ed8;--inverse-hover:#1e40af;--inverse-text:#ffffff;--ink:#102a52;--secondary:#4a648c;--muted:#5b7396;--line:#cfdef7;--line-strong:#a9c4ef;--accent:#2563eb;--accent-fill:#dbeafe;--shadow:0 0 0 1px rgba(37,99,235,.12),0 2px 4px rgba(16,42,82,.08)}
+[data-theme="midnight"]{color-scheme:dark;--page:#070b16;--surface:#0d1424;--subtle:#111a2e;--fill-subtle:#111a2e;--fill-strong:#16223c;--inverse:#dbeafe;--inverse-hover:#ffffff;--inverse-text:#0a1220;--ink:#e8efff;--secondary:#9db1d6;--muted:#7d90b5;--line:#1e2a44;--line-strong:#31456b;--accent:#6ea8ff;--accent-fill:#14264a;--shadow:0 0 0 1px rgba(148,184,255,.14),0 2px 4px rgba(0,0,0,.5)}
+.theme-switch{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.theme-switch button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--secondary);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.theme-switch button:hover{color:var(--ink);background:var(--fill-strong)}
+.theme-switch button:active{transform:scale(.96)}
+.theme-switch button[aria-pressed="true"]{background:var(--fill-strong);color:var(--ink);font-weight:600}
+.theme-switch .dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--line-strong);flex:0 0 auto}
+@media(max-width:640px){.theme-switch button{padding:0 9px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){body,header,.card,.step,details,.table-wrap,.theme-switch{transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}}
+
+
+/* Tidy header: one row on desktop, dot-only theme switcher when space is tight */
+.topbar{flex-wrap:nowrap}
+@media(max-width:1150px){
+  .theme-switch .lbl{display:none}
+  .searchbox label{display:none}
+  .searchbox input{width:150px}
+}
+@media(max-width:900px){.topbar{flex-wrap:wrap}}
+
+
+/* Cool pass: big editorial hero, quiet chrome */
+.hero{padding:56px 0 40px;gap:40px}
+.hero h1{font-size:clamp(40px,5.2vw,64px);line-height:1.08;letter-spacing:-.035em;font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-meta span{font-size:13px;font-weight:500;color:var(--secondary);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+figure.preview img{border-radius:16px}
+.bom-bars{display:grid;gap:8px;margin:4px 0 18px}
+.bom-bar{display:grid;grid-template-columns:190px 1fr 44px;align-items:center;gap:12px;font-size:13px;color:var(--secondary)}
+.bom-bar i{display:block;height:8px;border-radius:999px;background:var(--accent)}
+.bom-bar b{font-weight:600;color:var(--ink)}
+.step{padding:18px 20px}
+.step .no{font-size:14px;color:var(--accent);font-weight:700}
+.step strong{font-size:16px}
+section{padding-top:44px}
+@media(max-width:640px){.hero{padding-top:36px}.bom-bar{grid-template-columns:120px 1fr 40px}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+
+.page-head{padding:40px 0 8px}
+.page-head h1{font-size:clamp(28px,4vw,40px);margin:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="brand" href="index.html">IoT Companion Bot</a>
+    <nav class="links" aria-label="Mục lục">
+      <a href="index.html">Tổng quan</a>
+      <a href="bom.html">Linh kiện</a>
+      <a href="steps.html">Bước 00–11</a>
+      <a href="docs.html" aria-current="page">Tài liệu</a>
+      <a href="ops.html">Vận hành</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Chủ đề giao diện">
+          <button type="button" data-set-theme="light" aria-pressed="true" title="Light theme"><span class="dot" style="background:#ffffff" aria-hidden="true"></span><span class="lbl">Light</span></button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" title="Dark theme"><span class="dot" style="background:#171717" aria-hidden="true"></span><span class="lbl">Dark</span></button>
+          <button type="button" data-set-theme="blue" aria-pressed="false" title="Blue theme"><span class="dot" style="background:#2563eb" aria-hidden="true"></span><span class="lbl">Blue</span></button>
+          <button type="button" data-set-theme="midnight" aria-pressed="false" title="Midnight theme"><span class="dot" style="background:#0d1424" aria-hidden="true"></span><span class="lbl">Midnight</span></button>
+        </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="page-head"><h1>Tài liệu</h1></div>
+  <section id="docs">
+    <p class="kicker">Tài liệu</p>
+    <h2>Đọc theo nhu cầu</h2>
+    <div class="grid g3 searchable">
+      <a class="card" href="site/docs/11-complete-guide.html"><span class="tag">Mới vào dự án</span><h3>Complete Guide</h3><p>Toàn bộ quy trình end-to-end: phần cứng → phần mềm → bàn giao → update từ xa.</p></a>
+      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">Demo &amp; test</span><h3>Workflow &amp; Storyboard</h3><p>7 sequence diagram và 14 cảnh demo để quay clip, test và làm slide.</p></a>
+      <a class="card" href="site/docs/12-project-structure.html"><span class="tag">Chia repo</span><h3>Cấu trúc 4 repo</h3><p>project-plan (docs) · esp32-firmware · cloud-hub · iot-bot-web.</p></a>
+      <a class="card" href="site/docs/02-wifi.html"><span class="tag">Kết nối</span><h3>Wi-Fi &amp; SoftAP</h3><p>Điện thoại iOS/Android đổi Wi-Fi tại nhà mới mà không cần app.</p></a>
+      <a class="card" href="site/docs/04-face-identity.html"><span class="tag">Nhận diện</span><h3>Face Identity</h3><p>Robot nhận ra ai là ai, lưu mặt ở đâu và offline xử lý thế nào.</p></a>
+      <a class="card" href="site/docs/07-power-safety-ota.html"><span class="tag">An toàn</span><h3>Pin · An toàn · OTA</h3><p>Sạc an toàn, dual-OTA và rollback khi bản mới lỗi.</p></a>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card searchable"><span class="tag">Repo này chứa gì?</span><h3>Chỉ tài liệu</h3>
+        <p>Repo này chỉ chứa docs và dashboard. Code thật nằm ở ba repo riêng sẽ tạo sau: <code>esp32-firmware</code>, <code>cloud-hub</code>, <code>iot-bot-web</code>. File .md gốc vẫn là nguồn sự thật, HTML được sinh tự động.</p></article>
+      <article class="card searchable"><span class="tag">Offline khi mất Wi-Fi</span><h3>Vẫn dùng được phần lõi</h3>
+        <p>Né vật cản bằng ToF/bumper, báo thức bằng DS3231, phát nhạc đã lưu trên microSD và mở SoftAP để cấu hình lại. Trò chuyện AI và nhận diện mặt trên cloud cần Internet.</p></article>
+    </div>
+  </section>
+  <footer>
+    Dashboard tĩnh trong repo <code>project-plan</code> — không điều khiển robot, không chứa dữ liệu production.<br>
+    Nguồn sự thật là các file <code>.md</code>; HTML trong <code>dashboard/site/</code> được sinh bằng <code>python dashboard/build_html.py</code>.
+  </footer>
+</div>
+
+<script>
+(function(){
+  try{history.scrollRestoration='manual';}catch(e){}
+  var key='scroll:'+location.pathname+location.search;
+  var saved=null;
+  try{saved=sessionStorage.getItem(key);}catch(e){}
+  var de=document.documentElement;
+  var prevBehavior=de.style.scrollBehavior;
+  de.style.scrollBehavior='auto';
+  function restore(){
+    if(location.hash) return;
+    if(saved!==null){var y=parseInt(saved,10); if(!isNaN(y)&&y>0) window.scrollTo(0,y);}
+  }
+  requestAnimationFrame(function(){restore(); setTimeout(restore,60); setTimeout(restore,300);});
+  var ticking=false;
+  function save(){
+    if(!ticking){ticking=true; requestAnimationFrame(function(){
+      try{sessionStorage.setItem(key,String(window.scrollY));}catch(e){}
+      ticking=false;
+    });}
+  }
+  window.addEventListener('scroll',save,{passive:true});
+  window.addEventListener('pagehide',function(){try{sessionStorage.setItem(key,String(window.scrollY));}catch(e){}});
+  window.addEventListener('pageshow',function(){restore(); setTimeout(function(){de.style.scrollBehavior=prevBehavior;},350);});
+  var bar=document.getElementById('progress');
+  function prog(){
+    if(!bar) return;
+    var h=de.scrollHeight-window.innerHeight;
+    var p=h>0 ? Math.min(1,Math.max(0,window.scrollY/h)) : 0;
+    bar.style.transform='scaleX('+p+')';
+  }
+  window.addEventListener('scroll',prog,{passive:true});
+  requestAnimationFrame(prog);
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length && 'IntersectionObserver' in window){
+    var map={};
+    links.forEach(function(a){ if(a.hash) map[a.hash.slice(1)]=a; });
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.classList.remove('active');});
+          var a=map[en.target.id]; if(a) a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-80px 0px -70% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id); if(el) obs.observe(el);});
+  }
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var btns=[].slice.call(document.querySelectorAll('[data-set-theme]'));
+  function mark(){
+    var cur=root.dataset.theme||'light';
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme')===cur));});
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var name=b.getAttribute('data-set-theme');
+      root.dataset.theme=name; mark();
+      try{localStorage.setItem('bot-theme',name);}catch(e){}
+    });
+  });
+  mark();
+})();
+</script>
+</body>
+</html>

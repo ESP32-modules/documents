@@ -173,13 +173,13 @@ section{padding-top:44px}
 <body>
 <header>
   <div class="topbar">
-    <a class="brand" href="#top">IoT Companion Bot</a>
+    <a class="brand" href="index.html">IoT Companion Bot</a>
     <nav class="links" aria-label="Mục lục">
-      <a href="#tong-quan">Tổng quan</a>
-      <a href="#bom">Linh kiện</a>
-      <a href="#steps">Bước 00–11</a>
-      <a href="#docs">Tài liệu</a>
-      <a href="#van-hanh">Vận hành</a>
+      <a href="index.html" aria-current="page">Tổng quan</a>
+      <a href="bom.html">Linh kiện</a>
+      <a href="steps.html">Bước 00–11</a>
+      <a href="docs.html">Tài liệu</a>
+      <a href="ops.html">Vận hành</a>
     </nav>
     <div class="theme-switch" role="group" aria-label="Chủ đề giao diện">
           <button type="button" data-set-theme="light" aria-pressed="true" title="Light theme"><span class="dot" style="background:#ffffff" aria-hidden="true"></span><span class="lbl">Light</span></button>
@@ -202,9 +202,9 @@ section{padding-top:44px}
       <p class="lead">ESP32 xử lý việc phản hồi ngay trong nhà. Cloud Hub lo chat AI, nhận diện mặt và tìm kiếm web. Robot không chứa API key — chỉ giữ danh tính riêng của nó.</p>
       <div class="hero-meta"><span>ESP32-S3</span><span>Cloud Hub</span><span>SoftAP đổi Wi-Fi</span><span>OTA theo UUID</span></div>
       <div class="cta">
-        <a class="btn primary" href="#steps">Xem tiến độ 00–11</a>
+        <a class="btn primary" href="steps.html">Xem tiến độ 00–11</a>
         <a class="btn" href="site/docs/11-complete-guide.html">Complete Guide</a>
-        <a class="btn" href="#bom">Đánh giá linh kiện</a>
+        <a class="btn" href="bom.html">Đánh giá linh kiện</a>
       </div>
     </div>
     <figure class="preview">
@@ -220,82 +220,21 @@ section{padding-top:44px}
     <div class="card stat"><strong>OTA theo UUID</strong><span>Chỉ cập nhật đúng con được chỉ định</span></div>
   </div>
 
-  <section id="bom" class="searchable">
-    <p class="kicker">Linh kiện · Từ file Excel</p>
-    <h2>BOM 35 mục: đã chốt 14, còn thiếu gì?</h2>
-    <p class="sub">Nguồn: <a href="assets/danh_sach_linh_kien_xiaozhi_robot.xlsx">assets/danh_sach_linh_kien_xiaozhi_robot.xlsx</a>. Số tiền là phần đã điền giá trong Excel — chưa phải tổng chi phí hoàn thiện.</p>
-    <div class="grid g4" style="margin-bottom:16px">
-      <div class="card stat"><strong class="num">35 mục</strong><span>Tổng linh kiện &amp; vật tư</span></div>
-      <div class="card stat"><strong class="num">14</strong><span>Mục đã chốt</span></div>
-      <div class="card stat"><strong class="num">1.361.991đ</strong><span>Đã điền giá trong Excel</span></div>
-      <div class="card stat"><strong class="num">1.241.991đ</strong><span>Phần đã chốt</span></div>
-    </div>
+  
+  
+  
+  
 
-    <div class="bom-bars" aria-hidden="true">
-      <div class="bom-bar"><span>Điều khiển &amp; AI</span><i style="width:24%"></i><b class="num">24%</b></div>
-      <div class="bom-bar"><span>Chuyển động</span><i style="width:31%"></i><b class="num">31%</b></div>
-      <div class="bom-bar"><span>Âm thanh + Hiển thị</span><i style="width:22%"></i><b class="num">22%</b></div>
-      <div class="bom-bar"><span>Nguồn &amp; cảm biến</span><i style="width:23%"></i><b class="num">23%</b></div>
+  <section class="searchable">
+    <p class="kicker">Khám phá</p>
+    <h2>Đi tiếp theo trang</h2>
+    <p class="sub">Mỗi mục một trang riêng, ngắn gọn và dễ quay lại.</p>
+    <div class="grid g4">
+      <a class="card" href="bom.html"><span class="tag">Linh kiện</span><h3>BOM 35 mục</h3><p>Đã chốt 14 mục, tổng đã điền giá 1.361.991đ và các rủi ro cần chốt trước khi in vỏ.</p></a>
+      <a class="card" href="steps.html"><span class="tag">Lộ trình</span><h3>Bước 00–11</h3><p>Checklist làm từng bước, mỗi bước một file kiến trúc kèm đầu ra và cổng kiểm tra.</p></a>
+      <a class="card" href="docs.html"><span class="tag">Tài liệu</span><h3>Đọc theo nhu cầu</h3><p>Guide tổng, workflow storyboard, cấu trúc 4 repo và các tài liệu chuyên sâu.</p></a>
+      <a class="card" href="ops.html"><span class="tag">Sau khi giao</span><h3>Vận hành &amp; OTA</h3><p>Cập nhật đúng một UUID, rollback tự động và đổi Wi-Fi tại nhà mới.</p></a>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Nhóm</th><th>Đã chốt</th><th>Tiền đã điền</th><th>Nhận xét ngắn</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Điều khiển &amp; AI</strong></td><td class="num">2/2</td><td class="num">326.153đ</td><td>ESP32-S3-CAM N16R8 mạnh (PSRAM + 16MB Flash, dual-OTA) nhưng thêm ESP32-C3 phụ làm OTA và debug khó khi robot ở nhà người nhận.</td></tr>
-          <tr><td><strong>Hiển thị + Âm thanh</strong></td><td class="num">4/4</td><td class="num">299.000đ</td><td>ST7789 240×240 khớp mặt vuông. Combo INMP441 + MAX98357A + loa 169.000đ hợp lý.</td></tr>
-          <tr><td><strong>Chuyển động</strong></td><td class="num">2/3</td><td class="num">415.420đ</td><td>N20-1218 + TB6612FNG ổn. Cần hỏi shop bánh xích 120.000đ là một cặp hay một bên.</td></tr>
-          <tr><td><strong>Cảm biến &amp; dock</strong></td><td class="num">2/3</td><td class="num">119.800đ</td><td>VL53L0X có XSHUT để tránh trùng I2C 0x29. Mắt nhận IR VS1838B chưa mua.</td></tr>
-          <tr><td><strong>Nguồn &amp; sạc</strong></td><td class="num">4/5</td><td class="num">201.618đ</td><td>Pin 104050 mới (date 202610), sạc tối đa 1,25A. Boost 5V/2A cần test tải đồng thời.</td></tr>
-          <tr><td><strong>Lưu trữ/giờ + phụ + vỏ</strong></td><td class="num">0/17</td><td class="num">0đ</td><td>microSD, RTC DS3231, linh kiện phụ và in PETG chưa tính tiền. Tổng thật ước khoảng 1,9–2,2 triệu.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="grid g3" style="margin-top:16px">
-      <article class="card"><span class="tag">Điểm mạnh</span><h3>Nền tảng đúng hướng</h3>
-        <ul class="tight"><li>PSRAM + Flash đủ dual-OTA, camera/màn/microSD cùng board.</li><li>TB6612FNG + tụ 470µF + tụ gốm ở motor: chống sụt áp và nhiễu tốt.</li><li>Pin có PCM bảo vệ, ghi rõ dòng sạc tối đa.</li></ul></article>
-      <article class="card"><span class="tag">Rủi ro phải chốt</span><h3>Chưa nên in vỏ vội</h3>
-        <ul class="tight"><li>Hai MCU khiến OTA/rollback phức tạp — chuẩn bàn giao nên là một MCU.</li><li>Chưa có nút giữ 5 giây mở SoftAP, công tắc nguồn, LED báo trạng thái.</li><li>Chưa có bumper switch và cầu chì nhánh motor.</li></ul></article>
-      <article class="card"><span class="tag">Khuyến nghị</span><h3>Trước khi đóng vỏ</h3>
-        <ul class="tight"><li>Đo lại kích thước thật của màn hình, pin, motor và camera.</li><li>Test tải đồng thời: camera + Wi-Fi + loa lớn + hai motor đề-pa.</li><li>MVP sạc USB-C; dock pogo-pin để Phase 2.</li></ul></article>
-    </div>
-  </section>
-
-  <section id="steps">
-    <p class="kicker">Lộ trình làm từng bước</p>
-    <h2>Bước 00–11</h2>
-    <p class="sub searchable">Mỗi bước là một file trong <code>architectures/</code>. Làm xong bước trước mới sang bước sau. Bấm vào từng bước để mở bản HTML.</p>
-    <div class="steps" id="steps-grid"></div>
-    <noscript><p>Xem mục lục đầy đủ ở <a href="site/architectures/README.html">site/architectures/README.html</a>.</p></noscript>
-  </section>
-
-  <section id="docs">
-    <p class="kicker">Tài liệu</p>
-    <h2>Đọc theo nhu cầu</h2>
-    <div class="grid g3 searchable">
-      <a class="card" href="site/docs/11-complete-guide.html"><span class="tag">Mới vào dự án</span><h3>Complete Guide</h3><p>Toàn bộ quy trình end-to-end: phần cứng → phần mềm → bàn giao → update từ xa.</p></a>
-      <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">Demo &amp; test</span><h3>Workflow &amp; Storyboard</h3><p>7 sequence diagram và 14 cảnh demo để quay clip, test và làm slide.</p></a>
-      <a class="card" href="site/docs/12-project-structure.html"><span class="tag">Chia repo</span><h3>Cấu trúc 4 repo</h3><p>project-plan (docs) · esp32-firmware · cloud-hub · iot-bot-web.</p></a>
-      <a class="card" href="site/docs/02-wifi.html"><span class="tag">Kết nối</span><h3>Wi-Fi &amp; SoftAP</h3><p>Điện thoại iOS/Android đổi Wi-Fi tại nhà mới mà không cần app.</p></a>
-      <a class="card" href="site/docs/04-face-identity.html"><span class="tag">Nhận diện</span><h3>Face Identity</h3><p>Robot nhận ra ai là ai, lưu mặt ở đâu và offline xử lý thế nào.</p></a>
-      <a class="card" href="site/docs/07-power-safety-ota.html"><span class="tag">An toàn</span><h3>Pin · An toàn · OTA</h3><p>Sạc an toàn, dual-OTA và rollback khi bản mới lỗi.</p></a>
-    </div>
-    <div class="grid g2" style="margin-top:16px">
-      <article class="card searchable"><span class="tag">Repo này chứa gì?</span><h3>Chỉ tài liệu</h3>
-        <p>Repo này chỉ chứa docs và dashboard. Code thật nằm ở ba repo riêng sẽ tạo sau: <code>esp32-firmware</code>, <code>cloud-hub</code>, <code>iot-bot-web</code>. File .md gốc vẫn là nguồn sự thật, HTML được sinh tự động.</p></article>
-      <article class="card searchable"><span class="tag">Offline khi mất Wi-Fi</span><h3>Vẫn dùng được phần lõi</h3>
-        <p>Né vật cản bằng ToF/bumper, báo thức bằng DS3231, phát nhạc đã lưu trên microSD và mở SoftAP để cấu hình lại. Trò chuyện AI và nhận diện mặt trên cloud cần Internet.</p></article>
-    </div>
-  </section>
-
-  <section id="van-hanh">
-    <p class="kicker">Sau khi giao robot</p>
-    <h2>Vận hành &amp; OTA</h2>
-    <details class="searchable"><summary>Cập nhật firmware cho đúng một con trong mười con</summary>
-      <div class="body">Robot có <code>device_uuid</code> và <code>device_token</code> cố định trong NVS. Mở Admin Web, chọn UUID, chọn bản firmware — Hub đưa lệnh vào command queue của đúng con đó. Robot tự tải, ghi vào partition rảnh (dual-OTA <code>ota_0</code>/<code>ota_1</code>), khởi động thử; nếu crash-loop thì tự rollback về bản cũ. Chi tiết: <a href="site/architectures/10-versioning-ota-uuid.html">Bước 10 — Versioning &amp; OTA theo UUID</a>.</div></details>
-    <details class="searchable"><summary>Server chết hoặc đổi server mới thì robot có tự tìm lại không?</summary>
-      <div class="body">Có, nếu firmware không ghi cứng IP. Robot đọc manifest từ URL cấu hình (ví dụ GitHub raw <code>version.json</code>) nên đổi server chỉ cần đổi URL/manifest. Chi tiết: <a href="site/architectures/11-handover-fleet-ops.html">Bước 11 — Handover &amp; Fleet Ops</a>.</div></details>
-    <details class="searchable"><summary>Điện thoại tìm robot ở đâu khi đổi Wi-Fi?</summary>
-      <div class="body">Giữ nút 5 giây: robot phát SoftAP với tên robot và mã UUID rút gọn. Điện thoại nối vào AP đó, captive portal tự mở <code>192.168.4.1</code>, rồi chọn Wi-Fi nhà mới. Không cần Bluetooth, không cần app — chạy trên cả iOS Safari. Chi tiết: <a href="site/architectures/03-wifi-softap-portal.html">Bước 03 — Wi-Fi SoftAP Portal</a>.</div></details>
   </section>
 
   <footer>
@@ -305,27 +244,7 @@ section{padding-top:44px}
 </div>
 
 <script>
-var STEPS = [
-  ["00","Quyết định nền tảng","Chọn chip, màn hình, motor, server trước khi mua."],
-  ["01","Phần cứng · Nguồn · Vỏ","Bố trí linh kiện, pin, khe tản nhiệt, cửa sổ camera/ToF."],
-  ["02","Firmware skeleton & định danh","UUID/token trong NVS, dual-OTA ngay từ đầu."],
-  ["03","Wi-Fi SoftAP Portal","Đổi Wi-Fi bằng điện thoại, không app."],
-  ["04","Cloud Hub & giao thức","WSS/HTTPS giữa robot và Hub."],
-  ["05","DeepSeek · Chat · Memory","Trò chuyện, nhớ tên/sở thích từng người."],
-  ["06","Giọng nói · Nhạc · Báo thức","STT/TTS, nhạc hẹn giờ tắt, alarm offline bằng RTC."],
-  ["07","Nhận diện khuôn mặt","Lưu embedding ở Hub, mặt offline cơ bản ở robot."],
-  ["08","Di chuyển an toàn","ToF + bumper, dừng ngay khi không an toàn."],
-  ["09","Pin · RTC · Sạc dock","Giữ giờ offline, sạc an toàn cho pin Li-Po."],
-  ["10","Versioning & OTA theo UUID","Cập nhật đúng một con, rollback tự động."],
-  ["11","Bàn giao & vận hành đội robot","Checklist giao máy, runbook xử lý sự cố."]
-];
-var FILES = ["00-decisions","01-hardware-power-shell","02-firmware-skeleton-identity","03-wifi-softap-portal","04-cloud-hub-protocol","05-deepseek-chat-memory","06-voice-music-alarm","07-face-recognition","08-motion-safety","09-battery-rtc-charging","10-versioning-ota-uuid","11-handover-fleet-ops"];
-document.getElementById("steps-grid").innerHTML = STEPS.map(function(s, i){
-  return '<a class="step searchable" href="site/architectures/' + FILES[i] + '.html">' +
-    '<span class="no">Bước ' + s[0] + '</span><strong>' + s[1] + '</strong><span class="desc">' + s[2] + '</span></a>';
-}).join("");
-
-var searchInput = document.getElementById("search");
+var searchInput = document.getElementById("search"); = document.getElementById("search");
 searchInput.addEventListener("input", function(){
   var q = searchInput.value.trim().toLowerCase();
   document.querySelectorAll(".searchable").forEach(function(el){
