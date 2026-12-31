@@ -151,6 +151,20 @@ img{max-width:100%}
   article{padding:20px 14px;border-radius:10px}
   pre{padding:12px}
 }
+/* Header tidy pass (docs): no underlines, round theme dots, 1-row mobile header */
+.topbar a{text-decoration:none}
+.topbar .brand{padding:7px 10px;margin-left:-10px;border-radius:8px}
+.topbar .brand:hover{background:var(--fill-strong)}
+.topbar nav a.md-link{color:var(--muted);border:1px solid var(--line);background:var(--fill-subtle);font-size:13px;font-weight:500;padding:0 14px}
+.topbar nav a.md-link:hover{color:var(--ink);background:var(--fill-strong)}
+.theme-switch{align-items:center}
+.theme-switch button{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:50%}
+.theme-switch .dot{width:12px;height:12px}
+@media(max-width:900px){
+  .topbar nav{display:none}
+  .theme-switch{margin-left:auto}
+  .theme-switch button{width:38px;height:38px;min-height:38px}
+}
 """
 
 MERMAID_JS = """
@@ -466,8 +480,7 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
   <div class="topbar-in">
     <a class="brand" href="{html.escape(dashboard_href, quote=True)}">IoT Companion Bot</a>
     <nav>
-      <a class="back-btn" href="{html.escape(dashboard_href, quote=True)}">&#8592; Quay lại Dashboard</a>
-      <a href="https://github.com/ESP32-modules/project-plan/blob/main/{html.escape(md_path.relative_to(ROOT).as_posix(), quote=True)}" target="_blank" rel="noopener">File .md gốc</a>
+      <a class="md-link" href="https://github.com/ESP32-modules/project-plan/blob/main/{html.escape(md_path.relative_to(ROOT).as_posix(), quote=True)}" target="_blank" rel="noopener">File .md gốc</a>
     </nav>
   <div class="theme-switch" role="group" aria-label="Chủ đề giao diện">
         <button type="button" data-set-theme="light" aria-pressed="true" title="Light theme" aria-label="Light theme"><span class="dot" style="background:#ffffff" aria-hidden="true"></span><span class="lbl">Light</span></button>
