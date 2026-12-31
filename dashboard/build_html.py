@@ -90,6 +90,14 @@ tr:last-child td{border-bottom:0}
 @media(max-width:640px){.theme-switch button{padding:0 9px}.theme-switch button{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){body,header.topbar,article,aside.toc,pre,blockquote,.table-wrap,.prevnext a,.theme-switch{transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out}}
 
+
+/* Layout pass (docs): tidy header, dots-only themes, calmer measure */
+.topbar-in{gap:14px;flex-wrap:nowrap}
+.topbar .brand{font-size:16px;white-space:nowrap}
+.theme-switch .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.theme-switch button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--line-strong)}
+@media(max-width:1200px){.topbar .src{display:none}}
+@media(max-width:900px){.topbar-in{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 .topbar-in{flex-wrap:nowrap}
@@ -416,10 +424,10 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
       <a href="https://github.com/ESP32-modules/project-plan/blob/main/{html.escape(md_path.relative_to(ROOT).as_posix(), quote=True)}" target="_blank" rel="noopener">File .md gốc</a>
     </nav>
   <div class="theme-switch" role="group" aria-label="Chủ đề giao diện">
-        <button type="button" data-set-theme="light" aria-pressed="true" title="Light theme"><span class="dot" style="background:#ffffff" aria-hidden="true"></span><span class="lbl">Light</span></button>
-        <button type="button" data-set-theme="dark" aria-pressed="false" title="Dark theme"><span class="dot" style="background:#171717" aria-hidden="true"></span><span class="lbl">Dark</span></button>
-        <button type="button" data-set-theme="blue" aria-pressed="false" title="Blue theme"><span class="dot" style="background:#2563eb" aria-hidden="true"></span><span class="lbl">Blue</span></button>
-        <button type="button" data-set-theme="midnight" aria-pressed="false" title="Midnight theme"><span class="dot" style="background:#0d1424" aria-hidden="true"></span><span class="lbl">Midnight</span></button>
+        <button type="button" data-set-theme="light" aria-pressed="true" title="Light theme" aria-label="Light theme"><span class="dot" style="background:#ffffff" aria-hidden="true"></span><span class="lbl">Light</span></button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" title="Dark theme" aria-label="Dark theme"><span class="dot" style="background:#171717" aria-hidden="true"></span><span class="lbl">Dark</span></button>
+        <button type="button" data-set-theme="blue" aria-pressed="false" title="Blue theme" aria-label="Blue theme"><span class="dot" style="background:#2563eb" aria-hidden="true"></span><span class="lbl">Blue</span></button>
+        <button type="button" data-set-theme="midnight" aria-pressed="false" title="Midnight theme" aria-label="Midnight theme"><span class="dot" style="background:#0d1424" aria-hidden="true"></span><span class="lbl">Midnight</span></button>
       </div>
     <span class="src" title="{html.escape(md_path.relative_to(ROOT).as_posix(), quote=False)}">{html.escape(md_path.relative_to(ROOT).as_posix(), quote=False)}</span>
   </div>
