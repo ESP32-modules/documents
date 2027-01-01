@@ -4,7 +4,7 @@
 
 Dựng robot trên bàn đủ tin cậy để chạy firmware: camera/audio/motor/cảm biến/pin hoạt động độc lập, trước khi đóng vỏ và giao người.
 
-Tham chiếu hình dự kiến: `assets/de47269f-4bad-4e31-897c-daa27da8b646.jpg`.
+Tham chiếu hình dự kiến: `assets/iot-bot-concept.jpg`.
 
 ## Bước 1 — Chốt BOM thật
 

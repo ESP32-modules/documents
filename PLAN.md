@@ -2,7 +2,7 @@
 
 ## 1. Product vision
 
-Robot bánh xích nhỏ (xem `assets/iot-bot-concept.png`) có thể:
+Robot bánh xích nhỏ (xem `assets/iot-bot-concept.jpg`) có thể:
 
 1. **Sạc pin** (USB‑C + Li-ion/LiPo)
 2. **Tự hãm** — giảm tốc / dừng, va chạm nhẹ không vỡ

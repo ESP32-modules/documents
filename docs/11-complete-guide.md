@@ -53,7 +53,7 @@ một firmware, một cơ chế OTA, một lần rollback.
 
 ### A0. Hình dáng dự kiến (form factor chốt để làm vỏ)
 
-![Hình dáng dự kiến — robot bánh xích hồng/trắng, đầu vuông, màn hình mặt đen lớn](../assets/de47269f-4bad-4e31-897c-daa27da8b646.jpg)
+![Hình dáng dự kiến — robot bánh xích hồng/trắng, đầu vuông, màn hình mặt đen lớn](../assets/iot-bot-concept.jpg)
 
 Đặc điểm nhận diện từ hình tham chiếu: đầu hình hộp bo góc hai tông hồng/trắng,
 hai tai mèo trang trí trên đỉnh, **màn hình mặt đen hình vuông bo góc chiếm gần hết

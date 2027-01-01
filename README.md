@@ -4,7 +4,7 @@ Robot companion (màn hình mặt, camera, mic, bánh xích): sạc pin, tránh 
 
 > **Thành viên mới bắt đầu tại [Project Dashboard](dashboard/index.html)** — tổng quan workflow, từng bước 00–11, phân công repo, bảo trì, OTA/rollback và runbook xử lý sự cố.
 
-![Concept](assets/iot-bot-concept.png)
+![Concept](assets/iot-bot-concept.jpg)
 
 ## Yêu cầu đã chốt
 
