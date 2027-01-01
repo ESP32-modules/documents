@@ -36,7 +36,7 @@ Repo `cloud-hub` đã có sẵn `render.yaml` (Blueprint) và Dockerfile đọc 
 1. Vào [render.com](https://render.com) → đăng nhập GitHub → **New + → Blueprint** → chọn repo `ESP32-modules/cloud-hub`. Render đọc `render.yaml`, tạo service `iot-bot-cloud-hub`, plan `free`, runtime Docker, health check `/health`.
 2. Điền env: `DEEPSEEK_API_KEY` (chỉ dán trên dashboard Render, không commit), giữ nguyên `CORS_ALLOW_ORIGINS=https://esp32-modules.github.io,http://127.0.0.1:8000,http://localhost:8000`.
 3. Bấm **Create**. Xong, Hub có URL dạng `https://iot-bot-cloud-hub.onrender.com`. Kiểm tra: mở `<url>/health` thấy `{"status":"ok",...}` — lần đầu có thể chờ ~1 phút vì service đang đánh thức.
-4. Mở web remote [esp32-modules.github.io/iot-bot-web](https://esp32-modules.github.io/iot-bot-web/) → mục **Cài đặt kết nối Hub** → dán URL trên → **Lưu & kết nối lại**. Badge chuyển 🟢 LIVE là nối thành công.
+4. Mở web remote [esp32-modules.github.io/plugin-bot](https://esp32-modules.github.io/plugin-bot/) → mục **Cài đặt kết nối Hub** → dán URL trên → **Lưu & kết nối lại**. Badge chuyển 🟢 LIVE là nối thành công.
 5. Firmware/robot: cấu hình Hub base URL bằng domain trên (không dùng IP cứng) — xem S7. Khi đổi sang VPS/domain khác, chỉ cần đổi DNS/trỏ lại URL, robot không cần OTA.
 
 Deploy tay không dùng Blueprint: New Web Service → chọn repo → runtime **Docker** → root directory để trống → env như trên. Hub tự lắng nghe `$PORT` nên không cần khai báo cổng.

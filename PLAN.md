@@ -96,15 +96,15 @@ Hub gọi `https://api.deepseek.com` (chat completions); bot chỉ nói chuyện
 Project được chia thành 4 repository độc lập. Cây thư mục và ranh giới sở hữu chuẩn nằm ở [docs/12-project-structure.md](docs/12-project-structure.md).
 
 ```text
-project-plan/     Docs, dashboard, task 00–11, checklist/gate (repo này)
+documents/     Docs, dashboard, task 00–11, checklist/gate (repo này)
 esp32-firmware/   ESP-IDF: Wi-Fi/SoftAP portal, camera/audio/display,
                   motion, battery/RTC, OTA client, device identity
 cloud-hub/        FastAPI: DeepSeek, STT/TTS, face, memory, assistant tools,
                   devices DB, command queue, release theo UUID
-iot-bot-web/      Admin Web + PWA phụ huynh; không chứa SoftAP portal của ESP32
+plugin-bot/      Admin Web + PWA phụ huynh; không chứa SoftAP portal của ESP32
 ```
 
-`project-plan` không còn dùng các thư mục `firmware/`, `backend/`, `web/` làm nơi chứa code; đó là cấu trúc nội bộ của từng repo riêng.
+`documents` không còn dùng các thư mục `firmware/`, `backend/`, `web/` làm nơi chứa code; đó là cấu trúc nội bộ của từng repo riêng.
 
 ### Chat path
 

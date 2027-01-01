@@ -405,14 +405,14 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
   <section class="searchable">
     <p class="kicker">Cấu trúc dự án</p>
     <h2>4 repo, mỗi repo một việc</h2>
-    <p class="sub">Repo này (<code>project-plan</code>) chỉ chứa tài liệu — code thật nằm ở 3 repo riêng theo <a href="site/docs/12-project-structure.html">docs/12 — Project Structure</a>.</p>
+    <p class="sub">Repo này (<code>documents</code>) chỉ chứa tài liệu — code thật nằm ở 3 repo riêng theo <a href="site/docs/12-project-structure.html">docs/12 — Project Structure</a>.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Repo</th><th>Sở hữu</th><th>Đầu ra</th></tr></thead>
       <tbody>
-        <tr><td><code>project-plan</code></td><td>Tài liệu, dashboard, task 00–11, checklist/gate, SOP</td><td>Trang tĩnh này (repo hiện tại)</td></tr>
+        <tr><td><code>documents</code></td><td>Tài liệu, dashboard, task 00–11, checklist/gate, SOP</td><td>Trang tĩnh này (repo hiện tại)</td></tr>
         <tr><td><a href="https://github.com/ESP32-modules/esp32-firmware"><code>esp32-firmware</code></a> · <a href="https://github.com/ESP32-modules/esp32-firmware/blob/main/STRUCTURE.md">STRUCTURE</a></td><td>Firmware ESP-IDF: SoftAP portal, camera/audio/display, motion, battery/RTC, OTA client, danh tính thiết bị</td><td>File <code>.bin</code> theo Git tag</td></tr>
         <tr><td><a href="https://github.com/ESP32-modules/cloud-hub"><code>cloud-hub</code></a> · <a href="https://github.com/ESP32-modules/cloud-hub/blob/main/STRUCTURE.md">STRUCTURE</a></td><td>FastAPI: DeepSeek, STT/TTS, face, memory, devices DB, command queue, release theo UUID</td><td>Server PC (dev) / VPS (bàn giao)</td></tr>
-        <tr><td><a href="https://github.com/ESP32-modules/iot-bot-web"><code>iot-bot-web</code></a> · <a href="https://github.com/ESP32-modules/iot-bot-web/blob/main/STRUCTURE.md">STRUCTURE</a> · <a href="https://esp32-modules.github.io/iot-bot-web/">Preview</a></td><td>Admin Web + PWA phụ huynh: quản lý robot, enroll, gửi lệnh OTA/đổi Wi-Fi từ xa</td><td>Web tĩnh</td></tr>
+        <tr><td><a href="https://github.com/ESP32-modules/plugin-bot"><code>plugin-bot</code></a> · <a href="https://github.com/ESP32-modules/plugin-bot/blob/main/STRUCTURE.md">STRUCTURE</a> · <a href="https://esp32-modules.github.io/plugin-bot/">Preview</a></td><td>Admin Web + PWA phụ huynh: quản lý robot, enroll, gửi lệnh OTA/đổi Wi-Fi từ xa</td><td>Web tĩnh</td></tr>
       </tbody>
     </table></div>
     <p class="sub" style="margin-top:12px">Mỗi repo source có plan cấu trúc riêng (<code>STRUCTURE.md</code>) và rule code trong <code>.cursor/rules/</code> — sửa code phải theo cấu trúc đã chốt, không tự thêm tầng/file. Ranh giới cứng: DeepSeek API key chỉ ở <code>cloud-hub</code>; SoftAP portal ở trong firmware (không phải web repo); repo này không chứa API key, token, file <code>.bin</code> hay dữ liệu production.</p>
@@ -449,7 +449,7 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
   </section>
 
   <footer>
-    Dashboard tĩnh trong repo <code>project-plan</code> — không điều khiển robot, không chứa dữ liệu production.<br>
+    Dashboard tĩnh trong repo <code>documents</code> — không điều khiển robot, không chứa dữ liệu production.<br>
     Nguồn sự thật là các file <code>.md</code>; HTML trong <code>dashboard/site/</code> được sinh bằng <code>python dashboard/build_html.py</code>. Xem <code>dashboard/README.md</code> để biết cách deploy.
   </footer>
 </div>

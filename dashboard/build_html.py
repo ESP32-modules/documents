@@ -495,7 +495,7 @@ def build_page(md_path: Path, prev_path: Path | None, next_path: Path | None) ->
   <div class="topbar-in">
     <a class="brand" href="{html.escape(dashboard_href, quote=True)}">IoT Companion Bot</a>
     <nav>
-      <a class="md-link" href="https://github.com/ESP32-modules/project-plan/blob/main/{html.escape(md_path.relative_to(ROOT).as_posix(), quote=True)}" target="_blank" rel="noopener">File .md gốc</a>
+      <a class="md-link" href="https://github.com/ESP32-modules/documents/blob/main/{html.escape(md_path.relative_to(ROOT).as_posix(), quote=True)}" target="_blank" rel="noopener">File .md gốc</a>
     </nav>
   <div class="theme-switch" role="group" aria-label="Chủ đề giao diện">
         <button type="button" data-set-theme="light" aria-pressed="true" title="Light theme" aria-label="Light theme"><span class="dot" style="background:#ffffff" aria-hidden="true"></span><span class="lbl">Light</span></button>

@@ -14,16 +14,16 @@
 
 | Repository | Runtime / đầu ra | Sở hữu | Release độc lập |
 |---|---|---|---|
-| `project-plan` | Tài liệu tĩnh + dashboard HTML | Requirements, ADR/quyết định, workflow, task 00–11, checklist, SOP | Không deploy sản phẩm |
+| `documents` | Tài liệu tĩnh + dashboard HTML | Requirements, ADR/quyết định, workflow, task 00–11, checklist, SOP | Không deploy sản phẩm |
 | [`esp32-firmware`](https://github.com/ESP32-modules/esp32-firmware) | ESP-IDF firmware cho ESP32-S3 | Wi-Fi/SoftAP portal, camera/audio/display, motion, battery/RTC, OTA client, danh tính thiết bị | File `.bin` theo Git tag |
 | [`cloud-hub`](https://github.com/ESP32-modules/cloud-hub) | FastAPI backend chạy dev PC hoặc VPS/cloud | DeepSeek, STT/TTS, face, memory, alarm/music/search, devices DB, command queue, release registry | Docker image / server release |
-| [`iot-bot-web`](https://github.com/ESP32-modules/iot-bot-web) | Admin Web + PWA phụ huynh | Quản lý robot, enroll/debug, gửi cấu hình và OTA theo UUID | Static web release |
+| [`plugin-bot`](https://github.com/ESP32-modules/plugin-bot) | Admin Web + PWA phụ huynh | Quản lý robot, enroll/debug, gửi cấu hình và OTA theo UUID | Static web release |
 
 ```text
-project-plan (docs/tasks/dashboard)
+documents (docs/tasks/dashboard)
        │  mô tả contract, gate, quy trình
        ▼
-esp32-firmware ──WSS/HTTPS──► cloud-hub ──REST/WS──► iot-bot-web
+esp32-firmware ──WSS/HTTPS──► cloud-hub ──REST/WS──► plugin-bot
        ▲                         │  DeepSeek, STT/TTS, DB, queue
        └──── OTA command ────────┘
 ```
@@ -32,19 +32,19 @@ esp32-firmware ──WSS/HTTPS──► cloud-hub ──REST/WS──► iot-bot
 
 | Việc | Sở hữu đúng | Không đặt ở |
 |---|---|---|
-| SoftAP captive portal tại `192.168.4.1` | `esp32-firmware` | `iot-bot-web` |
+| SoftAP captive portal tại `192.168.4.1` | `esp32-firmware` | `plugin-bot` |
 | DeepSeek API key và prompt runtime | `cloud-hub` | Firmware/web/git |
 | `device_uuid`, `device_token` gốc | NVS của từng robot | Source, dashboard, static web |
 | Quyết định robot nào nhận firmware nào | `cloud-hub` release/command service | File JSON dùng chung không qua kiểm soát |
-| File `.bin` phát hành | Release storage của `esp32-firmware` hoặc object storage | Repo `project-plan` |
-| Admin/PWA điều khiển từ xa | `iot-bot-web` gọi `cloud-hub` | ESP32 firmware |
+| File `.bin` phát hành | Release storage của `esp32-firmware` hoặc object storage | Repo `documents` |
+| Admin/PWA điều khiển từ xa | `plugin-bot` gọi `cloud-hub` | ESP32 firmware |
 
 ## 3. Cây thư mục chuẩn từng repo
 
-### 3.1 `project-plan` — repo hiện tại, chỉ tài liệu
+### 3.1 `documents` — repo hiện tại, chỉ tài liệu
 
 ```text
-project-plan/
+documents/
 ├─ README.md                  # Điểm vào cho thành viên mới
 ├─ PLAN.md                    # Master plan, vision và success criteria
 ├─ dashboard/
@@ -182,10 +182,10 @@ Quy tắc backend:
 - DB production và thư mục enroll/log/audio tạm nằm ngoài git; backup định kỳ ra object storage/server khác.
 - `.env.example` không bao giờ chứa key thật hay token thật.
 
-### 3.4 `iot-bot-web` — Admin Web + PWA phụ huynh
+### 3.4 `plugin-bot` — Admin Web + PWA phụ huynh
 
 ```text
-iot-bot-web/
+plugin-bot/
 ├─ package.json
 ├─ vite.config.ts              # Hoặc cấu hình tương đương, chốt một framework
 ├─ index.html
@@ -228,7 +228,7 @@ Ba repo code giao tiếp qua hai contract. Đổi contract phải sửa cả ba 
 | Contract | Nơi định nghĩa chuẩn | Người dùng | Thay đổi bắt buộc |
 |---|---|---|---|
 | Bot ↔ Hub qua WSS/HTTPS | `cloud-hub/app/ws/protocol.py` | `esp32-firmware`, `cloud-hub` | Tăng `protocol`; tương thích ngược trong giai đoạn rollout |
-| Web ↔ Hub qua REST/WS | `cloud-hub/app/schemas.py` + OpenAPI | `iot-bot-web`, `cloud-hub` | Version API hoặc giữ backward-compatible |
+| Web ↔ Hub qua REST/WS | `cloud-hub/app/schemas.py` + OpenAPI | `plugin-bot`, `cloud-hub` | Version API hoặc giữ backward-compatible |
 | Release metadata | `cloud-hub` release service + manifest OTA tĩnh | Firmware OTA client, Admin Web | Có `version`, `url`, `sha256`, `min_battery_percent`, `protocol_min` |
 
 Tên trường thống nhất toàn hệ thống:
@@ -248,10 +248,10 @@ queued → sent → accepted → running → success
 ## 5. Vòng đời thay đổi (change flow)
 
 ```text
-1. Mở task trong project-plan
+1. Mở task trong documents
    - Nêu repo sở hữu, architecture 00–11 liên quan và gate kiểm chứng.
 2. Nếu đổi contract/quyết định:
-   - Sửa tài liệu trong project-plan trước.
+   - Sửa tài liệu trong documents trước.
 3. Sửa code đúng repo sở hữu.
    - Firmware: build + bench test.
    - Hub: unit/integration test + migration/backup.
@@ -271,20 +271,20 @@ queued → sent → accepted → running → success
 
 | Loại | Đặt đúng | Tuyệt đối không đặt |
 |---|---|---|
-| DeepSeek API key | `.env`/secret của Cloud runtime | Firmware, web, project-plan, git history |
+| DeepSeek API key | `.env`/secret của Cloud runtime | Firmware, web, documents, git history |
 | `device_token` gốc | NVS từng robot + bảng sản xuất ngoài git | Source, dashboard, static JS |
 | Token phía server | Lưu hash trong DB của `cloud-hub` | File cấu hình public |
-| File `.bin` phát hành | GitHub Release/R2/object storage được Hub tham chiếu | Repo `project-plan` |
+| File `.bin` phát hành | GitHub Release/R2/object storage được Hub tham chiếu | Repo `documents` |
 | Memory/face/alarms/log production | DB/filesystem của Cloud runtime + backup ngoài server | Repo bất kỳ |
-| Ảnh robot/BOM tham chiếu | `project-plan/assets/` khi cần cho tài liệu | Thay thế thư mục code |
+| Ảnh robot/BOM tham chiếu | `documents/assets/` khi cần cho tài liệu | Thay thế thư mục code |
 
 ## 7. Thứ tự tạo repo và đặt tên
 
 ```text
-1. project-plan       Đã có: ESP32-modules/project-plan
+1. documents       Đã có: ESP32-modules/documents
 2. esp32-firmware     Đã có: ESP32-modules/esp32-firmware (base + PLAN.md); GitHub Actions tạo Release .bin
 3. cloud-hub          Đã có: ESP32-modules/cloud-hub (base + PLAN.md); là nguồn contract
-4. iot-bot-web        Đã có: ESP32-modules/iot-bot-web (base + PLAN.md)
+4. plugin-bot        Đã có: ESP32-modules/plugin-bot (base + PLAN.md)
 ```
 
 Tên trên là quy ước cuối cùng của dự án. URL chính thức đã được ghi vào `README.md`, `docs/12-project-structure.md` và dashboard. Không đổi tên repo sở hữu mà không sửa tài liệu này.
@@ -293,7 +293,7 @@ Tên trên là quy ước cuối cùng của dự án. URL chính thức đã đ
 
 ```text
 [ ] Mỗi tính năng thuộc đúng một repo sở hữu
-[ ] Không có secret, .bin hay DB production trong project-plan
+[ ] Không có secret, .bin hay DB production trong documents
 [ ] Firmware không chứa DeepSeek key; web không chứa device_token gốc
 [ ] Contract protocol/API được định nghĩa ở cloud-hub và có version
 [x] URL repo thật đã được ghi vào README/architecture/dashboard

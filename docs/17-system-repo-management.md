@@ -8,14 +8,14 @@
 
 ```text
                          ┌────────────────────────────┐
-                         │  project-plan  (docs/cta)  │
+                         │  documents  (docs/cta)  │
                          │  kiến trúc · task · ops    │
                          └─────────────┬──────────────┘
                                        │ chuẩn & gate
         ┌──────────────────────────────┼──────────────────────────────┐
         ▼                              ▼                              ▼
 ┌───────────────┐            ┌─────────────────┐            ┌────────────────┐
-│ esp32-firmware│◄──HTTPS/WSS─►│   cloud-hub     │◄──HTTPS───►│  iot-bot-web   │
+│ esp32-firmware│◄──HTTPS/WSS─►│   cloud-hub     │◄──HTTPS───►│  plugin-bot   │
 │ robot ESP32-S3│  heartbeat   │ FastAPI · "não" │  /api/v1    │ PWA tĩnh       │
 │ cảm biến/OTA  │  lệnh/UUID   │ DeepSeek · DB   │  theo UUID  │ GitHub Pages   │
 └───────────────┘            └─────────────────┘            └────────────────┘
@@ -41,15 +41,15 @@ Nguyên tắc xuyên suốt:
 
 | Repo | Sở hữu | Không sở hữu | Release |
 |---|---|---|---|
-| `project-plan` | Docs 01–17, kiến trúc, task 00–11, dashboard, runbook | Code chạy thật | Push `main` → GitHub Pages |
+| `documents` | Docs 01–17, kiến trúc, task 00–11, dashboard, runbook | Code chạy thật | Push `main` → GitHub Pages |
 | `esp32-firmware` | ESP-IDF: Wi-Fi/SoftAP portal `192.168.4.1`, identity NVS, camera/mic/loa/màn hình, motion/ToF, pin/RTC, OTA client (dual partition, verify SHA256, rollback) | DeepSeek key, logic AI phía server | Tag `fw-vX.Y.Z` → GitHub Release kèm `.bin` + `version.json` |
 | `cloud-hub` | FastAPI: DeepSeek/STT/TTS/face/memory, devices DB, heartbeat, command queue, release firmware theo UUID, **plugin catalog + desired state**, LAN bridge | Portal SoftAP, UI | Deploy server (Railway/Render/Oracle…), tag `hub-vX.Y.Z` |
-| `iot-bot-web` | PWA tĩnh: chọn robot, quản lý plugin, điều khiển, bộ nhớ, lịch, OTA-gán-theo-UUID. Demo mode khi không có Hub | Secret, gọi thẳng robot, quét LAN | Push `main` → GitHub Pages, bump `sw.js` mỗi lần đổi static |
+| `plugin-bot` | PWA tĩnh: chọn robot, quản lý plugin, điều khiển, bộ nhớ, lịch, OTA-gán-theo-UUID. Demo mode khi không có Hub | Secret, gọi thẳng robot, quét LAN | Push `main` → GitHub Pages, bump `sw.js` mỗi lần đổi static |
 
 ### Plugin hiện nay nằm ở đâu?
 
 - Catalog thật: `cloud-hub/app/domains/plugins/catalog.py`
-- Web demo: `iot-bot-web/js/lib/demo-data.js` (bản demo, phải khớp catalog Hub)
+- Web demo: `plugin-bot/js/lib/demo-data.js` (bản demo, phải khớp catalog Hub)
 - Trạng thái cài/bật/config lưu **theo từng UUID** ở Hub
   (`/api/v1/devices/{uuid}/plugins/...`), robot đồng bộ ở heartbeat kế tiếp
 - Firmware hiện mới **toggle feature module có sẵn** — chưa có loader tải code plugin
@@ -117,8 +117,8 @@ fix/<việc>
 |---|---|
 | `esp32-firmware` | Build ESP-IDF xanh; không commit secret/token |
 | `cloud-hub` | `pytest` + `ruff` xanh (hiện 24 test) |
-| `iot-bot-web` | `node --check` mọi JS; không trùng/thiếu DOM id; bump sw |
-| `project-plan` | Link nội bộ không gãy; dashboard mở được |
+| `plugin-bot` | `node --check` mọi JS; không trùng/thiếu DOM id; bump sw |
+| `documents` | Link nội bộ không gãy; dashboard mở được |
 
 ## 7. Môi trường & secret
 
@@ -133,11 +133,11 @@ Tuyệt đối không đưa token/API key vào firmware, web hay git.
 
 ## 8. Quản lý công việc
 
-- Task/gate chuẩn nằm ở `project-plan` (mục 00–11); issue code mở ở repo sở hữu phần việc đó.
+- Task/gate chuẩn nằm ở `documents` (mục 00–11); issue code mở ở repo sở hữu phần việc đó.
 - Dùng label thống nhất toàn org: `firmware`, `hub`, `web`, `docs`, `plugin:<id>`, `ota`, `wifi`.
 - Một thay đổi xuyên repo (vd thêm plugin mới) đi theo thứ tự:
-  1) thêm catalog ở `cloud-hub` → 2) module firmware → 3) UI/màn hình ở `iot-bot-web`
-  → 4) đồng bộ `demo-data.js` → 5) cập nhật docs ở `project-plan`.
+  1) thêm catalog ở `cloud-hub` → 2) module firmware → 3) UI/màn hình ở `plugin-bot`
+  → 4) đồng bộ `demo-data.js` → 5) cập nhật docs ở `documents`.
 - Xong mỗi bước phải ghi rõ: robot nào (UUID) đã được gán, bản nào, đã đồng bộ chưa.
 
 ## 9. Quyết định đã chốt

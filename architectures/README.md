@@ -31,16 +31,16 @@ vững bước trước rồi mới sang bước sau. Mỗi file đều có **m�
 
 ## Ranh giới repository
 
-Repo `project-plan` chỉ chứa document, giải thích kiến trúc, task breakdown, checklist và tiêu chí nghiệm thu. Không đặt source firmware, backend, frontend, secret, database production hay file release tại đây.
+Repo `documents` chỉ chứa document, giải thích kiến trúc, task breakdown, checklist và tiêu chí nghiệm thu. Không đặt source firmware, backend, frontend, secret, database production hay file release tại đây.
 
 | Bước | Repo sở hữu đầu ra code dự kiến |
 |---|---|
 | 02, 03, nghiệp vụ cục bộ và OTA client của 08–10 | `esp32-firmware` |
 | 04–07, phần Cloud của 09–10 | `cloud-hub` |
-| Admin Web và PWA điều khiển từ xa ở 04, 10, 11 | `iot-bot-web` |
-| 00–01 và toàn bộ gate/quy trình | `project-plan` |
+| Admin Web và PWA điều khiển từ xa ở 04, 10, 11 | `plugin-bot` |
+| 00–01 và toàn bộ gate/quy trình | `documents` |
 
-Tên repo trên là quy ước triển khai dự kiến. Sau khi tạo repo thật, bổ sung URL chính thức của từng repo vào bảng này và `README.md` ở gốc. Trang SoftAP được ESP32 phục vụ cục bộ thuộc `esp32-firmware`; trang Admin/PWA trên Internet thuộc `iot-bot-web` và gọi API của `cloud-hub`.
+Tên repo trên là quy ước triển khai dự kiến. Sau khi tạo repo thật, bổ sung URL chính thức của từng repo vào bảng này và `README.md` ở gốc. Trang SoftAP được ESP32 phục vụ cục bộ thuộc `esp32-firmware`; trang Admin/PWA trên Internet thuộc `plugin-bot` và gọi API của `cloud-hub`.
 
 Cây thư mục chuẩn, contract dùng chung, vị trí secret/artifact và change flow nằm ở [docs/12-project-structure.md](../docs/12-project-structure.md).
 

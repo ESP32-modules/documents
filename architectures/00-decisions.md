@@ -14,7 +14,7 @@ Chốt các ranh giới không được đổi sau khi đã giao robot. Các quy
 - [ ] **Protocol thống nhất:** `device_uuid`, `device_token`, `fw`, `protocol`, message Hub→Bot là `speak`. Từ bỏ các tên lẫn lộn kiểu `device_id`/`reply`.
 - [ ] **Chạy local khi phát triển, cloud khi bàn giao:** dev dùng Hub PC/IP LAN; bản tặng dùng domain Internet `wss://` + `https://`. Không bàn giao robot trỏ về `192.168.x.x` nhà dev.
 - [ ] **Ngôn ngữ chính:** chốt VI mặc định; EN tùy chọn sau. Persona, prompt, nhãn UI ghi rõ ngôn ngữ này.
-- [ ] **Bốn repo độc lập:** `project-plan` chỉ chứa tài liệu; `esp32-firmware`, `cloud-hub`, `iot-bot-web` sở hữu từng runtime. Cây thư mục, contract và vị trí secret tuân thủ [docs/12-project-structure.md](../docs/12-project-structure.md).
+- [ ] **Bốn repo độc lập:** `documents` chỉ chứa tài liệu; `esp32-firmware`, `cloud-hub`, `plugin-bot` sở hữu từng runtime. Cây thư mục, contract và vị trí secret tuân thủ [docs/12-project-structure.md](../docs/12-project-structure.md).
 
 ## Đầu ra
 

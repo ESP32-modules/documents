@@ -33,7 +33,7 @@ python -m http.server 8000 --directory dashboard
 - **Cách chọn:** GitHub Actions (`/.github/workflows/pages.yml`) build bằng `build_html.py` rồi upload thư mục `dashboard/`. Không dùng nhánh `gh-pages`, không commit HTML sinh ra.
 - **Vì sao:** repo này là docs-only; workflow tự sinh HTML mỗi lần push `main` nên không bao giờ lệch với `.md`, và chỉ cần bật Pages một lần.
 - **Bật Pages (làm 1 lần):** vào repo → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-- **URL dự kiến:** `https://esp32-modules.github.io/project-plan/` (trang chủ = `dashboard/index.html`).
+- **URL dự kiến:** `https://esp32-modules.github.io/documents/` (trang chủ = `dashboard/index.html`).
 
 File `.nojekyll` được script tạo trong `dashboard/` để Pages không bỏ qua file/thư mục bắt đầu bằng `_`.
 

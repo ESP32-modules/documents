@@ -333,20 +333,20 @@ figure.preview img{aspect-ratio:auto;object-fit:contain;height:auto}
     <div class="grid g3 searchable">
       <a class="card" href="site/docs/11-complete-guide.html"><span class="tag">Mới vào dự án</span><h3>Complete Guide</h3><p>Toàn bộ quy trình end-to-end: phần cứng → phần mềm → bàn giao → update từ xa.</p></a>
       <a class="card" href="site/docs/13-workflow-sequence-storyboard.html"><span class="tag">Demo &amp; test</span><h3>Workflow &amp; Storyboard</h3><p>7 sequence diagram và 14 cảnh demo để quay clip, test và làm slide.</p></a>
-      <a class="card" href="site/docs/12-project-structure.html"><span class="tag">Chia repo</span><h3>Cấu trúc 4 repo</h3><p>project-plan (docs) · esp32-firmware · cloud-hub · iot-bot-web.</p></a>
+      <a class="card" href="site/docs/12-project-structure.html"><span class="tag">Chia repo</span><h3>Cấu trúc 4 repo</h3><p>documents (docs) · esp32-firmware · cloud-hub · plugin-bot.</p></a>
       <a class="card" href="site/docs/02-wifi.html"><span class="tag">Kết nối</span><h3>Wi-Fi &amp; SoftAP</h3><p>Điện thoại iOS/Android đổi Wi-Fi tại nhà mới mà không cần app.</p></a>
       <a class="card" href="site/docs/04-face-identity.html"><span class="tag">Nhận diện</span><h3>Face Identity</h3><p>Robot nhận ra ai là ai, lưu mặt ở đâu và offline xử lý thế nào.</p></a>
       <a class="card" href="site/docs/07-power-safety-ota.html"><span class="tag">An toàn</span><h3>Pin · An toàn · OTA</h3><p>Sạc an toàn, dual-OTA và rollback khi bản mới lỗi.</p></a>
     </div>
     <div class="grid g2" style="margin-top:16px">
       <article class="card searchable"><span class="tag">Repo này chứa gì?</span><h3>Chỉ tài liệu</h3>
-        <p>Repo này chỉ chứa docs và dashboard. Code thật nằm ở ba repo riêng sẽ tạo sau: <code>esp32-firmware</code>, <code>cloud-hub</code>, <code>iot-bot-web</code>. File .md gốc vẫn là nguồn sự thật, HTML được sinh tự động.</p></article>
+        <p>Repo này chỉ chứa docs và dashboard. Code thật nằm ở ba repo riêng sẽ tạo sau: <code>esp32-firmware</code>, <code>cloud-hub</code>, <code>plugin-bot</code>. File .md gốc vẫn là nguồn sự thật, HTML được sinh tự động.</p></article>
       <article class="card searchable"><span class="tag">Offline khi mất Wi-Fi</span><h3>Vẫn dùng được phần lõi</h3>
         <p>Né vật cản bằng ToF/bumper, báo thức bằng DS3231, phát nhạc đã lưu trên microSD và mở SoftAP để cấu hình lại. Trò chuyện AI và nhận diện mặt trên cloud cần Internet.</p></article>
     </div>
   </section>
   <footer>
-    Dashboard tĩnh trong repo <code>project-plan</code> — không điều khiển robot, không chứa dữ liệu production.<br>
+    Dashboard tĩnh trong repo <code>documents</code> — không điều khiển robot, không chứa dữ liệu production.<br>
     Nguồn sự thật là các file <code>.md</code>; HTML trong <code>dashboard/site/</code> được sinh bằng <code>python dashboard/build_html.py</code>.
   </footer>
 </div>
